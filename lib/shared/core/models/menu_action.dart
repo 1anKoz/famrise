@@ -1,7 +1,11 @@
-class MenuAction {
+import 'package:flutter/material.dart';
+
+class MenuItem {
   String name;
   String coverUrl;
+  Widget targetPage;
   //TODO: Add action property that will define what action will be executed when the action is clicked
 
-  MenuAction({required this.name, required this.coverUrl});
+  MenuItem(
+      {required this.name, required this.coverUrl, required this.targetPage});
 }

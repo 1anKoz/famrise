@@ -1,9 +1,9 @@
+import 'package:flutter/material.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/models/menu_action.dart';
-import 'package:flutter/material.dart';
 
 class HorizontalMenu extends StatelessWidget {
-  final List<MenuAction> actions;
+  final List<MenuItem> actions;
   final String header;
 
   final double cardHeight = 150;
@@ -16,26 +16,22 @@ class HorizontalMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Calculate the total width of all items
-        double totalWidth = actions.length * cardWidth +
-            (actions.length - 1) * 20 +
-            40; // 150 is the width of each item, 20 is the separator width, 40 is the padding
+        double totalWidth =
+            actions.length * cardWidth + (actions.length - 1) * 20 + 40;
 
-        // Check if the total width is less than the available width
         bool isScrollable = totalWidth > constraints.maxWidth;
 
         return Column(
           children: [
-            SizedBox(
-              height: 30,
-            ),
+            const SizedBox(height: 30),
             Row(
               children: [
                 Expanded(
-                    child: Divider(
-                  color: FamRiseColorPalette.tealSwatch[500],
-                  thickness: 1.0,
-                )),
+                  child: Divider(
+                    color: FamRiseColorPalette.tealSwatch[500],
+                    thickness: 1.0,
+                  ),
+                ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8.0),
                   child: Text(
@@ -48,10 +44,11 @@ class HorizontalMenu extends StatelessWidget {
                   ),
                 ),
                 Expanded(
-                    child: Divider(
-                  color: FamRiseColorPalette.tealSwatch[500],
-                  thickness: 1.0,
-                )),
+                  child: Divider(
+                    color: FamRiseColorPalette.tealSwatch[500],
+                    thickness: 1.0,
+                  ),
+                ),
               ],
             ),
             SizedBox(
@@ -60,77 +57,23 @@ class HorizontalMenu extends StatelessWidget {
               child: isScrollable
                   ? ListView.separated(
                       scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.only(
-                        left: 20,
-                        right: 20,
-                        top: 10,
-                        bottom: 10,
-                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
                       separatorBuilder: (context, index) {
                         return const SizedBox(width: 20);
                       },
                       itemCount: actions.length,
                       itemBuilder: (context, index) {
-                        return Container(
-                          width: cardWidth,
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: FamRiseColorPalette.orangeSwatch[400]!,
-                              width: 2.0,
-                            ),
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: Stack(
-                            children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(14),
-                                child: Image.network(
-                                  actions[index].coverUrl,
-                                  width: cardWidth,
-                                  height: cardHeight,
-                                  fit: BoxFit.cover,
-                                ),
+                        return GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => actions[index].targetPage,
                               ),
-                              Positioned(
-                                bottom: 0,
-                                left: 0,
-                                right: 0,
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      vertical: 4.0, horizontal: 8.0),
-                                  decoration: BoxDecoration(
-                                    color: FamRiseColorPalette
-                                        .orangeSwatch[500]!
-                                        .withOpacity(0.8),
-                                    borderRadius: BorderRadius.only(
-                                      bottomLeft: Radius.circular(14),
-                                      bottomRight: Radius.circular(14),
-                                    ),
-                                  ),
-                                  child: Text(
-                                    actions[index].name,
-                                    style: TextStyle(
-                                      color:
-                                          FamRiseColorPalette.tealSwatch[500],
-                                      fontSize: 14.0,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                    textAlign: TextAlign.center,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-                      },
-                    )
-                  : Center(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: actions.map((action) {
-                          return Container(
+                            );
+                          },
+                          child: Container(
                             width: cardWidth,
-                            margin: const EdgeInsets.symmetric(horizontal: 10),
                             decoration: BoxDecoration(
                               border: Border.all(
                                 color: FamRiseColorPalette.orangeSwatch[400]!,
@@ -141,9 +84,9 @@ class HorizontalMenu extends StatelessWidget {
                             child: Stack(
                               children: [
                                 ClipRRect(
-                                  borderRadius: BorderRadius.circular(16),
+                                  borderRadius: BorderRadius.circular(14),
                                   child: Image.network(
-                                    action.coverUrl,
+                                    actions[index].coverUrl,
                                     width: cardWidth,
                                     height: cardHeight,
                                     fit: BoxFit.cover,
@@ -160,13 +103,13 @@ class HorizontalMenu extends StatelessWidget {
                                       color: FamRiseColorPalette
                                           .orangeSwatch[500]!
                                           .withOpacity(0.8),
-                                      borderRadius: BorderRadius.only(
+                                      borderRadius: const BorderRadius.only(
                                         bottomLeft: Radius.circular(14),
                                         bottomRight: Radius.circular(14),
                                       ),
                                     ),
                                     child: Text(
-                                      action.name,
+                                      actions[index].name,
                                       style: TextStyle(
                                         color:
                                             FamRiseColorPalette.tealSwatch[500],
@@ -178,6 +121,76 @@ class HorizontalMenu extends StatelessWidget {
                                   ),
                                 ),
                               ],
+                            ),
+                          ),
+                        );
+                      },
+                    )
+                  : Center(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: actions.map((action) {
+                          return GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => action.targetPage,
+                                ),
+                              );
+                            },
+                            child: Container(
+                              width: cardWidth,
+                              margin:
+                                  const EdgeInsets.symmetric(horizontal: 10),
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: FamRiseColorPalette.orangeSwatch[400]!,
+                                  width: 2.0,
+                                ),
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Stack(
+                                children: [
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(16),
+                                    child: Image.network(
+                                      action.coverUrl,
+                                      width: cardWidth,
+                                      height: cardHeight,
+                                      fit: BoxFit.cover,
+                                    ),
+                                  ),
+                                  Positioned(
+                                    bottom: 0,
+                                    left: 0,
+                                    right: 0,
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 4.0, horizontal: 8.0),
+                                      decoration: BoxDecoration(
+                                        color: FamRiseColorPalette
+                                            .orangeSwatch[500]!
+                                            .withOpacity(0.8),
+                                        borderRadius: const BorderRadius.only(
+                                          bottomLeft: Radius.circular(14),
+                                          bottomRight: Radius.circular(14),
+                                        ),
+                                      ),
+                                      child: Text(
+                                        action.name,
+                                        style: TextStyle(
+                                          color: FamRiseColorPalette
+                                              .tealSwatch[500],
+                                          fontSize: 14.0,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           );
                         }).toList(),
