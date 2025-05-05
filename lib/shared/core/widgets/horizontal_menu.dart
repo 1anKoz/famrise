@@ -83,7 +83,7 @@ class HorizontalMenu extends StatelessWidget {
                           child: Stack(
                             children: [
                               ClipRRect(
-                                borderRadius: BorderRadius.circular(16),
+                                borderRadius: BorderRadius.circular(14),
                                 child: Image.network(
                                   actions[index].coverUrl,
                                   width: cardWidth,

@@ -147,52 +147,57 @@ class _CustomTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TabBar(
-      controller: _tabController,
-      dividerColor: Colors.transparent,
-      indicatorColor: Colors.transparent,
-      labelColor: FamRiseColorPalette.tealSwatch[400],
-      unselectedLabelColor: FamRiseColorPalette.tealSwatch[400],
-      tabs: [
-        Expanded(
-          child: Container(
-            decoration: BoxDecoration(
-              color: _tabController.index == 0
-                  ? FamRiseColorPalette.orangeSwatch[400]
-                  : FamRiseColorPalette.orangeSwatch[200],
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8.0),
-              child: Center(
-                child: Text(
-                  "Menu",
-                  style: TextStyle(fontSize: 16),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+      child: Row(
+        children: [
+          Expanded(
+            child: GestureDetector(
+              onTap: () => _tabController.animateTo(0),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: _tabController.index == 0
+                      ? FamRiseColorPalette.orangeSwatch[400]
+                      : FamRiseColorPalette.orangeSwatch[200],
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12.0),
+                  child: Center(
+                    child: Text(
+                      "Menu",
+                      style: TextStyle(fontSize: 16),
+                    ),
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-        Expanded(
-          child: Container(
-            decoration: BoxDecoration(
-              color: _tabController.index == 1
-                  ? FamRiseColorPalette.orangeSwatch[400]
-                  : FamRiseColorPalette.orangeSwatch[200],
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8.0),
-              child: Center(
-                child: Text(
-                  "Dashboard",
-                  style: TextStyle(fontSize: 16),
+          const SizedBox(width: 16.0),
+          Expanded(
+            child: GestureDetector(
+              onTap: () => _tabController.animateTo(1),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: _tabController.index == 1
+                      ? FamRiseColorPalette.orangeSwatch[400]
+                      : FamRiseColorPalette.orangeSwatch[200],
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12.0),
+                  child: Center(
+                    child: Text(
+                      "Dashboard",
+                      style: TextStyle(fontSize: 16),
+                    ),
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

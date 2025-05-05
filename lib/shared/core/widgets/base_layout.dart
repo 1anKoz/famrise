@@ -1,24 +1,33 @@
+import 'package:famrise/pages/home/home_page.dart';
+import 'package:famrise/pages/articles/articles_page.dart';
+import 'package:famrise/pages/tips/tips_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:flutter/material.dart';
 
-class BaseLayout extends StatefulWidget {
-  final Widget body;
+import '../../../pages/more/more_page.dart';
 
-  const BaseLayout({super.key, required this.body});
+class BaseLayout extends StatefulWidget {
+  const BaseLayout({super.key});
 
   @override
   _BaseLayoutState createState() => _BaseLayoutState();
 }
 
 class _BaseLayoutState extends State<BaseLayout> {
-  int _selectedNavBarIndex = 0;
   OverlayEntry? _overlayEntry;
+  int _selectedNavBarIndex = 0;
+
+  final List<Widget> _pages = [
+    const HomePage(title: 'Home'),
+    const TipsPage(),
+    const ArticlesPage(),
+    const MorePage(),
+  ];
 
   void _onItemTapped(int index) {
     setState(() {
       _selectedNavBarIndex = index;
     });
-    // Handle navigation to different pages here
   }
 
   void _showRightPanel(BuildContext context) {
@@ -65,14 +74,14 @@ class _BaseLayoutState extends State<BaseLayout> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        shape: RoundedRectangleBorder(
+        shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
             bottomLeft: Radius.circular(24.0),
             bottomRight: Radius.circular(24.0),
           ),
         ),
         backgroundColor: FamRiseColorPalette.orangeSwatch[400],
-        title: Text("FamRise"),
+        title: const Text("FamRise"),
         actions: [
           IconButton(
             icon: Icon(Icons.notifications_none),
@@ -80,47 +89,35 @@ class _BaseLayoutState extends State<BaseLayout> {
           ),
         ],
       ),
-      body: Container(
-        color: FamRiseColorPalette.orangeSwatch[100],
-        child: Padding(
-          padding: const EdgeInsets.only(
-            left: 8.0,
-            right: 8.0,
-          ),
-          child: widget.body,
-        ),
+      body: IndexedStack(
+        index: _selectedNavBarIndex,
+        children: _pages,
       ),
-      bottomNavigationBar: Theme(
-        data: Theme.of(context).copyWith(
-          highlightColor: FamRiseColorPalette.tealSwatch[400],
-          splashColor: FamRiseColorPalette.tealSwatch[400],
-        ),
-        child: BottomNavigationBar(
-          type: BottomNavigationBarType.fixed,
-          backgroundColor: FamRiseColorPalette.tealSwatch[500],
-          selectedItemColor: FamRiseColorPalette.orangeSwatch[400],
-          unselectedItemColor: FamRiseColorPalette.tealSwatch[200],
-          currentIndex: _selectedNavBarIndex,
-          onTap: _onItemTapped,
-          items: const <BottomNavigationBarItem>[
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home),
-              label: 'Home',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.tips_and_updates),
-              label: 'Tips',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.newspaper),
-              label: 'Articles',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.more_horiz),
-              label: 'More',
-            ),
-          ],
-        ),
+      bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
+        backgroundColor: FamRiseColorPalette.tealSwatch[500],
+        selectedItemColor: FamRiseColorPalette.orangeSwatch[400],
+        unselectedItemColor: FamRiseColorPalette.tealSwatch[200],
+        currentIndex: _selectedNavBarIndex,
+        onTap: _onItemTapped,
+        items: const <BottomNavigationBarItem>[
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.tips_and_updates),
+            label: 'Tips',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.newspaper),
+            label: 'Articles',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.more_horiz),
+            label: 'More',
+          ),
+        ],
       ),
     );
   }
