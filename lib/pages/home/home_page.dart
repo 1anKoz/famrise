@@ -1,3 +1,6 @@
+import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
+import 'package:famrise/shared/core/models/menu_action.dart';
+import 'package:famrise/shared/core/widgets/horizontal_menu.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatefulWidget {
@@ -8,41 +11,188 @@ class HomePage extends StatefulWidget {
   State<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> {
-  int _counter = 0;
+class _HomePageState extends State<HomePage>
+    with SingleTickerProviderStateMixin {
+  late TabController _tabController;
 
-  void _incrementCounter() {
-    setState(() {
-      _counter++;
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 2, vsync: this);
+    _tabController.addListener(() {
+      setState(() {});
     });
   }
 
   @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(widget.title),
+    return Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
+      Container(
+          color: FamRiseColorPalette.orangeSwatch[100],
+          //TODO: Add some animations and/or shadows to the tabbar buttons so that it will switch more smoothly
+          child: Padding(
+            padding: const EdgeInsets.only(
+              top: 8.0,
+              bottom: 8.0,
+            ),
+            child: _CustomTabBar(tabController: _tabController),
+          )),
+      Expanded(
+        child: _CustomTabBarView(tabController: _tabController),
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Text(
-              'You have pushed the button this many times:',
+    ]);
+  }
+}
+
+class _CustomTabBarView extends StatelessWidget {
+  const _CustomTabBarView({
+    required TabController tabController,
+  }) : _tabController = tabController;
+
+  final TabController _tabController;
+
+  @override
+  Widget build(BuildContext context) {
+    return TabBarView(
+      controller: _tabController,
+      physics: NeverScrollableScrollPhysics(),
+      children: [
+        Container(
+            color: FamRiseColorPalette.orangeSwatch[100],
+            child: Column(children: [
+              HorizontalMenu(
+                header: "Couple",
+                actions: [
+                  MenuAction(
+                    name: 'Conversations',
+                    coverUrl:
+                        'https://img.freepik.com/free-vector/fast-date-couple-love_80328-57.jpg?t=st=1746457148~exp=1746460748~hmac=f18313afe92b9b63cd55f22f8df3c9c195162a1e5bb32c900c4ef17d57467852&w=1060',
+                  ),
+                  MenuAction(
+                    name: 'Self-care',
+                    coverUrl:
+                        'https://img.freepik.com/free-vector/hand-drawn-toxic-relationship-illustration_23-2150790185.jpg?t=st=1746457282~exp=1746460882~hmac=1b3b26112602b8f1b0e784009147cbf50f64e7184f36a68b79d375560547ca5c&w=740',
+                  ),
+                  MenuAction(
+                    name: 'Growth',
+                    coverUrl:
+                        'https://img.freepik.com/free-vector/happy-valentine-flat-illustration-design-set_23-2149242637.jpg?t=st=1746457382~exp=1746460982~hmac=fc72c960c1433191fd45d2d882d4090c0f83762467a58ef570db3a6a27990b74&w=740',
+                  ),
+                ],
+              ),
+              HorizontalMenu(
+                header: "Family",
+                actions: [
+                  MenuAction(
+                    name: 'Conversations',
+                    coverUrl:
+                        'https://img.freepik.com/premium-vector/family-conversation-isolated-cartoon-vector-illustration_107173-34826.jpg?w=740',
+                  ),
+                  MenuAction(
+                    name: 'Activities',
+                    coverUrl:
+                        'https://img.freepik.com/free-vector/hand-drawn-family-moments-illustration_23-2150220315.jpg?t=st=1746457596~exp=1746461196~hmac=187f86d4dba955fb4ce2b1bd246bcd9eefb3ace9dd0b25e87b7c6521b3a3c2be&w=1060',
+                  ),
+                  MenuAction(
+                    name: 'Growth',
+                    coverUrl:
+                        'https://imgs.search.brave.com/6m3xgQN3DlbdTGDHkHgGvbXk5QyaqyaVM6NfkR1Crj0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA3LzQxLzcxLzkz/LzM2MF9GXzc0MTcx/OTM5NF9DOUJQM1li/aVhTSjdXc3BTREx0/S2RZeFpLS1dsZjBK/ei5qcGc',
+                  ),
+                ],
+              ),
+              HorizontalMenu(
+                header: "Parent",
+                actions: [
+                  MenuAction(
+                    name: 'Talks',
+                    coverUrl:
+                        'https://img.freepik.com/free-vector/child-therapy-concept-illustration_114360-21382.jpg?ga=GA1.1.1254697672.1743771147&semt=ais_hybrid&w=740',
+                  ),
+                  MenuAction(
+                    name: 'Upbringing',
+                    coverUrl:
+                        'https://imgs.search.brave.com/6m3xgQN3DlbdTGDHkHgGvbXk5QyaqyaVM6NfkR1Crj0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA3LzQxLzcxLzkz/LzM2MF9GXzc0MTcx/OTM5NF9DOUJQM1li/aVhTSjdXc3BTREx0/S2RZeFpLS1dsZjBK/ei5qcGc',
+                  ),
+                  MenuAction(
+                    name: 'Guidance',
+                    coverUrl:
+                        'https://imgs.search.brave.com/6m3xgQN3DlbdTGDHkHgGvbXk5QyaqyaVM6NfkR1Crj0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA3LzQxLzcxLzkz/LzM2MF9GXzc0MTcx/OTM5NF9DOUJQM1li/aVhTSjdXc3BTREx0/S2RZeFpLS1dsZjBK/ei5qcGc',
+                  ),
+                  MenuAction(
+                    name: 'Growth',
+                    coverUrl:
+                        'https://imgs.search.brave.com/6m3xgQN3DlbdTGDHkHgGvbXk5QyaqyaVM6NfkR1Crj0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA3LzQxLzcxLzkz/LzM2MF9GXzc0MTcx/OTM5NF9DOUJQM1li/aVhTSjdXc3BTREx0/S2RZeFpLS1dsZjBK/ei5qcGc',
+                  ),
+                ],
+              ),
+            ])),
+        Center(child: Text("Content for Dashboard")),
+      ],
+    );
+  }
+}
+
+class _CustomTabBar extends StatelessWidget {
+  const _CustomTabBar({
+    required TabController tabController,
+  }) : _tabController = tabController;
+
+  final TabController _tabController;
+
+  @override
+  Widget build(BuildContext context) {
+    return TabBar(
+      controller: _tabController,
+      dividerColor: Colors.transparent,
+      indicatorColor: Colors.transparent,
+      labelColor: FamRiseColorPalette.tealSwatch[400],
+      unselectedLabelColor: FamRiseColorPalette.tealSwatch[400],
+      tabs: [
+        Expanded(
+          child: Container(
+            decoration: BoxDecoration(
+              color: _tabController.index == 0
+                  ? FamRiseColorPalette.orangeSwatch[400]
+                  : FamRiseColorPalette.orangeSwatch[200],
+              borderRadius: BorderRadius.circular(8),
             ),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8.0),
+              child: Center(
+                child: Text(
+                  "Menu",
+                  style: TextStyle(fontSize: 16),
+                ),
+              ),
             ),
-          ],
+          ),
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ),
+        Expanded(
+          child: Container(
+            decoration: BoxDecoration(
+              color: _tabController.index == 1
+                  ? FamRiseColorPalette.orangeSwatch[400]
+                  : FamRiseColorPalette.orangeSwatch[200],
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8.0),
+              child: Center(
+                child: Text(
+                  "Dashboard",
+                  style: TextStyle(fontSize: 16),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
