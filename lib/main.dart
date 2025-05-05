@@ -1,4 +1,5 @@
 import 'package:famrise/pages/home/home_page.dart';
+import 'package:famrise/shared/core/widgets/base_layout.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -11,12 +12,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Famrise Test',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: const HomePage(title: 'Famrise Home Page'),
+      home: BaseLayout(body: const HomePage(title: 'Test')),
     );
   }
 }
