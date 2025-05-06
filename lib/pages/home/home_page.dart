@@ -1,5 +1,5 @@
 import 'package:famrise/pages/home/couple/couple_conversations_page.dart';
-import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
+import 'package:famrise/shared/core/constants/famrise_color_palette_old.dart';
 import 'package:famrise/shared/core/models/menu_action.dart';
 import 'package:famrise/shared/core/widgets/horizontal_menu.dart';
 import 'package:famrise/shared/core/widgets/not_implemented.dart';
@@ -36,7 +36,7 @@ class _HomePageState extends State<HomePage>
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
       Container(
-          color: FamRiseColorPalette.orangeSwatch[100],
+          color: FamRiseColorPaletteOld.orangeSwatch[100],
           //TODO: Add some animations and/or shadows to the tabbar buttons so that it will switch more smoothly
           child: Padding(
             padding: const EdgeInsets.only(
@@ -66,7 +66,7 @@ class _CustomTabBarView extends StatelessWidget {
       physics: NeverScrollableScrollPhysics(),
       children: [
         Container(
-            color: FamRiseColorPalette.orangeSwatch[100],
+            color: FamRiseColorPaletteOld.orangeSwatch[100],
             child: Column(children: [
               HorizontalMenu(
                 header: "Couple",
@@ -169,8 +169,8 @@ class _CustomTabBar extends StatelessWidget {
               child: Container(
                 decoration: BoxDecoration(
                   color: _tabController.index == 0
-                      ? FamRiseColorPalette.orangeSwatch[400]
-                      : FamRiseColorPalette.orangeSwatch[200],
+                      ? FamRiseColorPaletteOld.orangeSwatch[400]
+                      : FamRiseColorPaletteOld.orangeSwatch[200],
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Padding(
@@ -192,8 +192,8 @@ class _CustomTabBar extends StatelessWidget {
               child: Container(
                 decoration: BoxDecoration(
                   color: _tabController.index == 1
-                      ? FamRiseColorPalette.orangeSwatch[400]
-                      : FamRiseColorPalette.orangeSwatch[200],
+                      ? FamRiseColorPaletteOld.orangeSwatch[400]
+                      : FamRiseColorPaletteOld.orangeSwatch[200],
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Padding(

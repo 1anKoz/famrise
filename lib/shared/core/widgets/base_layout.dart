@@ -2,6 +2,7 @@ import 'package:famrise/pages/home/home_page.dart';
 import 'package:famrise/pages/articles/articles_page.dart';
 import 'package:famrise/pages/tips/tips_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
+import 'package:famrise/shared/core/constants/famrise_color_palette_old.dart';
 import 'package:famrise/shared/core/models/custom_notification.dart';
 import 'package:flutter/material.dart';
 
@@ -113,25 +114,25 @@ class _BaseLayoutState extends State<BaseLayout> {
         final item = notifications[index];
         return Container(
           decoration: BoxDecoration(
-            color: FamRiseColorPalette.orangeSwatch[100],
+            color: FamRiseColorPalette.white,
             border: Border(
               left: BorderSide(
-                color: FamRiseColorPalette.orangeSwatch[400]!,
+                color: FamRiseColorPalette.blackGreySwatch[200]!,
                 width: 2.0,
               ),
               top: index == 0
                   ? BorderSide(
-                      color: FamRiseColorPalette.orangeSwatch[400]!,
-                      width: 2.0,
+                      color: FamRiseColorPalette.blackGreySwatch[200]!,
+                      width: 1.0,
                     )
                   : BorderSide.none,
               bottom: index == notifications.length - 1
                   ? BorderSide(
-                      color: FamRiseColorPalette.orangeSwatch[400]!,
-                      width: 3.0,
+                      color: FamRiseColorPalette.blackGreySwatch[200]!,
+                      width: 2.0,
                     )
                   : BorderSide(
-                      color: FamRiseColorPalette.orangeSwatch[400]!,
+                      color: FamRiseColorPalette.blackGreySwatch[200]!,
                       width: 1.0),
             ),
             borderRadius: BorderRadius.only(
@@ -153,12 +154,12 @@ class _BaseLayoutState extends State<BaseLayout> {
               onTap: () {
                 _closeOverlayWithDelay();
               },
-              highlightColor: FamRiseColorPalette.orangeSwatch[300],
-              splashColor: FamRiseColorPalette.orangeSwatch[200],
+              highlightColor: FamRiseColorPalette.blackGreySwatch[200],
+              splashColor: FamRiseColorPalette.blackGreySwatch[100],
               borderRadius: BorderRadius.only(
-                topLeft: index == 0 ? Radius.circular(16) : Radius.zero,
+                topLeft: index == 0 ? Radius.circular(14) : Radius.zero,
                 bottomLeft: index == notifications.length - 1
-                    ? Radius.circular(16)
+                    ? Radius.circular(14)
                     : Radius.zero,
               ),
               child: Padding(
@@ -167,13 +168,13 @@ class _BaseLayoutState extends State<BaseLayout> {
                   children: [
                     Icon(
                       item.icon,
-                      color: FamRiseColorPalette.tealSwatch[500],
+                      color: FamRiseColorPaletteOld.tealSwatch[500],
                     ),
                     SizedBox(width: 16.0),
                     Text(
                       item.title,
                       style: TextStyle(
-                        color: FamRiseColorPalette.tealSwatch[500],
+                        color: FamRiseColorPaletteOld.tealSwatch[500],
                       ),
                     ),
                   ],
@@ -187,7 +188,7 @@ class _BaseLayoutState extends State<BaseLayout> {
       return [
         Container(
           decoration: BoxDecoration(
-            color: FamRiseColorPalette.orangeSwatch[100],
+            color: FamRiseColorPaletteOld.orangeSwatch[100],
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(16),
               bottomLeft: Radius.circular(16),
@@ -198,7 +199,7 @@ class _BaseLayoutState extends State<BaseLayout> {
             child: Text(
               "No notifications",
               style: TextStyle(
-                color: FamRiseColorPalette.tealSwatch[500],
+                color: FamRiseColorPalette.blackGreySwatch[500],
               ),
             ),
           ),
@@ -211,13 +212,13 @@ class _BaseLayoutState extends State<BaseLayout> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-            bottomLeft: Radius.circular(24.0),
-            bottomRight: Radius.circular(24.0),
+        shape: Border(
+          bottom: BorderSide(
+            color: FamRiseColorPalette.blackGreySwatch[100]!,
+            width: 1.0,
           ),
         ),
-        backgroundColor: FamRiseColorPalette.orangeSwatch[400],
+        backgroundColor: FamRiseColorPalette.white,
         title: const Text("FamRise"),
         actions: [
           Padding(
@@ -255,31 +256,42 @@ class _BaseLayoutState extends State<BaseLayout> {
         index: _selectedNavBarIndex,
         children: _pages,
       ),
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: FamRiseColorPalette.tealSwatch[500],
-        selectedItemColor: FamRiseColorPalette.orangeSwatch[400],
-        unselectedItemColor: FamRiseColorPalette.tealSwatch[200],
-        currentIndex: _selectedNavBarIndex,
-        onTap: _onItemTapped,
-        items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          color: FamRiseColorPalette.blackGreySwatch[800],
+          border: Border(
+            top: BorderSide(
+              color: FamRiseColorPalette.blackGreySwatch[100]!,
+              width: 1.0,
+            ),
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.tips_and_updates),
-            label: 'Tips',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.newspaper),
-            label: 'Articles',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.more_horiz),
-            label: 'More',
-          ),
-        ],
+        ),
+        child: BottomNavigationBar(
+          type: BottomNavigationBarType.fixed,
+          backgroundColor: FamRiseColorPalette.white,
+          selectedItemColor: FamRiseColorPalette.mintGreenSwatch[600],
+          unselectedItemColor: FamRiseColorPalette.blackGreySwatch[400],
+          currentIndex: _selectedNavBarIndex,
+          onTap: _onItemTapped,
+          items: const <BottomNavigationBarItem>[
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home),
+              label: 'Home',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.tips_and_updates_outlined),
+              label: 'Tips',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.newspaper),
+              label: 'Articles',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.more_horiz),
+              label: 'More',
+            ),
+          ],
+        ),
       ),
     );
   }

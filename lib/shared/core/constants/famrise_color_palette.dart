@@ -1,60 +1,86 @@
 import 'package:flutter/material.dart';
 
 class FamRiseColorPalette {
-  static const Color orange = Color(0xFFFFD495);
-  static const Color teal = Color(0xFF007974);
-  static const Color coral = Color(0xFFF87273);
+  static const Color primaryRed = Color(0xFFFF3854);
+  static const Color mintGreen = Color(0xFF5AE4A8);
+  static const Color darkBrown = Color(0xFF59260B);
   static const Color white = Color(0xFFFFFFFF);
-  static const Color brown = Color(0xFF7D4F51);
+  static const Color peach = Color(0xFFF9DBBD);
+  static const Color black = Color(0xFF000000);
 
-  static const MaterialColor orangeSwatch = MaterialColor(
-    0xFFFFD495,
+  static const MaterialColor primaryRedSwatch = MaterialColor(
+    0xFFFF3854,
     <int, Color>{
-      100: Color(0xFFFFF5E8),
-      200: Color(0xFFFFE5C2),
-      300: Color(0xFFFFD495),
-      400: Color(0xFFFFC368),
-      500: Color(0xFFFFB23B),
-      600: Color(0xFFFFA20E),
+      100: Color(0xFFFFB3C1),
+      200: Color(0xFFFF8093),
+      300: Color(0xFFFF4D65),
+      400: Color(0xFFFF3854),
+      500: Color(0xFFE0304A),
+      600: Color(0xFFC82840),
+      700: Color(0xFFB02036),
+      800: Color(0xFF98182C),
+      900: Color(0xFF801022),
     },
   );
 
-  static const MaterialColor tealSwatch = MaterialColor(
-    0xFF007974,
+  static const MaterialColor mintGreenSwatch = MaterialColor(
+    0xFF5AE4A8,
     <int, Color>{
-      100: Color(0xFFB3EDE4),
-      200: Color(0xFF80E2D4),
-      300: Color(0xFF66B2AD),
-      400: Color(0xFF33998D),
-      500: Color(0xFF007974),
-      600: Color(0xFF00665F),
-      700: Color(0xFF00524A),
+      100: Color(0xFFCCF7E4),
+      200: Color(0xFF99EFD0),
+      300: Color(0xFF66E7BC),
+      400: Color(0xFF5AE4A8),
+      500: Color(0xFF4FCC96),
+      600: Color(0xFF45B484),
+      700: Color(0xFF3A9C72),
+      800: Color(0xFF308460),
+      900: Color(0xFF266C4E),
     },
   );
 
-  static const MaterialColor coralSwatch = MaterialColor(
-    0xFFF87273,
+  static const MaterialColor darkBrownSwatch = MaterialColor(
+    0xFF59260B,
     <int, Color>{
-      100: Color(0xFFFFA3A3),
-      200: Color(0xFFF87273),
-      300: Color(0xFFF54141),
-      400: Color(0xFFF21010),
-      500: Color(0xFFDF0000),
+      100: Color(0xFFD6B8A3),
+      200: Color(0xFFB38F7A),
+      300: Color(0xFF8F6651),
+      400: Color(0xFF7A4F3A),
+      500: Color(0xFF59260B),
+      600: Color(0xFF4F220A),
+      700: Color(0xFF451D09),
+      800: Color(0xFF3B1908),
+      900: Color(0xFF311507),
     },
   );
 
-  static const MaterialColor brownSwatch = MaterialColor(
-    0xFF7D4F51,
+  static const MaterialColor peachSwatch = MaterialColor(
+    0xFFF9DBBD,
     <int, Color>{
-      100: Color(0xFFD7B8B9),
-      200: Color(0xFFB08A8B),
-      300: Color(0xFF8A5C5D),
-      400: Color(0xFF7D4F51),
-      500: Color(0xFF6F4244),
-      600: Color(0xFF613637),
-      700: Color(0xFF532A2B),
-      800: Color(0xFF45201F),
-      900: Color(0xFF371615),
+      100: Color(0xFFFFF2E8),
+      200: Color(0xFFFFE4D1),
+      300: Color(0xFFF9DBBD),
+      400: Color(0xFFF2D2A9),
+      500: Color(0xFFEBC995),
+      600: Color(0xFFE4C081),
+      700: Color(0xFFDDB76D),
+      800: Color(0xFFD6AE59),
+      900: Color(0xFFCFA545),
+    },
+  );
+
+  static const MaterialColor blackGreySwatch = MaterialColor(
+    0xFF000000,
+    <int, Color>{
+      50: Color(0xFFF5F5F5),
+      100: Color(0xFFE0E0E0),
+      200: Color(0xFFBDBDBD),
+      300: Color(0xFF9E9E9E),
+      400: Color(0xFF757575),
+      500: Color(0xFF616161),
+      600: Color(0xFF424242),
+      700: Color(0xFF212121),
+      800: Color(0xFF121212),
+      900: Color(0xFF000000),
     },
   );
 }

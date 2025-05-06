@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
+import 'package:flutter/material.dart';
+import 'package:famrise/shared/core/constants/famrise_color_palette_old.dart';
 import 'package:famrise/shared/core/models/menu_action.dart';
 
 class HorizontalMenu extends StatelessWidget {
@@ -28,8 +29,8 @@ class HorizontalMenu extends StatelessWidget {
               children: [
                 Expanded(
                   child: Divider(
-                    color: FamRiseColorPalette.tealSwatch[500],
-                    thickness: 1.0,
+                    color: FamRiseColorPalette.primaryRedSwatch[500],
+                    thickness: 2.0,
                   ),
                 ),
                 Padding(
@@ -37,7 +38,7 @@ class HorizontalMenu extends StatelessWidget {
                   child: Text(
                     header,
                     style: TextStyle(
-                      color: FamRiseColorPalette.tealSwatch[500],
+                      color: FamRiseColorPalette.primaryRedSwatch[500],
                       fontSize: 20.0,
                       fontWeight: FontWeight.bold,
                     ),
@@ -45,8 +46,8 @@ class HorizontalMenu extends StatelessWidget {
                 ),
                 Expanded(
                   child: Divider(
-                    color: FamRiseColorPalette.tealSwatch[500],
-                    thickness: 1.0,
+                    color: FamRiseColorPalette.primaryRedSwatch[500],
+                    thickness: 2.0,
                   ),
                 ),
               ],
@@ -76,7 +77,8 @@ class HorizontalMenu extends StatelessWidget {
                             width: cardWidth,
                             decoration: BoxDecoration(
                               border: Border.all(
-                                color: FamRiseColorPalette.orangeSwatch[400]!,
+                                color:
+                                    FamRiseColorPaletteOld.orangeSwatch[400]!,
                                 width: 2.0,
                               ),
                               borderRadius: BorderRadius.circular(16),
@@ -100,7 +102,7 @@ class HorizontalMenu extends StatelessWidget {
                                     padding: const EdgeInsets.symmetric(
                                         vertical: 4.0, horizontal: 8.0),
                                     decoration: BoxDecoration(
-                                      color: FamRiseColorPalette
+                                      color: FamRiseColorPaletteOld
                                           .orangeSwatch[500]!
                                           .withOpacity(0.8),
                                       borderRadius: const BorderRadius.only(
@@ -111,8 +113,8 @@ class HorizontalMenu extends StatelessWidget {
                                     child: Text(
                                       actions[index].name,
                                       style: TextStyle(
-                                        color:
-                                            FamRiseColorPalette.tealSwatch[500],
+                                        color: FamRiseColorPaletteOld
+                                            .tealSwatch[500],
                                         fontSize: 14.0,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -145,7 +147,8 @@ class HorizontalMenu extends StatelessWidget {
                                   const EdgeInsets.symmetric(horizontal: 10),
                               decoration: BoxDecoration(
                                 border: Border.all(
-                                  color: FamRiseColorPalette.orangeSwatch[400]!,
+                                  color:
+                                      FamRiseColorPaletteOld.orangeSwatch[400]!,
                                   width: 2.0,
                                 ),
                                 borderRadius: BorderRadius.circular(16),
@@ -169,7 +172,7 @@ class HorizontalMenu extends StatelessWidget {
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 4.0, horizontal: 8.0),
                                       decoration: BoxDecoration(
-                                        color: FamRiseColorPalette
+                                        color: FamRiseColorPaletteOld
                                             .orangeSwatch[500]!
                                             .withOpacity(0.8),
                                         borderRadius: const BorderRadius.only(
@@ -180,7 +183,7 @@ class HorizontalMenu extends StatelessWidget {
                                       child: Text(
                                         action.name,
                                         style: TextStyle(
-                                          color: FamRiseColorPalette
+                                          color: FamRiseColorPaletteOld
                                               .tealSwatch[500],
                                           fontSize: 14.0,
                                           fontWeight: FontWeight.bold,
