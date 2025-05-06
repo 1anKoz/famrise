@@ -269,8 +269,8 @@ class _BaseLayoutState extends State<BaseLayout> {
         child: BottomNavigationBar(
           type: BottomNavigationBarType.fixed,
           backgroundColor: FamRiseColorPalette.white,
-          selectedItemColor: FamRiseColorPalette.mintGreenSwatch[600],
-          unselectedItemColor: FamRiseColorPalette.blackGreySwatch[400],
+          selectedItemColor: FamRiseColorPalette.blackGreySwatch[800],
+          unselectedItemColor: FamRiseColorPalette.blackGreySwatch[200],
           currentIndex: _selectedNavBarIndex,
           onTap: _onItemTapped,
           items: const <BottomNavigationBarItem>[

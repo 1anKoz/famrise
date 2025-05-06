@@ -173,16 +173,25 @@ class _CustomTabBar extends StatelessWidget {
               child: Container(
                 decoration: BoxDecoration(
                   color: _tabController.index == 0
-                      ? FamRiseColorPaletteOld.orangeSwatch[400]
-                      : FamRiseColorPaletteOld.orangeSwatch[200],
+                      ? FamRiseColorPalette.blackGreySwatch[600]
+                      : FamRiseColorPalette.white,
                   borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                    color: FamRiseColorPalette.blackGreySwatch[600]!,
+                    width: 1,
+                  ),
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 12.0),
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
                   child: Center(
                     child: Text(
                       "Menu",
-                      style: TextStyle(fontSize: 16),
+                      style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                          color: _tabController.index == 0
+                              ? FamRiseColorPalette.white
+                              : FamRiseColorPalette.black),
                     ),
                   ),
                 ),
@@ -196,22 +205,32 @@ class _CustomTabBar extends StatelessWidget {
               child: Container(
                 decoration: BoxDecoration(
                   color: _tabController.index == 1
-                      ? FamRiseColorPaletteOld.orangeSwatch[400]
-                      : FamRiseColorPaletteOld.orangeSwatch[200],
+                      ? FamRiseColorPalette.blackGreySwatch[600]
+                      : FamRiseColorPalette.white,
                   borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                    color: FamRiseColorPalette.blackGreySwatch[600]!,
+                    width: 1,
+                  ),
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 12.0),
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
                   child: Center(
                     child: Text(
                       "Dashboard",
-                      style: TextStyle(fontSize: 16),
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                        color: _tabController.index == 1
+                            ? FamRiseColorPalette.white
+                            : FamRiseColorPalette.black,
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
+          )
         ],
       ),
     );
