@@ -3,6 +3,7 @@ import 'package:famrise/pages/articles/articles_page.dart';
 import 'package:famrise/pages/tips/tips_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette_old.dart';
+import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/models/custom_notification.dart';
 import 'package:flutter/material.dart';
 
@@ -26,18 +27,21 @@ class BaseLayoutState extends State<BaseLayout> {
       message: 'You have a new message from John Doe.',
       timestamp: DateTime.now(),
       icon: Icons.message,
+      mode: Mode.couple,
     ),
     CustomNotification(
       title: 'New Comment',
       message: 'Someone commented on your post.',
       timestamp: DateTime.now(),
       icon: Icons.comment,
+      mode: Mode.family,
     ),
     CustomNotification(
       title: 'New Like',
       message: 'Your post was liked by Jane Smith.',
       timestamp: DateTime.now(),
       icon: Icons.thumb_up,
+      mode: Mode.parent,
     ),
   ];
 
@@ -113,6 +117,7 @@ class BaseLayoutState extends State<BaseLayout> {
     if (notifications.isNotEmpty) {
       return List.generate(notifications.length, (index) {
         final item = notifications[index];
+        final modeColor = item.mode.color;
         return Container(
           decoration: BoxDecoration(
             color: FamRiseColorPalette.white,
@@ -169,13 +174,13 @@ class BaseLayoutState extends State<BaseLayout> {
                   children: [
                     Icon(
                       item.icon,
-                      color: FamRiseColorPaletteOld.tealSwatch[500],
+                      color: modeColor[500],
                     ),
                     SizedBox(width: 16.0),
                     Text(
                       item.title,
                       style: TextStyle(
-                        color: FamRiseColorPaletteOld.tealSwatch[500],
+                        color: modeColor[700],
                       ),
                     ),
                   ],
