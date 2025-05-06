@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+// Use 800 for the text on the card tiles
+// Use 400 for the border of the card tiles
+
 class FamRiseColorPalette {
   static const Color primaryRed = Color(0xFFFF3854);
   static const Color mintGreen = Color(0xFF5AE4A8);

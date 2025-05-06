@@ -1,7 +1,7 @@
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette_old.dart';
-import 'package:famrise/shared/core/models/menu_action.dart';
+import 'package:famrise/shared/core/models/menu_item.dart';
 
 class HorizontalMenu extends StatelessWidget {
   final String header;

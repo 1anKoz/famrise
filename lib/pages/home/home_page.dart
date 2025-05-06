@@ -1,6 +1,6 @@
 import 'package:famrise/pages/home/couple/couple_conversations_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
-import 'package:famrise/shared/core/models/menu_action.dart';
+import 'package:famrise/shared/core/models/menu_item.dart';
 import 'package:famrise/shared/core/widgets/horizontal_menu.dart';
 import 'package:famrise/shared/core/widgets/not_implemented.dart';
 import 'package:flutter/material.dart';
