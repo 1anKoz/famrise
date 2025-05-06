@@ -1,4 +1,5 @@
 import 'package:famrise/pages/home/couple/couple_conversations_page.dart';
+import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette_old.dart';
 import 'package:famrise/shared/core/models/menu_action.dart';
 import 'package:famrise/shared/core/widgets/horizontal_menu.dart';
@@ -36,7 +37,7 @@ class _HomePageState extends State<HomePage>
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
       Container(
-          color: FamRiseColorPaletteOld.orangeSwatch[100],
+          color: FamRiseColorPalette.blackGreySwatch[50],
           //TODO: Add some animations and/or shadows to the tabbar buttons so that it will switch more smoothly
           child: Padding(
             padding: const EdgeInsets.only(
@@ -66,7 +67,7 @@ class _CustomTabBarView extends StatelessWidget {
       physics: NeverScrollableScrollPhysics(),
       children: [
         Container(
-            color: FamRiseColorPaletteOld.orangeSwatch[100],
+            color: FamRiseColorPalette.blackGreySwatch[50],
             child: Column(children: [
               HorizontalMenu(
                 header: "Couple",
@@ -90,6 +91,7 @@ class _CustomTabBarView extends StatelessWidget {
                     targetPage: NotImplemented(),
                   ),
                 ],
+                primaryColor: FamRiseColorPalette.primaryRedSwatch,
               ),
               HorizontalMenu(
                 header: "Family",
@@ -113,6 +115,7 @@ class _CustomTabBarView extends StatelessWidget {
                     targetPage: NotImplemented(),
                   ),
                 ],
+                primaryColor: FamRiseColorPalette.darkBrownSwatch,
               ),
               HorizontalMenu(
                 header: "Parent",
@@ -142,6 +145,7 @@ class _CustomTabBarView extends StatelessWidget {
                     targetPage: NotImplemented(),
                   ),
                 ],
+                primaryColor: FamRiseColorPalette.mintGreenSwatch,
               ),
             ])),
         Center(child: Text("Content for Dashboard")),
