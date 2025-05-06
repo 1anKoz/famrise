@@ -12,13 +12,14 @@ class BaseLayout extends StatefulWidget {
   const BaseLayout({super.key});
 
   @override
-  _BaseLayoutState createState() => _BaseLayoutState();
+  BaseLayoutState createState() => BaseLayoutState();
 }
 
-class _BaseLayoutState extends State<BaseLayout> {
+class BaseLayoutState extends State<BaseLayout> {
   OverlayEntry? _overlayEntry;
   int _selectedNavBarIndex = 0;
 
+  // TODO: Style notifications overlay
   List<CustomNotification> mockNotifications = [
     CustomNotification(
       title: 'New Message',

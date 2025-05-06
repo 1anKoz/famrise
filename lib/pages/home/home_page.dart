@@ -1,6 +1,5 @@
 import 'package:famrise/pages/home/couple/couple_conversations_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
-import 'package:famrise/shared/core/constants/famrise_color_palette_old.dart';
 import 'package:famrise/shared/core/models/menu_action.dart';
 import 'package:famrise/shared/core/widgets/horizontal_menu.dart';
 import 'package:famrise/shared/core/widgets/not_implemented.dart';
@@ -167,71 +166,57 @@ class _CustomTabBar extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Row(
         children: [
-          Expanded(
-            child: GestureDetector(
-              onTap: () => _tabController.animateTo(0),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: _tabController.index == 0
-                      ? FamRiseColorPalette.blackGreySwatch[600]
-                      : FamRiseColorPalette.white,
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(
-                    color: FamRiseColorPalette.blackGreySwatch[600]!,
-                    width: 1,
-                  ),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0),
-                  child: Center(
-                    child: Text(
-                      "Menu",
-                      style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
-                          color: _tabController.index == 0
-                              ? FamRiseColorPalette.white
-                              : FamRiseColorPalette.black),
-                    ),
-                  ),
+          _buildTabButton(
+            label: "Menu",
+            isSelected: _tabController.index == 0,
+            onTap: () => _tabController.animateTo(0),
+          ),
+          const SizedBox(width: 16.0),
+          _buildTabButton(
+            label: "Dashboard",
+            isSelected: _tabController.index == 1,
+            onTap: () => _tabController.animateTo(1),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTabButton({
+    required String label,
+    required bool isSelected,
+    required VoidCallback onTap,
+  }) {
+    return Expanded(
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          decoration: BoxDecoration(
+            color: isSelected
+                ? FamRiseColorPalette.blackGreySwatch[600]
+                : FamRiseColorPalette.white,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(
+              color: FamRiseColorPalette.blackGreySwatch[600]!,
+              width: 1,
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0),
+            child: Center(
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  color: isSelected
+                      ? FamRiseColorPalette.white
+                      : FamRiseColorPalette.black,
                 ),
               ),
             ),
           ),
-          const SizedBox(width: 16.0),
-          Expanded(
-            child: GestureDetector(
-              onTap: () => _tabController.animateTo(1),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: _tabController.index == 1
-                      ? FamRiseColorPalette.blackGreySwatch[600]
-                      : FamRiseColorPalette.white,
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(
-                    color: FamRiseColorPalette.blackGreySwatch[600]!,
-                    width: 1,
-                  ),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0),
-                  child: Center(
-                    child: Text(
-                      "Dashboard",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
-                        color: _tabController.index == 1
-                            ? FamRiseColorPalette.white
-                            : FamRiseColorPalette.black,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          )
-        ],
+        ),
       ),
     );
   }

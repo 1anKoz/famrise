@@ -12,11 +12,10 @@ class HorizontalMenu extends StatelessWidget {
   final double cardWidth = 150;
 
   const HorizontalMenu(
-      {Key? key,
+      {super.key,
       required this.header,
       required this.actions,
-      required this.primaryColor})
-      : super(key: key);
+      required this.primaryColor});
 
   @override
   Widget build(BuildContext context) {
@@ -30,32 +29,35 @@ class HorizontalMenu extends StatelessWidget {
         return Column(
           children: [
             const SizedBox(height: 30),
-            Row(
-              children: [
-                Expanded(
-                  child: Divider(
-                    color: primaryColor[400],
-                    thickness: 2.0,
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                  child: Text(
-                    header,
-                    style: TextStyle(
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Divider(
                       color: primaryColor[400],
-                      fontSize: 20.0,
-                      fontWeight: FontWeight.bold,
+                      thickness: 2.0,
                     ),
                   ),
-                ),
-                Expanded(
-                  child: Divider(
-                    color: primaryColor[400],
-                    thickness: 2.0,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                    child: Text(
+                      header,
+                      style: TextStyle(
+                        color: primaryColor[400],
+                        fontSize: 20.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
-                ),
-              ],
+                  Expanded(
+                    child: Divider(
+                      color: primaryColor[400],
+                      thickness: 2.0,
+                    ),
+                  ),
+                ],
+              ),
             ),
             SizedBox(
               height: cardHeight,
@@ -177,7 +179,7 @@ class HorizontalMenu extends StatelessWidget {
                                       decoration: BoxDecoration(
                                         color: FamRiseColorPaletteOld
                                             .orangeSwatch[500]!
-                                            .withOpacity(0.8),
+                                            .withValues(alpha: 0.8),
                                         borderRadius: const BorderRadius.only(
                                           bottomLeft: Radius.circular(14),
                                           bottomRight: Radius.circular(14),
