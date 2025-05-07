@@ -12,30 +12,15 @@ class CategoryList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Get the screen width
-    double screenWidth = MediaQuery.of(context).size.width;
-
-    // Calculate the number of columns based on the screen width
-    int crossAxisCount;
-    if (screenWidth < 600) {
-      crossAxisCount = 2; // Small screens
-    } else if (screenWidth < 1200) {
-      crossAxisCount = 3; // Medium screens
-    } else {
-      crossAxisCount = 4; // Large screens
-    }
-
     return GridView.builder(
-      padding: const EdgeInsets.all(8.0),
-      shrinkWrap: true,
-      physics: NeverScrollableScrollPhysics(),
+      padding: const EdgeInsets.all(16.0),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: crossAxisCount,
+        crossAxisCount: 2,
         mainAxisSpacing: 12.0,
         crossAxisSpacing: 12.0,
-        childAspectRatio: 4 / 5, // Aspect ratio of each grid item
+        childAspectRatio: 4 / 5,
       ),
-      itemCount: categories.length, // Number of items in the grid
+      itemCount: categories.length,
       itemBuilder: (BuildContext context, int index) {
         return GestureDetector(
           onTap: () {
@@ -59,7 +44,7 @@ class CategoryList extends StatelessWidget {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(14),
-                  child: Image.asset(
+                  child: Image.network(
                     categories[index].coverUrl,
                     width: double.infinity,
                     height: double.infinity,
