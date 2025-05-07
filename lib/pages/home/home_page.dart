@@ -1,5 +1,8 @@
+import 'dart:ffi';
+
 import 'package:famrise/pages/home/couple/couple_conversations_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
+import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/models/menu_item.dart';
 import 'package:famrise/shared/core/widgets/horizontal_menu.dart';
 import 'package:famrise/shared/core/widgets/not_implemented.dart';
@@ -17,6 +20,7 @@ class _HomePageState extends State<HomePage>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   Widget? _currentPage;
+  MaterialColor? _currentPageColor;
 
   @override
   void initState() {
@@ -33,9 +37,10 @@ class _HomePageState extends State<HomePage>
     super.dispose();
   }
 
-  void _navigateToPage(Widget page) {
+  void _navigateToPage(Widget page, {MaterialColor? color}) {
     setState(() {
       _currentPage = page;
+      _currentPageColor = color;
     });
   }
 
@@ -56,10 +61,27 @@ class _HomePageState extends State<HomePage>
               padding:
                   const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  IconButton(
+                  _buildActionButton(
+                    label: "Back",
                     icon: Icon(Icons.arrow_back),
-                    onPressed: _goBack,
+                    onTap: _goBack,
+                    color: _currentPageColor,
+                  ),
+                  SizedBox(width: 8),
+                  _buildActionButton(
+                    label: "Random",
+                    icon: Icon(Icons.shuffle),
+                    onTap: () {},
+                    color: _currentPageColor,
+                  ),
+                  SizedBox(width: 8),
+                  _buildActionButton(
+                    label: "Rules",
+                    icon: Icon(Icons.info_outline),
+                    onTap: () {},
+                    color: _currentPageColor,
                   ),
                 ],
               ),
@@ -89,6 +111,58 @@ class _HomePageState extends State<HomePage>
       ],
     );
   }
+
+// TODO: Try to use real buttons instead of GestureDetector
+  Widget _buildActionButton({
+    required String label,
+    required Icon icon,
+    required VoidCallback onTap,
+    MaterialColor? color,
+  }) {
+    return Expanded(
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          decoration: BoxDecoration(
+            color: FamRiseColorPalette.white,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(
+              color: color?[500] ?? FamRiseColorPalette.blackGreySwatch[600]!,
+              width: 1,
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  child: IconTheme(
+                    data: IconThemeData(
+                        color: color?[500] ??
+                            FamRiseColorPalette.blackGreySwatch[600]!),
+                    child: icon,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  child: Text(
+                    label,
+                    style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                        color: color?[500] ??
+                            FamRiseColorPalette.blackGreySwatch[600]!),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _CustomTabBarView extends StatelessWidget {
@@ -98,7 +172,7 @@ class _CustomTabBarView extends StatelessWidget {
   });
 
   final TabController tabController;
-  final Function(Widget) onNavigate;
+  final Function(Widget, {MaterialColor? color}) onNavigate;
 
   @override
   Widget build(BuildContext context) {
@@ -118,7 +192,8 @@ class _CustomTabBarView extends StatelessWidget {
                     coverUrl:
                         'https://img.freepik.com/free-vector/fast-date-couple-love_80328-57.jpg?t=st=1746457148~exp=1746460748~hmac=f18313afe92b9b63cd55f22f8df3c9c195162a1e5bb32c900c4ef17d57467852&w=1060',
                     targetPage: CoupleConversationsPage(),
-                    onTap: () => onNavigate(CoupleConversationsPage()),
+                    onTap: () => onNavigate(CoupleConversationsPage(),
+                        color: Mode.couple.color),
                   ),
                   MenuItem(
                     name: 'Self-care',
@@ -132,10 +207,12 @@ class _CustomTabBarView extends StatelessWidget {
                     coverUrl:
                         'https://img.freepik.com/free-vector/happy-valentine-flat-illustration-design-set_23-2149242637.jpg?t=st=1746457382~exp=1746460982~hmac=fc72c960c1433191fd45d2d882d4090c0f83762467a58ef570db3a6a27990b74&w=740',
                     targetPage: NotImplemented(),
-                    onTap: () => onNavigate(NotImplemented()),
+                    onTap: () => onNavigate(
+                      NotImplemented(),
+                    ),
                   ),
                 ],
-                primaryColor: FamRiseColorPalette.primaryRedSwatch,
+                primaryColor: Mode.couple.color,
               ),
               HorizontalMenu(
                 header: "Family",
@@ -162,7 +239,7 @@ class _CustomTabBarView extends StatelessWidget {
                     onTap: () => onNavigate(NotImplemented()),
                   ),
                 ],
-                primaryColor: FamRiseColorPalette.mintGreenSwatch,
+                primaryColor: Mode.family.color,
               ),
               HorizontalMenu(
                 header: "Parent",
@@ -196,7 +273,7 @@ class _CustomTabBarView extends StatelessWidget {
                     onTap: () => onNavigate(NotImplemented()),
                   ),
                 ],
-                primaryColor: FamRiseColorPalette.skyBlueSwatch,
+                primaryColor: Mode.parent.color,
               ),
             ],
           ),
