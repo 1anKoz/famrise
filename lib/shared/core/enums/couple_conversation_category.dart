@@ -1,13 +1,13 @@
 enum CoupleConversationCategory {
   // Chores,
   // FreeTime,
-  Activities,
+  activities,
   // School,
   // Friends,
-  FamilyRelationships,
+  familyRelationships,
   // Money,
   // Future,
-  Dreams,
+  dreams,
   // Hobbys,
   // Traditions,
   // Emotions,
@@ -21,16 +21,16 @@ enum CoupleConversationCategory {
 }
 
 class CoupleConversationCategoryValues {
-  static const Map<CoupleConversationCategory, String> values = {
+  static const Map<CoupleConversationCategory, String> names = {
     // ConversationCasualCategory.Chores: "Chores",
     // ConversationCasualCategory.FreeTime: "Free Time",
-    CoupleConversationCategory.Activities: "Activities",
+    CoupleConversationCategory.activities: "Activities",
     // ConversationCasualCategory.School: "School",
     // ConversationCasualCategory.Friends: "Friends",
-    CoupleConversationCategory.FamilyRelationships: "Family Relationships",
+    CoupleConversationCategory.familyRelationships: "Family Relationships",
     // ConversationCasualCategory.Money: "Money",
     // ConversationCasualCategory.Future: "Future",
-    CoupleConversationCategory.Dreams: "Dreams",
+    CoupleConversationCategory.dreams: "Dreams",
     // ConversationCasualCategory.Hobbys: "Hobbys",
     // ConversationCasualCategory.Traditions: "Traditions",
     // ConversationCasualCategory.Emotions: "Emotions",
@@ -41,5 +41,14 @@ class CoupleConversationCategoryValues {
     // ConversationCasualCategory.Growth: "Growth",
     // ConversationCasualCategory.Holidays: "Holidays",
     // ConversationCasualCategory.Goals: "Goals",
+  };
+
+  static const Map<CoupleConversationCategory, String> imageUrls = {
+    CoupleConversationCategory.activities:
+        'https://img.freepik.com/free-vector/couple-doing-leisure-outdoor-activities_74855-5267.jpg',
+    CoupleConversationCategory.familyRelationships:
+        'https://img.freepik.com/free-vector/big-happy-family-portrait_74855-5255.jpg',
+    CoupleConversationCategory.dreams:
+        'https://img.freepik.com/free-vector/dreaming-concept-illustration_114360-1731.jpg',
   };
 }

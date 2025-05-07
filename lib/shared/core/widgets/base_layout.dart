@@ -92,16 +92,6 @@ class BaseLayoutState extends State<BaseLayout> {
     });
   }
 
-  Future<bool> _onWillPop() async {
-    final NavigatorState currentNavigator =
-        _navigatorKeys[_selectedNavBarIndex].currentState!;
-    if (currentNavigator.canPop()) {
-      currentNavigator.pop();
-      return false;
-    }
-    return true;
-  }
-
   void _showRightPanel(BuildContext context) {
     _overlayEntry = _createOverlayEntry();
     Overlay.of(context).insert(_overlayEntry!);
@@ -260,8 +250,18 @@ class BaseLayoutState extends State<BaseLayout> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: _onWillPop,
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (bool didPop) async {
+        if (didPop) return;
+
+        final NavigatorState currentNavigator =
+            _navigatorKeys[_selectedNavBarIndex].currentState!;
+
+        if (currentNavigator.canPop()) {
+          currentNavigator.pop();
+        }
+      },
       child: Scaffold(
         appBar: AppBar(
           shape: Border(

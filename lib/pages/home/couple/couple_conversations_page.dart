@@ -1,76 +1,90 @@
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/couple_conversation_category.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
-import 'package:famrise/shared/core/models/conversation_category_tile.dart';
-import 'package:famrise/shared/core/widgets/category_list.dart';
 import 'package:flutter/material.dart';
 
+//TODO: display only those categories that have decks
 class CoupleConversationsPage extends StatelessWidget {
-  CoupleConversationsPage({super.key});
+  final Mode mode = Mode.couple;
+  final categories = CoupleConversationCategory.values;
 
-  final List<ConversationCategoryTile> coupleConversationCategories = [
-    ConversationCategoryTile(
-      name: 'Daily Life',
-      category: CoupleConversationCategory.Activities,
-      coverUrl:
-          'https://img.freepik.com/free-vector/young-couple-cooking-together-kitchen_74855-5240.jpg',
-    ),
-    ConversationCategoryTile(
-      name: 'Future Plans',
-      category: CoupleConversationCategory.Dreams,
-      coverUrl:
-          'https://img.freepik.com/free-vector/couple-planning-their-wedding_23-2148507022.jpg',
-    ),
-    ConversationCategoryTile(
-      name: 'Relationship',
-      category: CoupleConversationCategory.FamilyRelationships,
-      coverUrl:
-          'https://img.freepik.com/free-vector/hand-drawn-couple-talking-illustration_23-2149163148.jpg',
-    ),
-    ConversationCategoryTile(
-      name: 'Intimacy',
-      category: CoupleConversationCategory.Dreams,
-      coverUrl:
-          'https://img.freepik.com/free-vector/hand-drawn-couple-love_23-2149143548.jpg',
-    ),
-    ConversationCategoryTile(
-      name: 'Finances',
-      category: CoupleConversationCategory.Activities,
-      coverUrl:
-          'https://img.freepik.com/free-vector/family-budget-planning-flat-vector-illustration_74855-4830.jpg',
-    ),
-    ConversationCategoryTile(
-      name: 'Personal Growth',
-      category: CoupleConversationCategory.FamilyRelationships,
-      coverUrl:
-          'https://img.freepik.com/free-vector/therapy-concept-illustration_114360-2965.jpg',
-    ),
-    ConversationCategoryTile(
-      name: 'Intimacy',
-      category: CoupleConversationCategory.Dreams,
-      coverUrl:
-          'https://img.freepik.com/free-vector/hand-drawn-couple-love_23-2149143548.jpg',
-    ),
-    ConversationCategoryTile(
-      name: 'Finances',
-      category: CoupleConversationCategory.Activities,
-      coverUrl:
-          'https://img.freepik.com/free-vector/family-budget-planning-flat-vector-illustration_74855-4830.jpg',
-    ),
-    ConversationCategoryTile(
-      name: 'Personal Growth',
-      category: CoupleConversationCategory.FamilyRelationships,
-      coverUrl:
-          'https://img.freepik.com/free-vector/therapy-concept-illustration_114360-2965.jpg',
-    ),
-  ];
+  const CoupleConversationsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: FamRiseColorPalette.blackGreySwatch[50],
-      child: CategoryList(
-          categories: coupleConversationCategories, mode: Mode.couple),
-    );
+        color: FamRiseColorPalette.blackGreySwatch[50],
+        child: GridView.builder(
+          padding: const EdgeInsets.all(16.0),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            mainAxisSpacing: 12.0,
+            crossAxisSpacing: 12.0,
+            childAspectRatio: 4 / 5,
+          ),
+          itemCount: categories.length,
+          itemBuilder: (BuildContext context, int index) {
+            final category = categories[index];
+            return GestureDetector(
+              onTap: () {
+                // Navigator.push(
+                //   context,
+                //   MaterialPageRoute(
+                //     builder: (context) =>
+                //         DecksPage(category: categories[index].category),
+                //   ),
+                // );
+              },
+              child: Container(
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: mode.color[500]!,
+                    width: 2.0,
+                  ),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Stack(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: Image.network(
+                        CoupleConversationCategoryValues.imageUrls[category]!,
+                        width: double.infinity,
+                        height: double.infinity,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    Positioned(
+                      bottom: 0,
+                      left: 0,
+                      right: 0,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 4.0, horizontal: 8.0),
+                        decoration: BoxDecoration(
+                          color: FamRiseColorPalette.blackGreySwatch[100]!
+                              .withValues(alpha: 0.8),
+                          borderRadius: BorderRadius.only(
+                            bottomLeft: Radius.circular(14),
+                            bottomRight: Radius.circular(14),
+                          ),
+                        ),
+                        child: Text(
+                          CoupleConversationCategoryValues.names[category]!,
+                          style: TextStyle(
+                            color: mode.color[700],
+                            fontSize: 16.0,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ));
   }
 }

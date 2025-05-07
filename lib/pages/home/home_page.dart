@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:famrise/pages/home/couple/couple_conversations_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
