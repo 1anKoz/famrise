@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 
 class MenuItem {
-  String name;
-  String coverUrl;
-  Widget targetPage;
-  //TODO: Add action property that will define what action will be executed when the action is clicked
+  final String name;
+  final String coverUrl;
+  final Widget targetPage;
+  final VoidCallback? onTap;
 
-  MenuItem(
-      {required this.name, required this.coverUrl, required this.targetPage});
+  MenuItem({
+    required this.name,
+    required this.coverUrl,
+    required this.targetPage,
+    this.onTap,
+  });
 }

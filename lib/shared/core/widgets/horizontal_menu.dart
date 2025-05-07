@@ -72,14 +72,16 @@ class HorizontalMenu extends StatelessWidget {
                       itemCount: actions.length,
                       itemBuilder: (context, index) {
                         return GestureDetector(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => actions[index].targetPage,
-                              ),
-                            );
-                          },
+                          onTap: actions[index].onTap ??
+                              () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        actions[index].targetPage,
+                                  ),
+                                );
+                              },
                           child: Container(
                             width: cardWidth,
                             decoration: BoxDecoration(
@@ -138,14 +140,15 @@ class HorizontalMenu extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: actions.map((action) {
                           return GestureDetector(
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => action.targetPage,
-                                ),
-                              );
-                            },
+                            onTap: action.onTap ??
+                                () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => action.targetPage,
+                                    ),
+                                  );
+                                },
                             child: Container(
                               width: cardWidth,
                               margin:

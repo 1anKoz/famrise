@@ -16,6 +16,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
+  Widget? _currentPage;
 
   @override
   void initState() {
@@ -32,42 +33,83 @@ class _HomePageState extends State<HomePage>
     super.dispose();
   }
 
+  void _navigateToPage(Widget page) {
+    setState(() {
+      _currentPage = page;
+    });
+  }
+
+  void _goBack() {
+    setState(() {
+      _currentPage = null;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
-      Container(
-          color: FamRiseColorPalette.blackGreySwatch[50],
-          //TODO: Add some animations and/or shadows to the tabbar buttons so that it will switch more smoothly
-          child: Padding(
-            padding: const EdgeInsets.only(
-              top: 8.0,
-              bottom: 8.0,
+    if (_currentPage != null) {
+      return Column(
+        children: [
+          Container(
+            color: FamRiseColorPalette.blackGreySwatch[50],
+            child: Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+              child: Row(
+                children: [
+                  IconButton(
+                    icon: Icon(Icons.arrow_back),
+                    onPressed: _goBack,
+                  ),
+                ],
+              ),
             ),
+          ),
+          Expanded(child: _currentPage!),
+        ],
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Container(
+          color: FamRiseColorPalette.blackGreySwatch[50],
+          child: Padding(
+            padding: const EdgeInsets.only(top: 8.0, bottom: 8.0),
             child: _CustomTabBar(tabController: _tabController),
-          )),
-      Expanded(
-        child: _CustomTabBarView(tabController: _tabController),
-      ),
-    ]);
+          ),
+        ),
+        Expanded(
+          child: _CustomTabBarView(
+            tabController: _tabController,
+            onNavigate: _navigateToPage,
+          ),
+        ),
+      ],
+    );
   }
 }
 
 class _CustomTabBarView extends StatelessWidget {
   const _CustomTabBarView({
-    required TabController tabController,
-  }) : _tabController = tabController;
+    required this.tabController,
+    required this.onNavigate,
+  });
 
-  final TabController _tabController;
+  final TabController tabController;
+  final Function(Widget) onNavigate;
 
   @override
   Widget build(BuildContext context) {
     return TabBarView(
-      controller: _tabController,
+      controller: tabController,
       physics: NeverScrollableScrollPhysics(),
       children: [
         Container(
-            color: FamRiseColorPalette.blackGreySwatch[50],
-            child: Column(children: [
+          color: FamRiseColorPalette.blackGreySwatch[50],
+          child: Column(
+            children: [
               HorizontalMenu(
                 header: "Couple",
                 actions: [
@@ -76,18 +118,21 @@ class _CustomTabBarView extends StatelessWidget {
                     coverUrl:
                         'https://img.freepik.com/free-vector/fast-date-couple-love_80328-57.jpg?t=st=1746457148~exp=1746460748~hmac=f18313afe92b9b63cd55f22f8df3c9c195162a1e5bb32c900c4ef17d57467852&w=1060',
                     targetPage: CoupleConversationsPage(),
+                    onTap: () => onNavigate(CoupleConversationsPage()),
                   ),
                   MenuItem(
                     name: 'Self-care',
                     coverUrl:
                         'https://img.freepik.com/free-vector/hand-drawn-toxic-relationship-illustration_23-2150790185.jpg?t=st=1746457282~exp=1746460882~hmac=1b3b26112602b8f1b0e784009147cbf50f64e7184f36a68b79d375560547ca5c&w=740',
                     targetPage: NotImplemented(),
+                    onTap: () => onNavigate(NotImplemented()),
                   ),
                   MenuItem(
                     name: 'Growth',
                     coverUrl:
                         'https://img.freepik.com/free-vector/happy-valentine-flat-illustration-design-set_23-2149242637.jpg?t=st=1746457382~exp=1746460982~hmac=fc72c960c1433191fd45d2d882d4090c0f83762467a58ef570db3a6a27990b74&w=740',
                     targetPage: NotImplemented(),
+                    onTap: () => onNavigate(NotImplemented()),
                   ),
                 ],
                 primaryColor: FamRiseColorPalette.primaryRedSwatch,
@@ -100,21 +145,24 @@ class _CustomTabBarView extends StatelessWidget {
                     coverUrl:
                         'https://img.freepik.com/premium-vector/family-conversation-isolated-cartoon-vector-illustration_107173-34826.jpg?w=740',
                     targetPage: NotImplemented(),
+                    onTap: () => onNavigate(NotImplemented()),
                   ),
                   MenuItem(
                     name: 'Activities',
                     coverUrl:
                         'https://img.freepik.com/free-vector/hand-drawn-family-moments-illustration_23-2150220315.jpg?t=st=1746457596~exp=1746461196~hmac=187f86d4dba955fb4ce2b1bd246bcd9eefb3ace9dd0b25e87b7c6521b3a3c2be&w=1060',
                     targetPage: NotImplemented(),
+                    onTap: () => onNavigate(NotImplemented()),
                   ),
                   MenuItem(
                     name: 'Growth',
                     coverUrl:
                         'https://imgs.search.brave.com/6m3xgQN3DlbdTGDHkHgGvbXk5QyaqyaVM6NfkR1Crj0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA3LzQxLzcxLzkz/LzM2MF9GXzc0MTcx/OTM5NF9DOUJQM1li/aVhTSjdXc3BTREx0/S2RZeFpLS1dsZjBK/ei5qcGc',
                     targetPage: NotImplemented(),
+                    onTap: () => onNavigate(NotImplemented()),
                   ),
                 ],
-                primaryColor: FamRiseColorPalette.darkBrownSwatch,
+                primaryColor: FamRiseColorPalette.mintGreenSwatch,
               ),
               HorizontalMenu(
                 header: "Parent",
@@ -122,31 +170,37 @@ class _CustomTabBarView extends StatelessWidget {
                   MenuItem(
                     name: 'Talks',
                     coverUrl:
-                        'https://img.freepik.com/free-vector/child-therapy-concept-illustration_114360-21382.jpg?ga=GA1.1.1254697672.1743771147&semt=ais_hybrid&w=740',
+                        'https://img.freepik.com/free-vector/asian-family-concept-illustration_114360-12099.jpg?t=st=1746640286~exp=1746643886~hmac=684cd45aac03092bcc9fdba7bb974922d3a74f383855123afff0c63da6279999&w=740',
                     targetPage: NotImplemented(),
+                    onTap: () => onNavigate(NotImplemented()),
                   ),
                   MenuItem(
                     name: 'Upbringing',
                     coverUrl:
-                        'https://imgs.search.brave.com/6m3xgQN3DlbdTGDHkHgGvbXk5QyaqyaVM6NfkR1Crj0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA3LzQxLzcxLzkz/LzM2MF9GXzc0MTcx/OTM5NF9DOUJQM1li/aVhTSjdXc3BTREx0/S2RZeFpLS1dsZjBK/ei5qcGc',
+                        'https://img.freepik.com/premium-vector/family-hikes-mountains-morning_701961-8958.jpg?w=996',
                     targetPage: NotImplemented(),
+                    onTap: () => onNavigate(NotImplemented()),
                   ),
                   MenuItem(
                     name: 'Guidance',
                     coverUrl:
-                        'https://imgs.search.brave.com/6m3xgQN3DlbdTGDHkHgGvbXk5QyaqyaVM6NfkR1Crj0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA3LzQxLzcxLzkz/LzM2MF9GXzc0MTcx/OTM5NF9DOUJQM1li/aVhTSjdXc3BTREx0/S2RZeFpLS1dsZjBK/ei5qcGc',
+                        'https://img.freepik.com/free-vector/unmarried-parents-abstract-concept-vector-illustration-unmarried-couple-fighting-partners-living-together-single-pregnant-woman-divorce-separation-unwed-mother-abstract-metaphor_335657-1381.jpg?t=st=1746640289~exp=1746643889~hmac=a9a689cb9fd71c2347f7ae5b14b05ca05677044f563f7f7b75839ebb021e3c89&w=740',
                     targetPage: NotImplemented(),
+                    onTap: () => onNavigate(NotImplemented()),
                   ),
                   MenuItem(
                     name: 'Growth',
                     coverUrl:
-                        'https://imgs.search.brave.com/6m3xgQN3DlbdTGDHkHgGvbXk5QyaqyaVM6NfkR1Crj0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA3LzQxLzcxLzkz/LzM2MF9GXzc0MTcx/OTM5NF9DOUJQM1li/aVhTSjdXc3BTREx0/S2RZeFpLS1dsZjBK/ei5qcGc',
+                        'https://img.freepik.com/free-vector/unmarried-parents-abstract-concept-vector-illustration-unmarried-couple-fighting-partners-living-together-single-pregnant-woman-divorce-separation-unwed-mother-abstract-metaphor_335657-1381.jpg?t=st=1746640289~exp=1746643889~hmac=a9a689cb9fd71c2347f7ae5b14b05ca05677044f563f7f7b75839ebb021e3c89&w=740',
                     targetPage: NotImplemented(),
+                    onTap: () => onNavigate(NotImplemented()),
                   ),
                 ],
-                primaryColor: FamRiseColorPalette.mintGreenSwatch,
+                primaryColor: FamRiseColorPalette.skyBlueSwatch,
               ),
-            ])),
+            ],
+          ),
+        ),
         Center(child: Text("Content for Dashboard")),
       ],
     );

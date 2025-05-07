@@ -19,8 +19,13 @@ class BaseLayout extends StatefulWidget {
 class BaseLayoutState extends State<BaseLayout> {
   OverlayEntry? _overlayEntry;
   int _selectedNavBarIndex = 0;
+  final List<GlobalKey<NavigatorState>> _navigatorKeys = [
+    GlobalKey<NavigatorState>(),
+    GlobalKey<NavigatorState>(),
+    GlobalKey<NavigatorState>(),
+    GlobalKey<NavigatorState>(),
+  ];
 
-  // TODO: Style notifications overlay
   List<CustomNotification> mockNotifications = [
     CustomNotification(
       title: 'New Message',
@@ -45,17 +50,56 @@ class BaseLayoutState extends State<BaseLayout> {
     ),
   ];
 
-  final List<Widget> _pages = [
-    const HomePage(title: 'Home'),
-    const TipsPage(),
-    const ArticlesPage(),
-    const MorePage(),
-  ];
+  final List<Widget> _pages = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _pages.addAll([
+      Navigator(
+        key: _navigatorKeys[0],
+        onGenerateRoute: (settings) => MaterialPageRoute(
+          builder: (context) => const HomePage(title: 'Home'),
+        ),
+      ),
+      Navigator(
+        key: _navigatorKeys[1],
+        onGenerateRoute: (settings) => MaterialPageRoute(
+          builder: (context) => const TipsPage(),
+        ),
+      ),
+      Navigator(
+        key: _navigatorKeys[2],
+        onGenerateRoute: (settings) => MaterialPageRoute(
+          builder: (context) => const ArticlesPage(),
+        ),
+      ),
+      Navigator(
+        key: _navigatorKeys[3],
+        onGenerateRoute: (settings) => MaterialPageRoute(
+          builder: (context) => const MorePage(),
+        ),
+      ),
+    ]);
+  }
 
   void _onItemTapped(int index) {
+    if (index == _selectedNavBarIndex) {
+      _navigatorKeys[index].currentState?.popUntil((route) => route.isFirst);
+    }
     setState(() {
       _selectedNavBarIndex = index;
     });
+  }
+
+  Future<bool> _onWillPop() async {
+    final NavigatorState currentNavigator =
+        _navigatorKeys[_selectedNavBarIndex].currentState!;
+    if (currentNavigator.canPop()) {
+      currentNavigator.pop();
+      return false;
+    }
+    return true;
   }
 
   void _showRightPanel(BuildContext context) {
@@ -216,87 +260,90 @@ class BaseLayoutState extends State<BaseLayout> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        shape: Border(
-          bottom: BorderSide(
-            color: FamRiseColorPalette.blackGreySwatch[100]!,
-            width: 1.0,
-          ),
-        ),
-        backgroundColor: FamRiseColorPalette.white,
-        title: const Text("FamRise"),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16.0, bottom: 8.0),
-            child: Stack(
-              children: [
-                IconButton(
-                  icon: Icon(
-                    Icons.notifications_none,
-                    size: 32,
-                  ),
-                  onPressed: () {
-                    _showRightPanel(context);
-                  },
-                ),
-                if (mockNotifications.isNotEmpty)
-                  Positioned(
-                    right: 10,
-                    top: 10,
-                    child: Container(
-                      width: 10,
-                      height: 10,
-                      decoration: BoxDecoration(
-                        color: Colors.red,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
-      body: IndexedStack(
-        index: _selectedNavBarIndex,
-        children: _pages,
-      ),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: FamRiseColorPalette.blackGreySwatch[800],
-          border: Border(
-            top: BorderSide(
+    return WillPopScope(
+      onWillPop: _onWillPop,
+      child: Scaffold(
+        appBar: AppBar(
+          shape: Border(
+            bottom: BorderSide(
               color: FamRiseColorPalette.blackGreySwatch[100]!,
               width: 1.0,
             ),
           ),
-        ),
-        child: BottomNavigationBar(
-          type: BottomNavigationBarType.fixed,
           backgroundColor: FamRiseColorPalette.white,
-          selectedItemColor: FamRiseColorPalette.blackGreySwatch[800],
-          unselectedItemColor: FamRiseColorPalette.blackGreySwatch[200],
-          currentIndex: _selectedNavBarIndex,
-          onTap: _onItemTapped,
-          items: const <BottomNavigationBarItem>[
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home),
-              label: 'Home',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.tips_and_updates_outlined),
-              label: 'Tips',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.newspaper),
-              label: 'Articles',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.more_horiz),
-              label: 'More',
+          title: const Text("FamRise"),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: 16.0, bottom: 8.0),
+              child: Stack(
+                children: [
+                  IconButton(
+                    icon: Icon(
+                      Icons.notifications_none,
+                      size: 32,
+                    ),
+                    onPressed: () {
+                      _showRightPanel(context);
+                    },
+                  ),
+                  if (mockNotifications.isNotEmpty)
+                    Positioned(
+                      right: 10,
+                      top: 10,
+                      child: Container(
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          color: Colors.red,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
           ],
+        ),
+        body: IndexedStack(
+          index: _selectedNavBarIndex,
+          children: _pages,
+        ),
+        bottomNavigationBar: Container(
+          decoration: BoxDecoration(
+            color: FamRiseColorPalette.blackGreySwatch[800],
+            border: Border(
+              top: BorderSide(
+                color: FamRiseColorPalette.blackGreySwatch[100]!,
+                width: 1.0,
+              ),
+            ),
+          ),
+          child: BottomNavigationBar(
+            type: BottomNavigationBarType.fixed,
+            backgroundColor: FamRiseColorPalette.white,
+            selectedItemColor: FamRiseColorPalette.blackGreySwatch[800],
+            unselectedItemColor: FamRiseColorPalette.blackGreySwatch[200],
+            currentIndex: _selectedNavBarIndex,
+            onTap: _onItemTapped,
+            items: const <BottomNavigationBarItem>[
+              BottomNavigationBarItem(
+                icon: Icon(Icons.home),
+                label: 'Home',
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.tips_and_updates_outlined),
+                label: 'Tips',
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.newspaper),
+                label: 'Articles',
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.more_horiz),
+                label: 'More',
+              ),
+            ],
+          ),
         ),
       ),
     );
