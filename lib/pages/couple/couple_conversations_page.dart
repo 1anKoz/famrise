@@ -32,7 +32,7 @@ class CoupleConversationsPage extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                     builder: (context) =>
-                        CoupleDecksPage(category: categories[index].name),
+                        CoupleDecksPage(category: categories[index]),
                   ),
                 );
               },

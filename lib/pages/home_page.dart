@@ -6,7 +6,6 @@ import 'package:famrise/shared/core/widgets/horizontal_menu.dart';
 import 'package:famrise/shared/core/widgets/not_implemented.dart';
 import 'package:flutter/material.dart';
 
-//TODO: Create a decks page for each category
 //TODO: Create a page for cards in the deck
 //TODO: Add the same layout in the family
 //TODO: Remove deprecations

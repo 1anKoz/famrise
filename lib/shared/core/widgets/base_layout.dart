@@ -19,7 +19,12 @@ class BaseLayout extends StatefulWidget {
 class BaseLayoutState extends State<BaseLayout> {
   OverlayEntry? _overlayEntry;
   int _selectedNavBarIndex = 0;
-  final List<GlobalKey<NavigatorState>> _navigatorKeys = [];
+  final List<GlobalKey<NavigatorState>> _navigatorKeys = [
+    GlobalKey<NavigatorState>(),
+    GlobalKey<NavigatorState>(),
+    GlobalKey<NavigatorState>(),
+    GlobalKey<NavigatorState>(),
+  ];
 
   List<CustomNotification> mockNotifications = [
     CustomNotification(
