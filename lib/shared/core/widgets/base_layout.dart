@@ -1,4 +1,4 @@
-import 'package:famrise/pages/home/home_page.dart';
+import 'package:famrise/pages/home_page.dart';
 import 'package:famrise/pages/articles/articles_page.dart';
 import 'package:famrise/pages/tips/tips_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
@@ -7,7 +7,7 @@ import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/models/custom_notification.dart';
 import 'package:flutter/material.dart';
 
-import '../../../pages/more/more_page.dart';
+import '../../../pages/more_page.dart';
 
 class BaseLayout extends StatefulWidget {
   const BaseLayout({super.key});
@@ -19,12 +19,7 @@ class BaseLayout extends StatefulWidget {
 class BaseLayoutState extends State<BaseLayout> {
   OverlayEntry? _overlayEntry;
   int _selectedNavBarIndex = 0;
-  final List<GlobalKey<NavigatorState>> _navigatorKeys = [
-    GlobalKey<NavigatorState>(),
-    GlobalKey<NavigatorState>(),
-    GlobalKey<NavigatorState>(),
-    GlobalKey<NavigatorState>(),
-  ];
+  final List<GlobalKey<NavigatorState>> _navigatorKeys = [];
 
   List<CustomNotification> mockNotifications = [
     CustomNotification(
@@ -50,38 +45,12 @@ class BaseLayoutState extends State<BaseLayout> {
     ),
   ];
 
-  final List<Widget> _pages = [];
-
-  @override
-  void initState() {
-    super.initState();
-    _pages.addAll([
-      Navigator(
-        key: _navigatorKeys[0],
-        onGenerateRoute: (settings) => MaterialPageRoute(
-          builder: (context) => const HomePage(title: 'Home'),
-        ),
-      ),
-      Navigator(
-        key: _navigatorKeys[1],
-        onGenerateRoute: (settings) => MaterialPageRoute(
-          builder: (context) => const TipsPage(),
-        ),
-      ),
-      Navigator(
-        key: _navigatorKeys[2],
-        onGenerateRoute: (settings) => MaterialPageRoute(
-          builder: (context) => const ArticlesPage(),
-        ),
-      ),
-      Navigator(
-        key: _navigatorKeys[3],
-        onGenerateRoute: (settings) => MaterialPageRoute(
-          builder: (context) => const MorePage(),
-        ),
-      ),
-    ]);
-  }
+  final List<Widget> _pages = [
+    HomePage(),
+    TipsPage(),
+    ArticlesPage(),
+    MorePage(),
+  ];
 
   void _onItemTapped(int index) {
     if (index == _selectedNavBarIndex) {

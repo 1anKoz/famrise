@@ -1,3 +1,4 @@
+import 'package:famrise/pages/couple/couple_decks_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/couple_conversation_category.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
@@ -27,13 +28,13 @@ class CoupleConversationsPage extends StatelessWidget {
             final category = categories[index];
             return GestureDetector(
               onTap: () {
-                // Navigator.push(
-                //   context,
-                //   MaterialPageRoute(
-                //     builder: (context) =>
-                //         DecksPage(category: categories[index].category),
-                //   ),
-                // );
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        CoupleDecksPage(category: categories[index].name),
+                  ),
+                );
               },
               child: Container(
                 decoration: BoxDecoration(
