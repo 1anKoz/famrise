@@ -114,53 +114,52 @@ class _HomePageState extends State<HomePage>
     );
   }
 
-// TODO: Try to use real buttons instead of GestureDetector
   Widget _buildActionButton({
     required String label,
     required Icon icon,
     required VoidCallback onTap,
     MaterialColor? color,
   }) {
+    final buttonColor =
+        color?[500] ?? FamRiseColorPalette.blackGreySwatch[600]!;
+
     return Expanded(
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          decoration: BoxDecoration(
-            color: FamRiseColorPalette.white,
+      child: OutlinedButton(
+        onPressed: onTap,
+        style: OutlinedButton.styleFrom(
+          padding: const EdgeInsets.symmetric(vertical: 8.0),
+          overlayColor: buttonColor.withValues(alpha: 0.6),
+          backgroundColor: FamRiseColorPalette.white,
+          side: BorderSide(
+            color: buttonColor,
+            width: 1.5,
+          ),
+          shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(
-              color: color?[500] ?? FamRiseColorPalette.blackGreySwatch[600]!,
-              width: 1,
-            ),
           ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8.0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                  child: IconTheme(
-                    data: IconThemeData(
-                        color: color?[500] ??
-                            FamRiseColorPalette.blackGreySwatch[600]!),
-                    child: icon,
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                  child: Text(
-                    label,
-                    style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
-                        color: color?[500] ??
-                            FamRiseColorPalette.blackGreySwatch[600]!),
-                  ),
-                ),
-              ],
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              child: IconTheme(
+                data: IconThemeData(color: buttonColor),
+                child: icon,
+              ),
             ),
-          ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: buttonColor,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -193,7 +192,6 @@ class _CustomTabBarView extends StatelessWidget {
                     name: 'Conversations',
                     coverUrl:
                         'https://img.freepik.com/free-vector/fast-date-couple-love_80328-57.jpg?t=st=1746457148~exp=1746460748~hmac=f18313afe92b9b63cd55f22f8df3c9c195162a1e5bb32c900c4ef17d57467852&w=1060',
-                    targetPage: CoupleConversationsPage(),
                     onTap: () => onNavigate(CoupleConversationsPage(),
                         color: Mode.couple.color),
                   ),
@@ -201,14 +199,12 @@ class _CustomTabBarView extends StatelessWidget {
                     name: 'Self-care',
                     coverUrl:
                         'https://img.freepik.com/free-vector/hand-drawn-toxic-relationship-illustration_23-2150790185.jpg?t=st=1746457282~exp=1746460882~hmac=1b3b26112602b8f1b0e784009147cbf50f64e7184f36a68b79d375560547ca5c&w=740',
-                    targetPage: NotImplemented(),
                     onTap: () => onNavigate(NotImplemented()),
                   ),
                   MenuItem(
                     name: 'Growth',
                     coverUrl:
                         'https://img.freepik.com/free-vector/happy-valentine-flat-illustration-design-set_23-2149242637.jpg?t=st=1746457382~exp=1746460982~hmac=fc72c960c1433191fd45d2d882d4090c0f83762467a58ef570db3a6a27990b74&w=740',
-                    targetPage: NotImplemented(),
                     onTap: () => onNavigate(
                       NotImplemented(),
                     ),
@@ -223,21 +219,18 @@ class _CustomTabBarView extends StatelessWidget {
                     name: 'Conversations',
                     coverUrl:
                         'https://img.freepik.com/premium-vector/family-conversation-isolated-cartoon-vector-illustration_107173-34826.jpg?w=740',
-                    targetPage: NotImplemented(),
                     onTap: () => onNavigate(NotImplemented()),
                   ),
                   MenuItem(
                     name: 'Activities',
                     coverUrl:
                         'https://img.freepik.com/free-vector/hand-drawn-family-moments-illustration_23-2150220315.jpg?t=st=1746457596~exp=1746461196~hmac=187f86d4dba955fb4ce2b1bd246bcd9eefb3ace9dd0b25e87b7c6521b3a3c2be&w=1060',
-                    targetPage: NotImplemented(),
                     onTap: () => onNavigate(NotImplemented()),
                   ),
                   MenuItem(
                     name: 'Growth',
                     coverUrl:
                         'https://imgs.search.brave.com/6m3xgQN3DlbdTGDHkHgGvbXk5QyaqyaVM6NfkR1Crj0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA3LzQxLzcxLzkz/LzM2MF9GXzc0MTcx/OTM5NF9DOUJQM1li/aVhTSjdXc3BTREx0/S2RZeFpLS1dsZjBK/ei5qcGc',
-                    targetPage: NotImplemented(),
                     onTap: () => onNavigate(NotImplemented()),
                   ),
                 ],
@@ -250,28 +243,24 @@ class _CustomTabBarView extends StatelessWidget {
                     name: 'Talks',
                     coverUrl:
                         'https://img.freepik.com/free-vector/asian-family-concept-illustration_114360-12099.jpg?t=st=1746640286~exp=1746643886~hmac=684cd45aac03092bcc9fdba7bb974922d3a74f383855123afff0c63da6279999&w=740',
-                    targetPage: NotImplemented(),
                     onTap: () => onNavigate(NotImplemented()),
                   ),
                   MenuItem(
                     name: 'Upbringing',
                     coverUrl:
                         'https://img.freepik.com/premium-vector/family-hikes-mountains-morning_701961-8958.jpg?w=996',
-                    targetPage: NotImplemented(),
                     onTap: () => onNavigate(NotImplemented()),
                   ),
                   MenuItem(
                     name: 'Guidance',
                     coverUrl:
                         'https://img.freepik.com/free-vector/unmarried-parents-abstract-concept-vector-illustration-unmarried-couple-fighting-partners-living-together-single-pregnant-woman-divorce-separation-unwed-mother-abstract-metaphor_335657-1381.jpg?t=st=1746640289~exp=1746643889~hmac=a9a689cb9fd71c2347f7ae5b14b05ca05677044f563f7f7b75839ebb021e3c89&w=740',
-                    targetPage: NotImplemented(),
                     onTap: () => onNavigate(NotImplemented()),
                   ),
                   MenuItem(
                     name: 'Growth',
                     coverUrl:
                         'https://img.freepik.com/free-vector/unmarried-parents-abstract-concept-vector-illustration-unmarried-couple-fighting-partners-living-together-single-pregnant-woman-divorce-separation-unwed-mother-abstract-metaphor_335657-1381.jpg?t=st=1746640289~exp=1746643889~hmac=a9a689cb9fd71c2347f7ae5b14b05ca05677044f563f7f7b75839ebb021e3c89&w=740',
-                    targetPage: NotImplemented(),
                     onTap: () => onNavigate(NotImplemented()),
                   ),
                 ],
@@ -321,33 +310,30 @@ class _CustomTabBar extends StatelessWidget {
     required VoidCallback onTap,
   }) {
     return Expanded(
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          decoration: BoxDecoration(
-            color: isSelected
-                ? FamRiseColorPalette.blackGreySwatch[600]
-                : FamRiseColorPalette.white,
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(
-              color: FamRiseColorPalette.blackGreySwatch[600]!,
-              width: 1,
-            ),
+      child: ElevatedButton(
+        onPressed: onTap,
+        style: ElevatedButton.styleFrom(
+          padding: const EdgeInsets.symmetric(vertical: 8.0),
+          backgroundColor: isSelected
+              ? FamRiseColorPalette.blackGreySwatch[600]
+              : FamRiseColorPalette.white,
+          foregroundColor: isSelected
+              ? FamRiseColorPalette.white
+              : FamRiseColorPalette.blackGreySwatch[600],
+          side: BorderSide(
+            color: FamRiseColorPalette.blackGreySwatch[600]!,
+            width: 1.5,
           ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8.0),
-            child: Center(
-              child: Text(
-                label,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                  color: isSelected
-                      ? FamRiseColorPalette.white
-                      : FamRiseColorPalette.black,
-                ),
-              ),
-            ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+          ),
+          elevation: 0,
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
           ),
         ),
       ),

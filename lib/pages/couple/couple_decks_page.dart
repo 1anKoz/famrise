@@ -5,6 +5,7 @@ import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:flutter/material.dart';
 
 class CoupleDecksPage extends StatelessWidget {
+  // Category is needed to pass it later to the service
   final CoupleConversationCategory category;
   final Mode mode = Mode.couple;
   final List<CoupleDeck> decks = [
@@ -43,19 +44,8 @@ class CoupleDecksPage extends StatelessWidget {
           itemCount: decks.length,
           itemBuilder: (context, index) {
             final deck = decks[index];
-            return ListTile(
-              leading: ClipRRect(
-                borderRadius: BorderRadius.circular(8.0),
-                child: SizedBox(
-                  width: 100,
-                  height: double.infinity,
-                  child: Image.network(
-                    'https://img.freepik.com/free-vector/flat-propose-day-illustration_52683-103695.jpg?t=st=1746740583~exp=1746744183~hmac=fbe45be15f91c886cdef8c9d89368f0273614359d930d707df2d86e03487dca7&w=996',
-                    width: double.infinity,
-                    height: double.infinity,
-                  ),
-                ),
-              ),
+            return Material(
+              clipBehavior: Clip.antiAlias,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8.0),
                 side: BorderSide(
@@ -63,18 +53,55 @@ class CoupleDecksPage extends StatelessWidget {
                   width: 1.0,
                 ),
               ),
-              //TODO: Change color that appears while holding on the tile
-              splashColor: mode.color[100]!.withValues(alpha: 0.6),
-              title: Text(deck.name),
-              subtitle: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(deck.description),
-                ],
+              color: Colors.white,
+              child: InkWell(
+                onTap: () {
+                  // Navigate to deck details page
+                },
+                splashColor: mode.color[500]!.withValues(alpha: 0.3),
+                highlightColor: mode.color[500]!.withValues(alpha: 0.1),
+                //TODO: Fix splash so that it won't be covered by an image
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8.0),
+                      child: Image.network(
+                        CoupleConversationCategoryValues.imageUrls[category]!,
+                        width: 100,
+                        height: 100,
+                        fit: BoxFit.fitHeight,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              deck.name,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              deck.description,
+                              style: TextStyle(
+                                color: Colors.grey[700],
+                                fontSize: 14,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              onTap: () {
-                // Navigate to deck details page
-              },
             );
           },
           separatorBuilder: (BuildContext context, int index) {
