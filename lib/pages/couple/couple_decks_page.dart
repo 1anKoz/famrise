@@ -1,3 +1,4 @@
+import 'package:famrise/pages/cards_page.dart';
 import 'package:famrise/shared/core/entities/deck.dart';
 import 'package:famrise/shared/core/enums/couple_conversation_category.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
@@ -56,7 +57,12 @@ class CoupleDecksPage extends StatelessWidget {
               color: Colors.white,
               child: InkWell(
                 onTap: () {
-                  // Navigate to deck details page
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => CardsPage(),
+                    ),
+                  );
                 },
                 splashColor: mode.color[500]!.withValues(alpha: 0.3),
                 highlightColor: mode.color[500]!.withValues(alpha: 0.1),
