@@ -1,6 +1,5 @@
 import 'package:famrise/shared/core/widgets/cards_swiper_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 class CardsPage extends StatefulWidget {
   @override
@@ -61,13 +60,13 @@ class _CardsPageState extends State<CardsPage> {
                   color: card['color'] as Color,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.1),
+                      color: Colors.black.withValues(alpha: 0.1),
                       blurRadius: 40,
                     )
                   ],
                 ),
-                width: 300,
-                height: 200,
+                width: 350,
+                height: 500,
                 alignment: Alignment.center,
                 child: Text(
                   card['text'] as String,

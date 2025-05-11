@@ -1,105 +1,3 @@
-// import 'package:flutter/material.dart';
-// import 'package:flutter/services.dart';
-// import 'dart:math';
-// import 'dart:async';
-
-// class MyApp extends StatefulWidget {
-//   const MyApp({super.key});
-
-//   @override
-//   State<MyApp> createState() => _MyAppState();
-// }
-
-// class _MyAppState extends State<MyApp> {
-//   bool _shouldPlayAnimation = false;
-//   final List<Map<String, dynamic>> cards = [
-//     {'color': Colors.white, 'text': 'Card 1'},
-//     {'color': Colors.white, 'text': 'Card 2'},
-//     {'color': Colors.white, 'text': 'Card 3'},
-//     {'color': Colors.white, 'text': 'Card 4'},
-//     {'color': Colors.white, 'text': 'Card 5'},
-//     {'color': Colors.white, 'text': 'Card 6'},
-//     {'color': Colors.white, 'text': 'Card 7'},
-//     {'color': Colors.white, 'text': 'Card 8'},
-//     {'color': Colors.white, 'text': 'Card 9'},
-//     {'color': Colors.white, 'text': 'Card 10'},
-//   ];
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return MaterialApp(
-//       title: 'Card Stack Animation',
-//       home: Scaffold(
-//         backgroundColor: Color(0xFFEEEEEE),
-//         floatingActionButton: FloatingActionButton(
-//           onPressed: () {
-//             setState(() {
-//               _shouldPlayAnimation = !_shouldPlayAnimation;
-//             });
-//           },
-//           child: Icon(_shouldPlayAnimation ? Icons.pause : Icons.play_arrow),
-//         ),
-//         body: Center(
-//           child: CardsSwiperWidget(
-//             onCardCollectionAnimationComplete: (value) {
-//               setState(() {
-//                 _shouldPlayAnimation = value;
-//               });
-//             },
-//             shouldStartCardCollectionAnimation: _shouldPlayAnimation,
-//             cardData: cards,
-//             animationDuration: const Duration(milliseconds: 600),
-//             downDragDuration: const Duration(milliseconds: 200),
-//             onCardChange: (index) {},
-//             cardBuilder: (context, index, visibleIndex) {
-//               if (index < 0 || index >= cards.length) {
-//                 return const SizedBox.shrink();
-//               }
-//               final card = cards[index];
-//               return AnimatedSwitcher(
-//                 duration: const Duration(milliseconds: 0),
-//                 transitionBuilder: (Widget child, Animation<double> animation) {
-//                   final bool isIncoming =
-//                       child.key == ValueKey<int>(visibleIndex);
-
-//                   if (isIncoming) {
-//                     return FadeTransition(
-//                       opacity: animation,
-//                       child: child,
-//                     );
-//                   } else {
-//                     return child;
-//                   }
-//                 },
-//                 child: Container(
-//                   key: ValueKey<int>(visibleIndex),
-//                   decoration: BoxDecoration(
-//                     borderRadius: BorderRadius.circular(10),
-//                     color: card['color'] as Color,
-//                     boxShadow: [
-//                       BoxShadow(
-//                         color: Colors.black.withOpacity(0.1),
-//                         blurRadius: 40,
-//                       )
-//                     ],
-//                   ),
-//                   width: 300,
-//                   height: 200,
-//                   alignment: Alignment.center,
-//                   child: Text(
-//                     card['text'] as String,
-//                     style: const TextStyle(color: Colors.black12, fontSize: 12),
-//                   ),
-//                 ),
-//               );
-//             },
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-// }
-
 import 'dart:async';
 import 'dart:math';
 
@@ -142,7 +40,7 @@ class CardsSwiperWidget<T> extends StatefulWidget {
     this.animationDuration = const Duration(milliseconds: 800),
     this.downDragDuration = const Duration(milliseconds: 300),
     this.collectionDuration = const Duration(milliseconds: 1000),
-    this.maxDragDistance = 220.0,
+    this.maxDragDistance = 550.0,
     this.dragDownLimit = -40.0,
     this.thresholdValue = 0.3,
     this.onCardChange,
@@ -151,11 +49,11 @@ class CardsSwiperWidget<T> extends StatefulWidget {
     this.topCardOffsetEnd = -15.0,
     this.topCardScaleStart = 1.0,
     this.topCardScaleEnd = 0.9,
-    this.secondCardOffsetStart = -15.0,
+    this.secondCardOffsetStart = -30.0,
     this.secondCardOffsetEnd = 0.0,
     this.secondCardScaleStart = 0.95,
     this.secondCardScaleEnd = 1.0,
-    this.thirdCardOffsetStart = -30.0,
+    this.thirdCardOffsetStart = -60.0,
     this.thirdCardOffsetEnd = -15.0,
     this.thirdCardScaleStart = 0.9,
     this.thirdCardScaleEnd = 0.95,
@@ -186,6 +84,13 @@ class _CardsSwiperWidgetState<T> extends State<CardsSwiperWidget<T>>
   bool _hasReachedHalf = false;
   bool _isAnimationBlocked = false;
   bool _shouldPlayVibration = true;
+
+  // Track the current index to prevent infinite swiping
+  int _currentCardIndex = 0;
+  // Keep history of swiped cards for reverse swiping
+  final List<T> _swipedCardsHistory = [];
+  // Flag to identify if we're reverse swiping
+  bool _isReverseSwiping = false;
 
   late List<T> _cardData;
 
@@ -226,6 +131,7 @@ class _CardsSwiperWidgetState<T> extends State<CardsSwiperWidget<T>>
 
     // Copy the card data to allow modifications
     _cardData = List.from(widget.cardData);
+    _currentCardIndex = 0; // Initialize current card index
 
     // Initialize the AnimationController
     _controller = AnimationController(
@@ -282,16 +188,37 @@ class _CardsSwiperWidgetState<T> extends State<CardsSwiperWidget<T>>
             return;
           }
 
-          // Move the top card to the back
-          var firstCard = _cardData.removeAt(0);
-          _poppedCardIndex = widget.cardData.indexOf(firstCard);
-          _poppedCardWidget =
-              widget.cardBuilder(context, _poppedCardIndex ?? 0, -1);
-          _cardData.add(firstCard);
-          onCardSwitchVibration();
+          // Move the top card to the back or restore previous card
+          if (_isReverseSwiping) {
+            // Restore the previous card from history if available
+            if (_swipedCardsHistory.isNotEmpty) {
+              var previousCard = _swipedCardsHistory.removeLast();
+              _cardData.insert(0, previousCard);
+              // Remove the last card to keep only 'visible' cards
+              if (_cardData.length > widget.cardData.length) {
+                _cardData.removeLast();
+              }
+              _currentCardIndex =
+                  (_currentCardIndex - 1).clamp(0, widget.cardData.length - 1);
+              onCardSwitchVibration();
+            }
+          } else {
+            // Forward swiping logic (original behavior)
+            // Only move the card if not at the last card
+            if (_currentCardIndex < widget.cardData.length - 1) {
+              var firstCard = _cardData.removeAt(0);
+              _poppedCardIndex = widget.cardData.indexOf(firstCard);
+              _poppedCardWidget =
+                  widget.cardBuilder(context, _poppedCardIndex ?? 0, -1);
+              _cardData.add(firstCard);
+              // Add card to swiped history
+              _swipedCardsHistory.add(firstCard);
+              _currentCardIndex++;
+              onCardSwitchVibration();
+            }
+          }
 
           _isCardSwitched = true;
-
           _updateCardWidgets();
 
           // Trigger the callback with the new top card index
@@ -305,6 +232,7 @@ class _CardsSwiperWidgetState<T> extends State<CardsSwiperWidget<T>>
         // Reset the switch flag when animation resets
         if ((_controller?.value ?? 0.0) == 1.0) {
           _isCardSwitched = false;
+          _isReverseSwiping = false; // Reset reverse swiping flag
           _controller?.reset();
           _hasReachedHalf = false;
         }
@@ -381,6 +309,11 @@ class _CardsSwiperWidgetState<T> extends State<CardsSwiperWidget<T>>
       _dragStartPosition = 0.0;
       _dragOffset = 0.0;
 
+      // Reset the history and current index
+      _swipedCardsHistory.clear();
+      _currentCardIndex = 0;
+      _isReverseSwiping = false;
+
       _controller?.reset();
       _downDragController?.reset();
 
@@ -429,8 +362,9 @@ class _CardsSwiperWidgetState<T> extends State<CardsSwiperWidget<T>>
     if (_controller?.isAnimating == true ||
         _downDragController?.isAnimating == true ||
         widget.shouldStartCardCollectionAnimation ||
-        _cardData.length == 1) {
+        (_cardData.length == 1 && _swipedCardsHistory.isEmpty)) {
       // Do not process the gesture if animating or if there's only one card
+      // and no history to go back to
       return;
     }
     _isAnimationBlocked = false;
@@ -448,7 +382,7 @@ class _CardsSwiperWidgetState<T> extends State<CardsSwiperWidget<T>>
         _hasReachedHalf ||
         widget.shouldStartCardCollectionAnimation ||
         _isAnimationBlocked ||
-        _cardData.length == 1) {
+        (_cardData.length == 1 && !_isReverseSwiping)) {
       // Do not process the gesture if animating or if the card has reached half or if there's only one card
       return;
     }
@@ -461,7 +395,13 @@ class _CardsSwiperWidgetState<T> extends State<CardsSwiperWidget<T>>
         details.globalPosition.dy; // Positive when dragging up
 
     if (dragDistance >= 0) {
-      // Dragging up
+      // Dragging up (forward direction)
+      // Don't allow dragging up if at the end of the deck
+      if (_currentCardIndex >= widget.cardData.length - 1) {
+        return;
+      }
+
+      _isReverseSwiping = false;
       double dragFraction = dragDistance / widget.maxDragDistance;
       double newValue = (_startAnimationValue + dragFraction).clamp(0.0, 1.0);
       if (_controller != null) {
@@ -487,18 +427,43 @@ class _CardsSwiperWidgetState<T> extends State<CardsSwiperWidget<T>>
         }
       }
     } else {
-      // Dragging down
-      if (_controller != null) {
-        _controller?.value =
-            _startAnimationValue; // Keep animation controller at current value
-      }
-      double downDragOffset = dragDistance.clamp(
-          widget.dragDownLimit, 0.0); // Limit to dragDownLimit pixels
-      _dragOffset = -downDragOffset;
-      if (downDragOffset == widget.dragDownLimit) {
+      // Dragging down (reverse direction)
+      // Only allow reverse dragging if there's history to go back to
+      if (_swipedCardsHistory.isEmpty) {
+        // If no history, provide feedback but don't allow reverse swipe
         if (_shouldPlayVibration) {
           onCardBlockVibration();
           _shouldPlayVibration = false;
+        }
+        return;
+      }
+
+      _isReverseSwiping = true;
+
+      // Convert the downward drag to an upward animation
+      double reverseDragDistance = -dragDistance;
+      double dragFraction = reverseDragDistance / widget.maxDragDistance;
+      double newValue = (_startAnimationValue + dragFraction).clamp(0.0, 1.0);
+
+      if (_controller != null) {
+        _controller?.value = newValue;
+      }
+
+      if ((_controller?.value ?? 0.0) >= 0.5 && !_hasReachedHalf) {
+        _hasReachedHalf = true;
+        // Automatically animate to complete the reverse swipe
+        final double remaining = 1.0 - (_controller?.value ?? 0.0);
+        final int duration =
+            ((_controller?.duration?.inMilliseconds ?? 0) * remaining).round();
+        if (duration > 0) {
+          _controller?.animateTo(1.0,
+              duration: Duration(milliseconds: duration),
+              curve: Curves.easeOut);
+          _isAnimationBlocked = true;
+        } else {
+          if (_controller != null) {
+            _controller?.value = 1.0;
+          }
         }
       }
     }
@@ -510,10 +475,11 @@ class _CardsSwiperWidgetState<T> extends State<CardsSwiperWidget<T>>
         _downDragController?.isAnimating == true ||
         widget.shouldStartCardCollectionAnimation ||
         _isAnimationBlocked ||
-        _cardData.length == 1) {
-      // Do not process the gesture if animating or if there's only one card
+        (_cardData.length == 1 && !_isReverseSwiping)) {
+      // Do not process the gesture if animating or if there's only one card (except for reverse swipe)
       return;
     }
+
     if (_dragOffset != 0.0) {
       // Animate _dragOffset back to zero
       _downDragAnimation = Tween<double>(
@@ -549,9 +515,11 @@ class _CardsSwiperWidgetState<T> extends State<CardsSwiperWidget<T>>
           _controller?.animateBack(0.0,
               duration: Duration(milliseconds: duration),
               curve: Curves.easeOut);
+          _isReverseSwiping = false; // Reset the reverse flag if returning
         } else {
           if (_controller != null) {
             _controller?.value = 0.0;
+            _isReverseSwiping = false; // Reset the reverse flag
           }
         }
       }
