@@ -1,14 +1,13 @@
 import 'package:card_swiper/card_swiper.dart';
+import 'package:famrise/shared/core/enums/mode.dart';
+import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:flutter/material.dart';
 
-class CardsPage extends StatefulWidget {
-  const CardsPage({super.key});
+class CardsPage extends StatelessWidget {
+  final String title;
 
-  @override
-  _CardsPageState createState() => _CardsPageState();
-}
+  CardsPage({super.key, required this.title});
 
-class _CardsPageState extends State<CardsPage> {
   // List of mock cards with text content
   final List<Map<String, String>> mockCards = [
     {
@@ -39,19 +38,23 @@ class _CardsPageState extends State<CardsPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: Colors.white,
-      child: Center(
-        child: Swiper(
-          axisDirection: AxisDirection.right,
-          loop: false,
-          itemBuilder: (BuildContext context, int index) {
-            return _buildCard(mockCards[index]);
-          },
-          itemCount: mockCards.length,
-          itemWidth: 350.0,
-          itemHeight: 600.0,
-          layout: SwiperLayout.STACK,
+    return SecondaryLayout(
+      title: title,
+      mode: Mode.couple,
+      child: Container(
+        color: Colors.white,
+        child: Center(
+          child: Swiper(
+            axisDirection: AxisDirection.right,
+            loop: false,
+            itemBuilder: (BuildContext context, int index) {
+              return _buildCard(mockCards[index]);
+            },
+            itemCount: mockCards.length,
+            itemWidth: 350.0,
+            itemHeight: 600.0,
+            layout: SwiperLayout.STACK,
+          ),
         ),
       ),
     );
