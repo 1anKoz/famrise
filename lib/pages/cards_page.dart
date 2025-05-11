@@ -1,20 +1,40 @@
-import 'package:famrise/shared/core/widgets/cards_swiper_widget.dart';
+import 'package:card_swiper/card_swiper.dart';
 import 'package:flutter/material.dart';
 
 class CardsPage extends StatefulWidget {
+  const CardsPage({super.key});
+
   @override
   _CardsPageState createState() => _CardsPageState();
 }
 
 class _CardsPageState extends State<CardsPage> {
-  bool _shouldPlayAnimation = false;
-
-  var cards = [
-    {'text': 'Card 1', 'color': Colors.red},
-    {'text': 'Card 2', 'color': Colors.green},
-    {'text': 'Card 3', 'color': Colors.blue},
-    {'text': 'Card 4', 'color': Colors.yellow},
-    {'text': 'Card 5', 'color': Colors.orange},
+  // List of mock cards with text content
+  final List<Map<String, String>> mockCards = [
+    {
+      'title': 'Family Game Night',
+      'description': 'Plan a fun game night with the whole family this weekend!'
+    },
+    {
+      'title': 'Outdoor Adventure',
+      'description':
+          'Go hiking at the nearby national park and enjoy nature together.'
+    },
+    {
+      'title': 'Cook Together',
+      'description':
+          'Prepare a special family meal where everyone contributes a dish.'
+    },
+    {
+      'title': 'Memory Lane',
+      'description':
+          'Look through old family photos and share stories about them.'
+    },
+    {
+      'title': 'Learn Something New',
+      'description':
+          'Take an online class or workshop as a family to learn a new skill.'
+    },
   ];
 
   @override
@@ -22,60 +42,74 @@ class _CardsPageState extends State<CardsPage> {
     return Container(
       color: Colors.white,
       child: Center(
-        child: CardsSwiperWidget(
-          onCardCollectionAnimationComplete: (value) {
-            setState(() {
-              _shouldPlayAnimation = value;
-            });
+        child: Swiper(
+          axisDirection: AxisDirection.right,
+          loop: false,
+          itemBuilder: (BuildContext context, int index) {
+            return _buildCard(mockCards[index]);
           },
-          shouldStartCardCollectionAnimation: _shouldPlayAnimation,
-          cardData: cards,
-          animationDuration: const Duration(milliseconds: 600),
-          downDragDuration: const Duration(milliseconds: 200),
-          onCardChange: (index) {},
-          cardBuilder: (context, index, visibleIndex) {
-            if (index < 0 || index >= cards.length) {
-              return const SizedBox.shrink();
-            }
-            final card = cards[index];
-            return AnimatedSwitcher(
-              duration: const Duration(milliseconds: 0),
-              transitionBuilder: (Widget child, Animation<double> animation) {
-                final bool isIncoming =
-                    child.key == ValueKey<int>(visibleIndex);
-
-                if (isIncoming) {
-                  return FadeTransition(
-                    opacity: animation,
-                    child: child,
-                  );
-                } else {
-                  return child;
-                }
-              },
-              child: Container(
-                key: ValueKey<int>(visibleIndex),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: card['color'] as Color,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.1),
-                      blurRadius: 40,
-                    )
-                  ],
-                ),
-                width: 350,
-                height: 500,
-                alignment: Alignment.center,
-                child: Text(
-                  card['text'] as String,
-                  style: const TextStyle(color: Colors.black12, fontSize: 12),
-                ),
-              ),
-            );
-          },
+          itemCount: mockCards.length,
+          itemWidth: 350.0,
+          itemHeight: 600.0,
+          layout: SwiperLayout.STACK,
         ),
+      ),
+    );
+  }
+
+  Widget _buildCard(Map<String, String> cardData) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16.0),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withValues(alpha: 0.5),
+            spreadRadius: 3,
+            blurRadius: 7,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.all(20.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            flex: 2,
+            child: Center(
+              child: Icon(
+                Icons.family_restroom,
+                size: 120.0,
+                color: Colors.blue.shade300,
+              ),
+            ),
+          ),
+          Expanded(
+            flex: 3,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  cardData['title'] ?? '',
+                  style: const TextStyle(
+                    fontSize: 24.0,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black87,
+                  ),
+                ),
+                const SizedBox(height: 12.0),
+                Text(
+                  cardData['description'] ?? '',
+                  style: const TextStyle(
+                    fontSize: 18.0,
+                    color: Colors.black54,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
