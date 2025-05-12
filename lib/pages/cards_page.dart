@@ -1,8 +1,10 @@
 import 'package:card_swiper/card_swiper.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
+import 'package:famrise/shared/core/services/card_service.dart';
 import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:flutter/material.dart';
+import 'package:famrise/shared/core/entities/conversation_card.dart';
 
 class CardsPage extends StatefulWidget {
   final String title;
@@ -22,33 +24,13 @@ class CardsPage extends StatefulWidget {
 
 class _CardsPageState extends State<CardsPage> {
   final SwiperController _swiperController = SwiperController();
-  final List<Map<String, String>> mockCards = [
-    {
-      'title':
-          'lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed sit amet ipsum mauris. Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit. Donec et mollis dolor. Praesent et diam eget libero egestas mattis sit amet vitae augue.',
-      'description': 'Plan a fun game night with the whole family this weekend!'
-    },
-    {
-      'title': 'Outdoor Adventure',
-      'description':
-          'Go hiking at the nearby national park and enjoy nature together.'
-    },
-    {
-      'title': 'Cook Together',
-      'description':
-          'Prepare a special family meal where everyone contributes a dish.'
-    },
-    {
-      'title': 'Memory Lane',
-      'description':
-          'Look through old family photos and share stories about them.'
-    },
-    {
-      'title': 'Learn Something New',
-      'description':
-          'Take an online class or workshop as a family to learn a new skill.'
-    },
-  ];
+  late final List<ConversationCard> cards;
+
+  @override
+  void initState() {
+    super.initState();
+    cards = CardService().getCards(widget.deckId);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -65,9 +47,9 @@ class _CardsPageState extends State<CardsPage> {
               axisDirection: AxisDirection.right,
               loop: false,
               itemBuilder: (BuildContext context, int index) {
-                return _buildCard(mockCards[index]);
+                return _buildCard(cards[index]);
               },
-              itemCount: mockCards.length,
+              itemCount: cards.length,
               itemWidth: 350.0,
               itemHeight: 600.0,
               layout: SwiperLayout.STACK,
@@ -155,7 +137,7 @@ class _CardsPageState extends State<CardsPage> {
     );
   }
 
-  Widget _buildCard(Map<String, String> cardData) {
+  Widget _buildCard(ConversationCard card) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 24.0),
       child: Container(
@@ -183,8 +165,7 @@ class _CardsPageState extends State<CardsPage> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    Text(
-                        "${mockCards.indexOf(cardData) + 1}/${mockCards.length}",
+                    Text("${cards.indexOf(card) + 1}/${cards.length}",
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
@@ -197,7 +178,7 @@ class _CardsPageState extends State<CardsPage> {
                 child: Center(
                     child: Text(
                   textAlign: TextAlign.justify,
-                  cardData['title']!,
+                  card.question,
                   style: TextStyle(
                     fontSize: 24,
                   ),

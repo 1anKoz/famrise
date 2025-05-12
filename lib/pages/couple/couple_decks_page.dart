@@ -2,6 +2,7 @@ import 'package:famrise/pages/cards_page.dart';
 import 'package:famrise/shared/core/entities/deck.dart';
 import 'package:famrise/shared/core/enums/couple_conversation_category.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
+import 'package:famrise/shared/core/services/deck_service.dart';
 import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:flutter/material.dart';
 
@@ -9,31 +10,11 @@ class CoupleDecksPage extends StatelessWidget {
   // Category is needed to pass it later to the service
   final CoupleConversationCategory category;
   final Mode mode = Mode.couple;
-  final List<CoupleDeck> decks = [
-    CoupleDeck(
-      id: '1',
-      name: 'Deck 1',
-      description: 'Description of Deck 1',
-      cards: [],
-      category: CoupleConversationCategory.activities,
-    ),
-    CoupleDeck(
-      id: '2',
-      name: 'Deck 2',
-      description: 'Description of Deck 2',
-      cards: [],
-      category: CoupleConversationCategory.familyRelationships,
-    ),
-    CoupleDeck(
-      id: '3',
-      name: 'Deck 3',
-      description: 'Description of Deck 3',
-      cards: [],
-      category: CoupleConversationCategory.dreams,
-    )
-  ];
+  late final List<CoupleDeck> decks;
 
-  CoupleDecksPage({super.key, required this.category});
+  CoupleDecksPage({super.key, required this.category}) {
+    decks = DeckService().getDecks(category);
+  }
 
   @override
   Widget build(BuildContext context) {
