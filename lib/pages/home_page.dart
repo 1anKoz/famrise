@@ -67,7 +67,7 @@ class _HomePageState extends State<HomePage>
                 children: [
                   _buildActionButton(
                     label: "Back",
-                    icon: Icon(Icons.arrow_back),
+                    icon: Icon(Icons.arrow_back_rounded),
                     onTap: _goBack,
                     color: _currentPageColor,
                   ),

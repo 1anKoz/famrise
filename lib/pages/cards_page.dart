@@ -22,10 +22,10 @@ class CardsPage extends StatefulWidget {
 
 class _CardsPageState extends State<CardsPage> {
   final SwiperController _swiperController = SwiperController();
-
   final List<Map<String, String>> mockCards = [
     {
-      'title': 'Family Game Night',
+      'title':
+          'lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed sit amet ipsum mauris. Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit. Donec et mollis dolor. Praesent et diam eget libero egestas mattis sit amet vitae augue.',
       'description': 'Plan a fun game night with the whole family this weekend!'
     },
     {
@@ -59,6 +59,7 @@ class _CardsPageState extends State<CardsPage> {
         color: FamRiseColorPalette.blackGreySwatch[50],
         child: Column(
           children: [
+            const SizedBox(height: 32),
             Swiper(
               controller: _swiperController,
               axisDirection: AxisDirection.right,
@@ -158,63 +159,61 @@ class _CardsPageState extends State<CardsPage> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 24.0),
       child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16.0),
-          border: Border.all(
-            color: widget.mode.color[500]!,
-            width: 1.0,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: widget.mode.color.withValues(alpha: 0.5),
-              spreadRadius: 3,
-              blurRadius: 7,
-              offset: const Offset(0, 3),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16.0),
+            border: Border.all(
+              color: widget.mode.color[500]!,
+              width: 1.0,
             ),
-          ],
-        ),
-        padding: const EdgeInsets.all(20.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              flex: 2,
-              child: Center(
-                child: Icon(
-                  Icons.family_restroom,
-                  size: 120.0,
-                  color: Colors.blue.shade300,
+            boxShadow: [
+              BoxShadow(
+                color: widget.mode.color.withValues(alpha: 0.5),
+                spreadRadius: 3,
+                blurRadius: 7,
+                offset: const Offset(0, 3),
+              ),
+            ],
+          ),
+          padding: const EdgeInsets.all(20.0),
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Text(
+                        "${mockCards.indexOf(cardData) + 1}/${mockCards.length}",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: widget.mode.color[500],
+                        )),
+                  ],
                 ),
               ),
-            ),
-            Expanded(
-              flex: 3,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    cardData['title'] ?? '',
-                    style: const TextStyle(
-                      fontSize: 24.0,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black87,
-                    ),
+              Expanded(
+                child: Center(
+                    child: Text(
+                  textAlign: TextAlign.justify,
+                  cardData['title']!,
+                  style: TextStyle(
+                    fontSize: 24,
                   ),
-                  const SizedBox(height: 12.0),
-                  Text(
-                    cardData['description'] ?? '',
-                    style: const TextStyle(
-                      fontSize: 18.0,
-                      color: Colors.black54,
-                    ),
-                  ),
-                ],
+                )),
               ),
-            ),
-          ],
-        ),
-      ),
+              Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: Text(
+                    "FamRise - Conversations",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: widget.mode.color[300],
+                    ),
+                  )),
+            ],
+          )),
     );
   }
 }
