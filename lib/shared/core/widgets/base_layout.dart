@@ -245,7 +245,18 @@ class BaseLayoutState extends State<BaseLayout> {
             ),
           ),
           backgroundColor: FamRiseColorPalette.white,
-          title: const Text("FamRise"),
+          title: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              const Text("FamRise"),
+              const SizedBox(width: 12.0),
+              Image.asset(
+                'assets/images/logo.png',
+                height: kToolbarHeight - 16,
+                fit: BoxFit.fitHeight,
+              ),
+            ],
+          ),
           actions: [
             Padding(
               padding: const EdgeInsets.only(right: 16.0, bottom: 8.0),
