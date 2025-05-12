@@ -62,6 +62,8 @@ class CoupleDecksPage extends StatelessWidget {
                     MaterialPageRoute(
                       builder: (context) => CardsPage(
                         title: deck.name,
+                        deckId: deck.id,
+                        mode: mode,
                       ),
                     ),
                   );
