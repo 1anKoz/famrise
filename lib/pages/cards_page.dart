@@ -1,4 +1,5 @@
 import 'package:card_swiper/card_swiper.dart';
+import 'package:famrise/pages/cards_summary_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/services/card_service.dart';
@@ -25,6 +26,7 @@ class CardsPage extends StatefulWidget {
 class _CardsPageState extends State<CardsPage> {
   final SwiperController _swiperController = SwiperController();
   late final List<ConversationCard> cards;
+  int _currentIndex = 0;
 
   @override
   void initState() {
@@ -32,8 +34,16 @@ class _CardsPageState extends State<CardsPage> {
     cards = CardService().getCards(widget.deckId);
   }
 
+  void _goToSummary(BuildContext context) {
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (_) => const CardsSummaryPage()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final totalCards = cards.length + 1;
+
     return SecondaryLayout(
       title: widget.title,
       mode: widget.mode,
@@ -47,12 +57,29 @@ class _CardsPageState extends State<CardsPage> {
               axisDirection: AxisDirection.right,
               loop: false,
               itemBuilder: (BuildContext context, int index) {
-                return _buildCard(cards[index]);
+                if (index < cards.length) {
+                  return _buildCard(cards[index]);
+                } else {
+                  // This is the summary "card"
+                  // Optionally, you can show a loading indicator or nothing
+                  // Navigation will happen automatically below
+                  return const SizedBox.shrink();
+                }
               },
-              itemCount: cards.length,
+              itemCount: totalCards,
               itemWidth: 350.0,
               itemHeight: 600.0,
               layout: SwiperLayout.STACK,
+              index: _currentIndex,
+              onIndexChanged: (int index) {
+                setState(() {
+                  _currentIndex = index;
+                });
+                if (index == cards.length) {
+                  _goToSummary(context);
+                }
+              },
+              onTap: (int index) {},
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -62,7 +89,9 @@ class _CardsPageState extends State<CardsPage> {
                   Expanded(
                     child: ElevatedButton(
                       onPressed: () {
-                        _swiperController.previous();
+                        if (_currentIndex > 0) {
+                          _swiperController.previous();
+                        }
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: FamRiseColorPalette.white,
@@ -99,7 +128,11 @@ class _CardsPageState extends State<CardsPage> {
                   Expanded(
                     child: ElevatedButton(
                       onPressed: () {
-                        _swiperController.next();
+                        if (_currentIndex < cards.length) {
+                          _swiperController.next();
+                        } else {
+                          _goToSummary(context);
+                        }
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: widget.mode.color[500],
@@ -112,7 +145,9 @@ class _CardsPageState extends State<CardsPage> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "Next",
+                            _currentIndex < cards.length - 1
+                                ? "Next"
+                                : "Finish",
                             style: TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.w500,
@@ -120,7 +155,9 @@ class _CardsPageState extends State<CardsPage> {
                           ),
                           const SizedBox(width: 8),
                           Icon(
-                            Icons.arrow_forward_rounded,
+                            _currentIndex < cards.length
+                                ? Icons.arrow_forward_rounded
+                                : Icons.check,
                             color: FamRiseColorPalette.white,
                             size: 24,
                           ),
