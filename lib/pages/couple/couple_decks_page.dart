@@ -68,20 +68,18 @@ class CoupleDecksPage extends StatelessWidget {
                     ),
                   );
                 },
-                splashColor: mode.color[500]!.withValues(alpha: 0.3),
-                highlightColor: mode.color[500]!.withValues(alpha: 0.1),
-                //TODO: Fix splash so that it won't be covered by an image
+                splashColor: mode.color[500]!.withOpacity(0.3),
+                highlightColor: mode.color[500]!.withOpacity(0.1),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(8.0),
-                      child: Image.network(
-                        CoupleConversationCategoryValues.imageUrls[category]!,
-                        width: 100,
-                        height: 100,
-                        fit: BoxFit.fitHeight,
-                      ),
+                    Ink.image(
+                      image: NetworkImage(CoupleConversationCategoryValues
+                          .imageUrls[category]!),
+                      width: 100,
+                      height: 100,
+                      fit: BoxFit.fitHeight,
+                      child: Container(), // Needed for InkWell splash
                     ),
                     const SizedBox(width: 12),
                     Expanded(
