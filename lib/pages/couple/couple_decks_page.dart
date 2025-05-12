@@ -56,7 +56,8 @@ class CoupleDecksPage extends StatelessWidget {
               ),
               color: Colors.white,
               child: InkWell(
-                onTap: () {
+                onTap: () async {
+                  await Future.delayed(const Duration(milliseconds: 150));
                   Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -68,8 +69,8 @@ class CoupleDecksPage extends StatelessWidget {
                     ),
                   );
                 },
-                splashColor: mode.color[500]!.withOpacity(0.3),
-                highlightColor: mode.color[500]!.withOpacity(0.1),
+                splashColor: mode.color[500]!.withValues(alpha: 0.3),
+                highlightColor: mode.color[500]!.withValues(alpha: 0.1),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -79,7 +80,7 @@ class CoupleDecksPage extends StatelessWidget {
                       width: 100,
                       height: 100,
                       fit: BoxFit.fitHeight,
-                      child: Container(), // Needed for InkWell splash
+                      child: Container(),
                     ),
                     const SizedBox(width: 12),
                     Expanded(

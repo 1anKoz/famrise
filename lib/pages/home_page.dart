@@ -6,7 +6,6 @@ import 'package:famrise/shared/core/widgets/horizontal_menu.dart';
 import 'package:famrise/shared/core/widgets/not_implemented.dart';
 import 'package:flutter/material.dart';
 
-//TODO: Create a page for cards in the deck
 //TODO: Add the same layout in the family
 //TODO: Remove deprecations
 //TODO: Try to imlpement coming back to home page using Navigator.pop() instead of setState and with home icon click
@@ -46,7 +45,8 @@ class _HomePageState extends State<HomePage>
     });
   }
 
-  void _goBack() {
+  void _goBack() async {
+    await Future.delayed(const Duration(milliseconds: 150));
     setState(() {
       _currentPage = null;
     });
@@ -192,8 +192,11 @@ class _CustomTabBarView extends StatelessWidget {
                     name: 'Conversations',
                     coverUrl:
                         'https://img.freepik.com/free-vector/fast-date-couple-love_80328-57.jpg?t=st=1746457148~exp=1746460748~hmac=f18313afe92b9b63cd55f22f8df3c9c195162a1e5bb32c900c4ef17d57467852&w=1060',
-                    onTap: () => onNavigate(CoupleConversationsPage(),
-                        color: Mode.couple.color),
+                    onTap: () async {
+                      await Future.delayed(const Duration(milliseconds: 150));
+                      onNavigate(CoupleConversationsPage(),
+                          color: Mode.couple.color);
+                    },
                   ),
                   MenuItem(
                     name: 'Self-care',
