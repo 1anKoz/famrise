@@ -1,6 +1,5 @@
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:flutter/material.dart';
-import 'package:famrise/shared/core/constants/famrise_color_palette_old.dart';
 import 'package:famrise/shared/core/models/menu_item.dart';
 
 class HorizontalMenu extends StatelessWidget {
@@ -90,8 +89,7 @@ class HorizontalMenu extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: actions
-                .map((action) => _buildCard(
-                    context, action, FamRiseColorPaletteOld.orangeSwatch,
+                .map((action) => _buildCard(context, action, primaryColor,
                     margin: const EdgeInsets.symmetric(horizontal: 10)))
                 .toList(),
           ),
@@ -143,7 +141,7 @@ class HorizontalMenu extends StatelessWidget {
                 style: TextStyle(
                   color: color == primaryColor
                       ? color[800]
-                      : FamRiseColorPaletteOld.tealSwatch[500],
+                      : FamRiseColorPalette.blackGreySwatch[500],
                   fontSize: color == primaryColor ? 16.0 : 14.0,
                   fontWeight: FontWeight.bold,
                 ),
