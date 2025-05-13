@@ -1,3 +1,4 @@
+import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:flutter/material.dart';
 
 class ArticlesPage extends StatelessWidget {
@@ -5,10 +6,17 @@ class ArticlesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Text(
-        'Articles Page',
-        style: TextStyle(fontSize: 24),
+    return Container(
+      color: FamRiseColorPalette.blackGreySwatch[50],
+      child: Center(
+        child: Text(
+          'Articles',
+          style: TextStyle(
+            color: FamRiseColorPalette.blackGreySwatch[900],
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
       ),
     );
   }
