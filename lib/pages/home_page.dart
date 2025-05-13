@@ -1,4 +1,5 @@
 import 'package:famrise/pages/couple/couple_conversations_page.dart';
+import 'package:famrise/pages/family/family_conversations_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/models/menu_item.dart';
@@ -6,7 +7,6 @@ import 'package:famrise/shared/core/widgets/horizontal_menu.dart';
 import 'package:famrise/shared/core/widgets/not_implemented.dart';
 import 'package:flutter/material.dart';
 
-//TODO: Add the same layout in the family
 //TODO: Remove deprecations
 //TODO: Try to imlpement coming back to home page using Navigator.pop() instead of setState and with home icon click
 
@@ -222,7 +222,8 @@ class _CustomTabBarView extends StatelessWidget {
                     name: 'Conversations',
                     coverUrl:
                         'https://img.freepik.com/premium-vector/family-conversation-isolated-cartoon-vector-illustration_107173-34826.jpg?w=740',
-                    onTap: () => onNavigate(NotImplemented()),
+                    onTap: () => onNavigate(FamilyConversationsPage(),
+                        color: Mode.family.color),
                   ),
                   MenuItem(
                     name: 'Activities',

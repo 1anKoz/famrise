@@ -2,7 +2,7 @@ import 'package:famrise/pages/cards_page.dart';
 import 'package:famrise/shared/core/entities/deck.dart';
 import 'package:famrise/shared/core/enums/couple_conversation_category.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
-import 'package:famrise/shared/core/services/deck_service.dart';
+import 'package:famrise/shared/core/services/couple_deck_service.dart';
 import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:flutter/material.dart';
 
@@ -13,7 +13,7 @@ class CoupleDecksPage extends StatelessWidget {
   late final List<CoupleDeck> decks;
 
   CoupleDecksPage({super.key, required this.category}) {
-    decks = DeckService().getDecks(category);
+    decks = CoupleDeckService().getDecks(category);
   }
 
   @override

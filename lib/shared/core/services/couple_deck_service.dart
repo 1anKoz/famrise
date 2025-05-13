@@ -1,7 +1,7 @@
 import 'package:famrise/shared/core/entities/deck.dart';
 import 'package:famrise/shared/core/enums/couple_conversation_category.dart';
 
-class DeckService {
+class CoupleDeckService {
   List<CoupleDeck> getDecks(CoupleConversationCategory category) {
     return _getMockDecks().where((deck) => deck.category == category).toList();
   }
