@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+//TODO: Create a proper summary page
 class CardsSummaryPage extends StatelessWidget {
   const CardsSummaryPage({super.key});
 
