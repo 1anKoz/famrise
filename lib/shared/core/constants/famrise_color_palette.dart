@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+// Use 800 for the text on the card tiles
+// Use 400 for the border of the card tiles
+
 class FamRiseColorPalette {
   static const Color primaryRed = Color(0xFFFF3854);
   static const Color mintGreen = Color(0xFF5AE4A8);
@@ -7,6 +10,7 @@ class FamRiseColorPalette {
   static const Color white = Color(0xFFFFFFFF);
   static const Color peach = Color(0xFFF9DBBD);
   static const Color black = Color(0xFF000000);
+  static const Color skyBlue = Color(0xFF73C2FB);
 
   static const MaterialColor primaryRedSwatch = MaterialColor(
     0xFFFF3854,
@@ -81,6 +85,21 @@ class FamRiseColorPalette {
       700: Color(0xFF212121),
       800: Color(0xFF121212),
       900: Color(0xFF000000),
+    },
+  );
+
+  static const MaterialColor skyBlueSwatch = MaterialColor(
+    0xFF73C2FB,
+    <int, Color>{
+      100: Color(0xFF99CEFC),
+      200: Color(0xFF80C3FB),
+      300: Color(0xFF73C2FB),
+      400: Color(0xFF66B8F9),
+      500: Color(0xFF59AEE8),
+      600: Color(0xFF4C94D6),
+      700: Color(0xFF3F7BC4),
+      800: Color(0xFF3362B2),
+      900: Color(0xFF26509F),
     },
   );
 }

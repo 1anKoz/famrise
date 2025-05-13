@@ -9,9 +9,9 @@ extension ModeColorExtension on Mode {
       case Mode.couple:
         return FamRiseColorPalette.primaryRedSwatch;
       case Mode.family:
-        return FamRiseColorPalette.darkBrownSwatch;
-      case Mode.parent:
         return FamRiseColorPalette.mintGreenSwatch;
+      case Mode.parent:
+        return FamRiseColorPalette.skyBlueSwatch;
     }
   }
 }
