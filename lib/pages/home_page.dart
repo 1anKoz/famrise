@@ -175,6 +175,7 @@ class _CustomTabBarView extends StatelessWidget {
   final TabController tabController;
   final Function(Widget, {MaterialColor? color}) onNavigate;
 
+  //TODO: Consider abstracting each mode to enums and create menu items in loops to make code cleaner
   @override
   Widget build(BuildContext context) {
     return TabBarView(

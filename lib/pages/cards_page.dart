@@ -60,9 +60,6 @@ class _CardsPageState extends State<CardsPage> {
                 if (index < cards.length) {
                   return _buildCard(cards[index]);
                 } else {
-                  // This is the summary "card"
-                  // Optionally, you can show a loading indicator or nothing
-                  // Navigation will happen automatically below
                   return const SizedBox.shrink();
                 }
               },
@@ -79,7 +76,6 @@ class _CardsPageState extends State<CardsPage> {
                   _goToSummary(context);
                 }
               },
-              onTap: (int index) {},
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
