@@ -1,12 +1,11 @@
 import 'dart:convert';
 import 'package:famrise/shared/core/entities/article_list_result.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 
 class ArticleService {
-  final String blogId;
-  final String apiKey; // If your Blogger API requires an API key
-
-  ArticleService({required this.blogId, required this.apiKey});
+  final String blogId = dotenv.env['BLOG_ID']!;
+  final String apiKey = dotenv.env['BLOGGER_API_KEY']!;
 
   Future<ArticleListResult> fetchArticles(
       {String? pageToken, int maxResults = 10}) async {
