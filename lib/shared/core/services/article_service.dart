@@ -6,17 +6,26 @@ import 'package:http/http.dart' as http;
 class ArticleService {
   final String blogId = dotenv.env['BLOG_ID']!;
   final String apiKey = dotenv.env['BLOGGER_API_KEY']!;
+  final String apiUrl = 'www.googleapis.com';
+  final String apiPath = '/blogger/v3/blogs/';
+  Future<ArticleListResult> fetchArticles({
+    String? pageToken,
+    int maxResults = 5,
+    String? searchQuery,
+  }) async {
+    final Map<String, String> queryParams = {
+      'key': apiKey,
+      'maxResults': '$maxResults',
+      'fetchImages': 'true',
+      'fetchBodies': 'true',
+      if (searchQuery != null && searchQuery.isNotEmpty) 'q': searchQuery,
+      if (pageToken != null) 'pageToken': pageToken,
+    };
 
-  Future<ArticleListResult> fetchArticles(
-      {String? pageToken, int maxResults = 10}) async {
     final uri = Uri.https(
-      'www.googleapis.com',
-      '/blogger/v3/blogs/$blogId/posts',
-      {
-        'key': apiKey,
-        if (pageToken != null) 'pageToken': pageToken,
-        'maxResults': '$maxResults',
-      },
+      apiUrl,
+      '$apiPath$blogId/posts',
+      queryParams,
     );
 
     final response = await http.get(uri);
