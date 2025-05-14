@@ -2,7 +2,6 @@ import 'package:famrise/pages/home_page.dart';
 import 'package:famrise/pages/articles/articles_page.dart';
 import 'package:famrise/pages/tips/tips_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
-import 'package:famrise/shared/core/constants/famrise_color_palette_old.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/models/custom_notification.dart';
 import 'package:flutter/material.dart';
@@ -202,7 +201,7 @@ class BaseLayoutState extends State<BaseLayout> {
       return [
         Container(
           decoration: BoxDecoration(
-            color: FamRiseColorPaletteOld.orangeSwatch[100],
+            color: FamRiseColorPalette.blackGreySwatch[100],
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(16),
               bottomLeft: Radius.circular(16),
