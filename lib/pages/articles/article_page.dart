@@ -18,7 +18,6 @@ class ArticlePage extends StatelessWidget {
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          // App bar with image and back button
           SliverAppBar(
             expandedHeight: 250.0,
             pinned: true,
@@ -58,7 +57,6 @@ class ArticlePage extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    // Article image
                     article.thumbnailUrl != null
                         ? Image.network(
                             article.thumbnailUrl!,
@@ -68,7 +66,6 @@ class ArticlePage extends StatelessWidget {
                             'assets/images/logo.png',
                             fit: BoxFit.cover,
                           ),
-                    // Gradient overlay for text readability
                     Container(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
@@ -82,7 +79,6 @@ class ArticlePage extends StatelessWidget {
                         ),
                       ),
                     ),
-                    // Title and author info at the bottom of the image
                     Positioned(
                       bottom: 16.0,
                       left: 16.0,
@@ -113,14 +109,12 @@ class ArticlePage extends StatelessWidget {
               ),
             ),
           ),
-
           SliverToBoxAdapter(
             child: Container(
               color: Colors.white,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Author info and date
                   Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: Row(
@@ -156,7 +150,6 @@ class ArticlePage extends StatelessWidget {
                             ],
                           ),
                         ),
-                        // Share button
                         IconButton(
                           icon: const Icon(Icons.share),
                           onPressed: () {
@@ -171,10 +164,7 @@ class ArticlePage extends StatelessWidget {
                       ],
                     ),
                   ),
-
                   Divider(color: Colors.grey[300], height: 1),
-
-                  // HTML Content renderer
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Html(
@@ -222,17 +212,8 @@ class ArticlePage extends StatelessWidget {
                           textDecoration: TextDecoration.none,
                         ),
                       },
-                      //   onLinkTap: (url, _, __, ___) async {
-                      //     if (url != null) {
-                      //       final uri = Uri.parse(url);
-                      //       if (await canLaunchUrl(uri)) {
-                      //         await launchUrl(uri);
-                      //       }
-                      //     }
-                      //   },
                     ),
                   ),
-
                   if (article.labels != null && article.labels!.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.all(16.0),
@@ -260,7 +241,6 @@ class ArticlePage extends StatelessWidget {
                         ],
                       ),
                     ),
-
                   const SizedBox(height: 16.0),
                 ],
               ),
