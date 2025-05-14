@@ -11,6 +11,7 @@ class Article {
   final String? authorUrl;
   final String? authorImageUrl;
   final String? thumbnailUrl;
+  final List<String>? labels;
 
   Article({
     required this.id,
@@ -25,6 +26,7 @@ class Article {
     this.authorUrl,
     this.authorImageUrl,
     this.thumbnailUrl,
+    this.labels,
   });
 
   factory Article.fromJson(Map<String, dynamic> json) {
@@ -34,6 +36,10 @@ class Article {
       blogId: json['blog']?['id'] as String,
       title: json['title'] as String,
       content: content,
+      labels: (json['labels'] as List<dynamic>?)
+              ?.map((label) => label.toString())
+              .toList() ??
+          [],
       url: json['url'] as String,
       published: DateTime.parse(json['published'] as String),
       updated: DateTime.parse(json['updated'] as String),

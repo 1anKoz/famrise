@@ -1,3 +1,4 @@
+import 'package:famrise/pages/articles/article_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/entities/article.dart';
 import 'package:famrise/shared/core/services/article_service.dart';
@@ -59,7 +60,12 @@ class _ArticlesPageState extends State<ArticlesPage> {
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(
                   onTap: () {
-                    // TODO: Navigate to article details
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ArticlePage(article: article),
+                      ),
+                    );
                   },
                   splashColor: FamRiseColorPalette.blackGreySwatch[300]!
                       .withValues(alpha: 0.3),
