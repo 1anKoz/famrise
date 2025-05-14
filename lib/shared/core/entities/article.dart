@@ -10,6 +10,7 @@ class Article {
   final String authorName;
   final String? authorUrl;
   final String? authorImageUrl;
+  final String? thumbnailUrl;
 
   Article({
     required this.id,
@@ -23,14 +24,16 @@ class Article {
     required this.authorName,
     this.authorUrl,
     this.authorImageUrl,
+    this.thumbnailUrl,
   });
 
   factory Article.fromJson(Map<String, dynamic> json) {
+    final content = json['content'] as String;
     return Article(
       id: json['id'] as String,
       blogId: json['blog']?['id'] as String,
       title: json['title'] as String,
-      content: json['content'] as String,
+      content: content,
       url: json['url'] as String,
       published: DateTime.parse(json['published'] as String),
       updated: DateTime.parse(json['updated'] as String),
@@ -38,6 +41,13 @@ class Article {
       authorName: json['author']?['displayName'] as String,
       authorUrl: json['author']?['url'] as String?,
       authorImageUrl: json['author']?['image']?['url'] as String?,
+      thumbnailUrl: _extractThumbnail(content),
     );
+  }
+
+  static String? _extractThumbnail(String htmlContent) {
+    final imgTag = RegExp(r'<img[^>]+src="([^">]+)"', caseSensitive: false);
+    final match = imgTag.firstMatch(htmlContent);
+    return match?.group(1);
   }
 }

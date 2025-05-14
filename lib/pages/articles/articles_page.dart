@@ -74,7 +74,10 @@ class _ArticlesPageState extends State<ArticlesPage> {
                           decoration: BoxDecoration(
                             color: Colors.grey[300],
                             image: DecorationImage(
-                              image: AssetImage("assets/images/logo.png"),
+                              image: article.thumbnailUrl != null
+                                  ? NetworkImage(article.thumbnailUrl!)
+                                  : const AssetImage("assets/images/logo.png")
+                                      as ImageProvider,
                               fit: BoxFit.cover,
                             ),
                           ),
