@@ -228,8 +228,10 @@ class BaseLayoutState extends State<BaseLayout> {
       onPopInvoked: (bool didPop) async {
         if (didPop) return;
 
+        //TODO: ensure page returns to the home page if user currently is on the nested page by clicking the phone's back button
         final NavigatorState currentNavigator =
-            _navigatorKeys[_selectedNavBarIndex].currentState!;
+            _navigatorKeys[_selectedNavBarIndex].currentState ??
+                Navigator.of(context);
 
         if (currentNavigator.canPop()) {
           currentNavigator.pop();
