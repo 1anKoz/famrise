@@ -88,7 +88,7 @@ class ZigZagSection extends StatelessWidget {
               ),
               child: Center(
                 child: Text(
-                  "Tile ${isRightAligned ? 'Right' : 'Left'}",
+                  "Tile ${!isRightAligned ? 'Right' : 'Left'}",
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
@@ -122,7 +122,7 @@ class ZigZagSectionPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = mode.color[500]!
+      ..color = mode.color[100]!
       ..strokeWidth = 4.0
       ..style = PaintingStyle.stroke;
 
@@ -131,74 +131,120 @@ class ZigZagSectionPainter extends CustomPainter {
     final horizontalPadding = 40.0;
     final sectionHeight = size.height;
 
-    // Calculate start position
-    double startX;
-    double startY = 0;
-
-    // For first section, start from middle
     if (isFirst) {
-      startX = -screenWidth;
+      // First section starts from the middle top
+      path.moveTo(-screenWidth, 0);
+
+      if (isRightAligned) {
+        // Draw line to the right edge
+        path.lineTo(screenWidth - horizontalPadding - cornerRadius, 0);
+
+        // Draw top-right rounded corner
+        path.arcToPoint(
+          Offset(screenWidth - horizontalPadding, cornerRadius),
+          radius: Radius.circular(cornerRadius),
+          clockwise: true,
+        );
+
+        // Vertical line down on right side
+        path.lineTo(
+            screenWidth - horizontalPadding, sectionHeight - cornerRadius);
+
+        // Rounded corner from right-down to bottom-right
+        path.arcToPoint(
+          Offset(screenWidth - horizontalPadding - cornerRadius, sectionHeight),
+          radius: Radius.circular(cornerRadius),
+          clockwise: true,
+        );
+
+        // Bottom horizontal line to left
+        path.lineTo(horizontalPadding + cornerRadius, sectionHeight);
+      } else {
+        // Draw line to the left edge
+        path.lineTo(horizontalPadding + cornerRadius, 0);
+
+        // Draw top-left rounded corner
+        path.arcToPoint(
+          Offset(horizontalPadding, cornerRadius),
+          radius: Radius.circular(cornerRadius),
+          clockwise: false,
+        );
+
+        // Vertical line down on left side
+        path.lineTo(horizontalPadding, sectionHeight - cornerRadius);
+
+        // Rounded corner from left-down to bottom-left
+        path.arcToPoint(
+          Offset(horizontalPadding + cornerRadius, sectionHeight),
+          radius: Radius.circular(cornerRadius),
+          clockwise: false,
+        );
+
+        // Bottom horizontal line to right
+        path.lineTo(
+            screenWidth - horizontalPadding - cornerRadius, sectionHeight);
+      }
     } else {
-      // For subsequent sections, start from where the previous section ended
-      startX = isRightAligned
+      // Non-first sections start from where the previous section ended
+      double startX = isRightAligned
           ? horizontalPadding + cornerRadius
           : screenWidth - horizontalPadding - cornerRadius;
-    }
 
-    path.moveTo(startX, startY);
+      path.moveTo(startX, 0);
 
-    if (isRightAligned) {
-      // Right aligned section - vertical part on right
+      if (isRightAligned) {
+        // Right aligned section - vertical part on right
 
-      // Top horizontal line to right edge
-      path.lineTo(screenWidth - horizontalPadding, startY);
+        // Top horizontal line to right edge
+        path.lineTo(screenWidth - horizontalPadding - cornerRadius, 0);
 
-      // Rounded corner from top-right to right-down
-      path.arcToPoint(
-        Offset(screenWidth - horizontalPadding, startY + cornerRadius),
-        radius: Radius.circular(cornerRadius),
-        clockwise: true,
-      );
+        // Top-right rounded corner
+        path.arcToPoint(
+          Offset(screenWidth - horizontalPadding, cornerRadius),
+          radius: Radius.circular(cornerRadius),
+          clockwise: true,
+        );
 
-      // Vertical line down on right side
-      path.lineTo(
-          screenWidth - horizontalPadding, sectionHeight - cornerRadius);
+        // Vertical line down on right side
+        path.lineTo(
+            screenWidth - horizontalPadding, sectionHeight - cornerRadius);
 
-      // Rounded corner from right-down to bottom-right
-      path.arcToPoint(
-        Offset(screenWidth - horizontalPadding - cornerRadius, sectionHeight),
-        radius: Radius.circular(cornerRadius),
-        clockwise: true,
-      );
+        // Rounded corner from right-down to bottom-right
+        path.arcToPoint(
+          Offset(screenWidth - horizontalPadding - cornerRadius, sectionHeight),
+          radius: Radius.circular(cornerRadius),
+          clockwise: true,
+        );
 
-      // Bottom horizontal line to left
-      path.lineTo(horizontalPadding + cornerRadius, sectionHeight);
-    } else {
-      // Left aligned section - vertical part on left
+        // Bottom horizontal line to left
+        path.lineTo(horizontalPadding + cornerRadius, sectionHeight);
+      } else {
+        // Left aligned section - vertical part on left
 
-      // Top horizontal line to left edge
-      path.lineTo(horizontalPadding, startY);
+        // Top horizontal line to left edge
+        path.lineTo(horizontalPadding + cornerRadius, 0);
 
-      // Rounded corner from top-left to left-down
-      path.arcToPoint(
-        Offset(horizontalPadding, startY + cornerRadius),
-        radius: Radius.circular(cornerRadius),
-        clockwise: false,
-      );
+        // Top-left rounded corner
+        path.arcToPoint(
+          Offset(horizontalPadding, cornerRadius),
+          radius: Radius.circular(cornerRadius),
+          clockwise: false,
+        );
 
-      // Vertical line down on left side
-      path.lineTo(horizontalPadding, sectionHeight - cornerRadius);
+        // Vertical line down on left side
+        path.lineTo(horizontalPadding, sectionHeight - cornerRadius);
 
-      // Rounded corner from left-down to bottom-left
-      path.arcToPoint(
-        Offset(horizontalPadding + cornerRadius, sectionHeight),
-        radius: Radius.circular(cornerRadius),
-        clockwise: false,
-      );
+        // Rounded corner from left-down to bottom-left
+        path.arcToPoint(
+          Offset(horizontalPadding + cornerRadius, sectionHeight),
+          radius: Radius.circular(cornerRadius),
+          clockwise: false,
+        );
 
-      // Bottom horizontal line to right
-      path.lineTo(
-          screenWidth - horizontalPadding - cornerRadius, sectionHeight);
+        // Bottom horizontal line to right
+        path.lineTo(
+            screenWidth - horizontalPadding - cornerRadius, sectionHeight);
+      }
     }
 
     canvas.drawPath(path, paint);
