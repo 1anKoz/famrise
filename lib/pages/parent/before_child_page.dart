@@ -7,6 +7,8 @@ class BeforeChildPage extends StatelessWidget {
   const BeforeChildPage({super.key});
   final Mode mode = Mode.parent;
 
+  final int itemCount = 5;
+
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
@@ -15,7 +17,7 @@ class BeforeChildPage extends StatelessWidget {
       mode: mode,
       child: ListView.builder(
         padding: const EdgeInsets.only(top: 20.0, bottom: 40.0),
-        itemCount: 10, // Number of zig-zag sections
+        itemCount: itemCount, // Number of zig-zag sections
         itemBuilder: (context, index) {
           final isRightAligned = index % 2 == 0;
           return ZigZagSection(
@@ -23,7 +25,7 @@ class BeforeChildPage extends StatelessWidget {
             mode: mode,
             screenWidth: screenWidth,
             isFirst: index == 0,
-            isLast: index == 9,
+            isLast: index == itemCount - 1,
           );
         },
       ),
@@ -49,59 +51,139 @@ class ZigZagSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tileWidth = screenWidth * 0.65;
+    final tileWidth = screenWidth * 0.70;
+    // Use standard height for all sections, but add extra container height for last section
     final sectionHeight = 340.0;
     final tileHeight = 280.0;
+    final extraBottomSpace = isLast ? 120.0 : 0.0;
 
-    return SizedBox(
-      height: sectionHeight,
-      width: screenWidth,
-      child: Stack(
-        children: [
-          // Draw the line for this section
-          CustomPaint(
-            painter: ZigZagSectionPainter(
-              mode: mode,
-              screenWidth: screenWidth,
-              isRightAligned: isRightAligned,
-              isFirst: isFirst,
-              isLast: isLast,
-            ),
-            size: Size(screenWidth, sectionHeight),
-          ),
-
-          // Add the content tile
-          Positioned(
-            left: isRightAligned ? 20.0 : null,
-            right: isRightAligned ? null : 20.0,
-            top: (sectionHeight - tileHeight) / 2,
-            child: Container(
-              width: tileWidth,
-              height: tileHeight,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                border: Border.all(
-                  color: mode.color[500]!,
-                  width: 4.0,
+    return Column(
+      children: [
+        SizedBox(
+          height: sectionHeight,
+          width: screenWidth,
+          child: Stack(
+            children: [
+              // Draw the line for this section
+              CustomPaint(
+                painter: ZigZagSectionPainter(
+                  mode: mode,
+                  screenWidth: screenWidth,
+                  isRightAligned: isRightAligned,
+                  isFirst: isFirst,
+                  isLast: isLast,
                 ),
-                borderRadius: BorderRadius.circular(20),
+                size: Size(screenWidth, sectionHeight),
               ),
-              child: Center(
-                child: Text(
-                  "Tile ${!isRightAligned ? 'Right' : 'Left'}",
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: FamRiseColorPalette.blackGreySwatch[900],
+
+              // Add the content tile
+              Positioned(
+                left: isRightAligned ? 38.0 : null,
+                right: isRightAligned ? null : 38.0,
+                top: (sectionHeight - tileHeight) / 2,
+                child: Container(
+                  width: tileWidth,
+                  height: tileHeight,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    border: Border.all(
+                      color: mode.color[500]!,
+                      width: 2.0,
+                    ),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Center(
+                    child: Text(
+                      "Tile ${!isRightAligned ? 'Right' : 'Left'}",
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: FamRiseColorPalette.blackGreySwatch[900],
+                      ),
+                    ),
                   ),
                 ),
               ),
+            ],
+          ),
+        ),
+        // Add extra space and "Done" button for last section
+        if (isLast)
+          SizedBox(
+            height: extraBottomSpace,
+            width: screenWidth,
+            child: Stack(
+              children: [
+                // Draw continuation of the vertical line
+                CustomPaint(
+                  painter: FinalLinePainter(
+                    mode: mode,
+                    screenWidth: screenWidth,
+                  ),
+                  size: Size(screenWidth, extraBottomSpace),
+                ),
+
+                // Add the "Done" button
+                Positioned(
+                  bottom: 20.0,
+                  left: (screenWidth - 120) / 2, // Center horizontally
+                  child: Container(
+                    width: 120,
+                    height: 80,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      border: Border.all(
+                        color: mode.color[100]!,
+                        width: 4.0,
+                      ),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Center(
+                      child: Text(
+                        "Done",
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: FamRiseColorPalette.blackGreySwatch[900],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-        ],
-      ),
+      ],
     );
   }
+}
+
+class FinalLinePainter extends CustomPainter {
+  final Mode mode;
+  final double screenWidth;
+
+  FinalLinePainter({
+    required this.mode,
+    required this.screenWidth,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = mode.color[100]! // Use [500] for better visibility
+      ..strokeWidth = 4.0
+      ..style = PaintingStyle.stroke;
+
+    final path = Path();
+
+    // Start from the top middle
+    path.moveTo(screenWidth / 2, 0);
+
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class ZigZagSectionPainter extends CustomPainter {
@@ -208,6 +290,97 @@ class ZigZagSectionPainter extends CustomPainter {
         horizontalSegments.add(_LineSegment(horizontalPadding + cornerRadius,
             screenWidth - horizontalPadding - cornerRadius, sectionHeight,
             isLeftToRight: true));
+      }
+    } else if (isLast) {
+      // Last section - with corrected path pattern
+      double startX = isRightAligned
+          ? horizontalPadding + cornerRadius
+          : screenWidth - horizontalPadding - cornerRadius;
+
+      path.moveTo(startX, 0);
+
+      if (isRightAligned) {
+        // Top horizontal line to right edge
+        path.lineTo(screenWidth - horizontalPadding - cornerRadius, 0);
+
+        // Store top horizontal line segment
+        horizontalSegments.add(_LineSegment(
+            startX, screenWidth - horizontalPadding - cornerRadius, 0,
+            isLeftToRight: true));
+
+        // Top-right rounded corner
+        path.arcToPoint(
+          Offset(screenWidth - horizontalPadding, cornerRadius),
+          radius: Radius.circular(cornerRadius),
+          clockwise: true,
+        );
+
+        // Vertical line down on right side (partial)
+        path.lineTo(
+            screenWidth - horizontalPadding, sectionHeight - cornerRadius);
+
+        // Rounded corner to turn inward
+        path.arcToPoint(
+          Offset(screenWidth - horizontalPadding - cornerRadius, sectionHeight),
+          radius: Radius.circular(cornerRadius),
+          clockwise: true,
+        );
+
+        // Horizontal line to middle
+        path.lineTo(screenWidth / 2 + cornerRadius, sectionHeight);
+
+        // Store middle horizontal line segment
+        horizontalSegments.add(_LineSegment(
+            screenWidth - horizontalPadding - cornerRadius,
+            screenWidth / 2 + cornerRadius,
+            sectionHeight,
+            isLeftToRight: false));
+
+        // Rounded corner to turn down
+        path.arcToPoint(
+          Offset(screenWidth / 2, sectionHeight + cornerRadius),
+          radius: Radius.circular(cornerRadius),
+          clockwise: false,
+        );
+      } else {
+        // Top horizontal line to left edge
+        path.lineTo(horizontalPadding + cornerRadius, 0);
+
+        // Store top horizontal line segment
+        horizontalSegments.add(_LineSegment(
+            startX, horizontalPadding + cornerRadius, 0,
+            isLeftToRight: false));
+
+        // Top-left rounded corner
+        path.arcToPoint(
+          Offset(horizontalPadding, cornerRadius),
+          radius: Radius.circular(cornerRadius),
+          clockwise: false,
+        );
+
+        // Vertical line down on left side (partial)
+        path.lineTo(horizontalPadding, sectionHeight - cornerRadius);
+
+        // Rounded corner to turn inward
+        path.arcToPoint(
+          Offset(horizontalPadding + cornerRadius, sectionHeight),
+          radius: Radius.circular(cornerRadius),
+          clockwise: false,
+        );
+
+        // Horizontal line to middle
+        path.lineTo(screenWidth / 2 - cornerRadius, sectionHeight);
+
+        // Store middle horizontal line segment
+        horizontalSegments.add(_LineSegment(horizontalPadding + cornerRadius,
+            screenWidth / 2 - cornerRadius, sectionHeight,
+            isLeftToRight: true));
+
+        // Rounded corner to turn down
+        path.arcToPoint(
+          Offset(screenWidth / 2, sectionHeight + cornerRadius),
+          radius: Radius.circular(cornerRadius),
+        );
       }
     } else {
       // Non-first sections start from where the previous section ended
