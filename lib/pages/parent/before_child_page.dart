@@ -123,12 +123,11 @@ class ZigZagSection extends StatelessWidget {
                   size: Size(screenWidth, extraBottomSpace),
                 ),
 
-                // Add the "Done" button
                 Positioned(
                   bottom: 20.0,
-                  left: (screenWidth - 120) / 2, // Center horizontally
+                  left: (screenWidth - 80) / 2,
                   child: Container(
-                    width: 120,
+                    width: 80,
                     height: 80,
                     decoration: BoxDecoration(
                       color: Colors.white,
@@ -139,13 +138,10 @@ class ZigZagSection extends StatelessWidget {
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Center(
-                      child: Text(
-                        "Done",
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: FamRiseColorPalette.blackGreySwatch[900],
-                        ),
+                      child: Icon(
+                        Icons.child_friendly_rounded,
+                        size: 64,
+                        color: mode.color[500]!,
                       ),
                     ),
                   ),
