@@ -131,6 +131,9 @@ class ZigZagSectionPainter extends CustomPainter {
     final horizontalPadding = 40.0;
     final sectionHeight = size.height;
 
+    // List to store horizontal line segments for arrow placement
+    List<_LineSegment> horizontalSegments = [];
+
     if (isFirst) {
       // First section starts from the middle top
       path.moveTo(-screenWidth, 0);
@@ -138,6 +141,11 @@ class ZigZagSectionPainter extends CustomPainter {
       if (isRightAligned) {
         // Draw line to the right edge
         path.lineTo(screenWidth - horizontalPadding - cornerRadius, 0);
+
+        // Store top horizontal line segment
+        horizontalSegments.add(_LineSegment(
+            -screenWidth, screenWidth - horizontalPadding - cornerRadius, 0,
+            isLeftToRight: true));
 
         // Draw top-right rounded corner
         path.arcToPoint(
@@ -159,9 +167,21 @@ class ZigZagSectionPainter extends CustomPainter {
 
         // Bottom horizontal line to left
         path.lineTo(horizontalPadding + cornerRadius, sectionHeight);
+
+        // Store bottom horizontal line segment
+        horizontalSegments.add(_LineSegment(
+            screenWidth - horizontalPadding - cornerRadius,
+            horizontalPadding + cornerRadius,
+            sectionHeight,
+            isLeftToRight: false));
       } else {
         // Draw line to the left edge
         path.lineTo(horizontalPadding + cornerRadius, 0);
+
+        // Store top horizontal line segment
+        horizontalSegments.add(_LineSegment(
+            -screenWidth, horizontalPadding + cornerRadius, 0,
+            isLeftToRight: true));
 
         // Draw top-left rounded corner
         path.arcToPoint(
@@ -183,6 +203,11 @@ class ZigZagSectionPainter extends CustomPainter {
         // Bottom horizontal line to right
         path.lineTo(
             screenWidth - horizontalPadding - cornerRadius, sectionHeight);
+
+        // Store bottom horizontal line segment
+        horizontalSegments.add(_LineSegment(horizontalPadding + cornerRadius,
+            screenWidth - horizontalPadding - cornerRadius, sectionHeight,
+            isLeftToRight: true));
       }
     } else {
       // Non-first sections start from where the previous section ended
@@ -197,6 +222,11 @@ class ZigZagSectionPainter extends CustomPainter {
 
         // Top horizontal line to right edge
         path.lineTo(screenWidth - horizontalPadding - cornerRadius, 0);
+
+        // Store top horizontal line segment
+        horizontalSegments.add(_LineSegment(
+            startX, screenWidth - horizontalPadding - cornerRadius, 0,
+            isLeftToRight: true));
 
         // Top-right rounded corner
         path.arcToPoint(
@@ -218,11 +248,23 @@ class ZigZagSectionPainter extends CustomPainter {
 
         // Bottom horizontal line to left
         path.lineTo(horizontalPadding + cornerRadius, sectionHeight);
+
+        // Store bottom horizontal line segment
+        horizontalSegments.add(_LineSegment(
+            screenWidth - horizontalPadding - cornerRadius,
+            horizontalPadding + cornerRadius,
+            sectionHeight,
+            isLeftToRight: false));
       } else {
         // Left aligned section - vertical part on left
 
         // Top horizontal line to left edge
         path.lineTo(horizontalPadding + cornerRadius, 0);
+
+        // Store top horizontal line segment
+        horizontalSegments.add(_LineSegment(
+            startX, horizontalPadding + cornerRadius, 0,
+            isLeftToRight: false));
 
         // Top-left rounded corner
         path.arcToPoint(
@@ -244,12 +286,60 @@ class ZigZagSectionPainter extends CustomPainter {
         // Bottom horizontal line to right
         path.lineTo(
             screenWidth - horizontalPadding - cornerRadius, sectionHeight);
+
+        // Store bottom horizontal line segment
+        horizontalSegments.add(_LineSegment(horizontalPadding + cornerRadius,
+            screenWidth - horizontalPadding - cornerRadius, sectionHeight,
+            isLeftToRight: true));
       }
     }
 
+    // Draw the main path
     canvas.drawPath(path, paint);
+
+    // Draw arrows on horizontal segments
+    for (var segment in horizontalSegments) {
+      if (segment.length > 100) {
+        // Only draw arrows on segments long enough to display them
+        drawArrowsOnSegment(canvas, segment, paint);
+      }
+    }
+  }
+
+  void drawArrowsOnSegment(Canvas canvas, _LineSegment segment, Paint paint) {
+    final arrowSize = 20.0;
+
+    // Calculate middle point for arrow placement
+    double midX = (segment.startX + segment.endX) / 2;
+
+    final arrowPath = Path();
+    if (segment.isLeftToRight) {
+      // Left to right arrow
+      arrowPath.moveTo(midX - arrowSize, segment.y - arrowSize / 2);
+      arrowPath.lineTo(midX, segment.y);
+      arrowPath.lineTo(midX - arrowSize, segment.y + arrowSize / 2);
+    } else {
+      // Right to left arrow
+      arrowPath.moveTo(midX + arrowSize, segment.y - arrowSize / 2);
+      arrowPath.lineTo(midX, segment.y);
+      arrowPath.lineTo(midX + arrowSize, segment.y + arrowSize / 2);
+    }
+
+    canvas.drawPath(arrowPath, paint);
   }
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+}
+
+// Helper class to store horizontal line segment information
+class _LineSegment {
+  final double startX;
+  final double endX;
+  final double y;
+  final bool isLeftToRight;
+
+  _LineSegment(this.startX, this.endX, this.y, {required this.isLeftToRight});
+
+  double get length => (endX - startX).abs();
 }
