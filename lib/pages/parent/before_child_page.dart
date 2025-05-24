@@ -1,23 +1,29 @@
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
+import 'package:famrise/shared/core/entities/before_child.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
+import 'package:famrise/shared/core/services/before_child_service.dart';
 import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:flutter/material.dart';
 
 class BeforeChildPage extends StatelessWidget {
-  const BeforeChildPage({super.key});
-  final Mode mode = Mode.parent;
+  BeforeChildPage({super.key}) {
+    beforeChildList = BeforeChildService().getBeforeChilds();
+  }
 
-  final int itemCount = 5;
+  final Mode mode = Mode.parent;
+  late final List<BeforeChild> beforeChildList;
 
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
+    int itemCount = beforeChildList.length;
+
     return SecondaryLayout(
       title: "Before child",
       mode: mode,
       child: ListView.builder(
         padding: const EdgeInsets.only(top: 20.0, bottom: 40.0),
-        itemCount: itemCount, // Number of zig-zag sections
+        itemCount: itemCount,
         itemBuilder: (context, index) {
           final isRightAligned = index % 2 == 0;
           return ZigZagSection(
@@ -166,7 +172,7 @@ class FinalLinePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = mode.color[100]! // Use [500] for better visibility
+      ..color = mode.color[100]!
       ..strokeWidth = 4.0
       ..style = PaintingStyle.stroke;
 

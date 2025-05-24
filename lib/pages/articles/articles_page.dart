@@ -61,7 +61,6 @@ class _ArticlesPageState extends State<ArticlesPage> {
       final result = await _articleService.fetchArticles(
         searchQuery: _searchQuery,
       );
-      print(result.articles);
       setState(() {
         _articles = result.articles;
         _nextPageToken = result.nextPageToken;

@@ -8,6 +8,7 @@ class ArticleService {
   final String apiKey = dotenv.env['BLOGGER_API_KEY']!;
   final String apiUrl = 'www.googleapis.com';
   final String apiPath = '/blogger/v3/blogs/';
+
   Future<ArticleListResult> fetchArticles({
     String? pageToken,
     int maxResults = 5,
@@ -35,6 +36,25 @@ class ArticleService {
       return ArticleListResult.fromJson(jsonData);
     } else {
       throw Exception('Failed to load articles: ${response.statusCode}');
+    }
+  }
+
+  Future<Map<String, dynamic>> fetchArticleByUrl(String postUrl) async {
+    final uri = Uri.parse(postUrl);
+
+    final uriWithKey = uri.replace(
+      queryParameters: {
+        ...uri.queryParameters,
+        'key': apiKey,
+      },
+    );
+
+    final response = await http.get(uriWithKey);
+
+    if (response.statusCode == 200) {
+      return json.decode(response.body) as Map<String, dynamic>;
+    } else {
+      throw Exception('Failed to load article: ${response.statusCode}');
     }
   }
 }
