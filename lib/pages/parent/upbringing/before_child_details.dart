@@ -1,7 +1,9 @@
+import 'package:famrise/pages/articles/article_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/entities/before_child.dart';
 import 'package:famrise/shared/core/enums/before_child_step.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
+import 'package:famrise/shared/core/services/article_service.dart';
 import 'package:famrise/shared/core/services/before_child_service.dart';
 import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:flutter/material.dart';
@@ -26,16 +28,51 @@ class BeforeChildDetails extends StatelessWidget {
                   Icons.read_more_rounded,
                   size: 40,
                 ),
-                onPressed: () {
-                  // Add navigation to article page
+                onPressed: () async {
+                  showDialog(
+                    context: context,
+                    barrierDismissible: false,
+                    builder: (BuildContext context) {
+                      return Center(
+                        child: CircularProgressIndicator(
+                          valueColor:
+                              AlwaysStoppedAnimation<Color>(mode.color[500]!),
+                        ),
+                      );
+                    },
+                  );
+                  try {
+                    final article = await ArticleService().fetchArticleByUrl(
+                      beforeChild.readMoreUrl!,
+                    );
+
+                    Navigator.pop(context);
+
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ArticlePage(
+                          article: article,
+                        ),
+                      ),
+                    );
+                  } catch (error) {
+                    Navigator.pop(context);
+
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('Failed to load article: $error'),
+                        backgroundColor: Colors.red,
+                      ),
+                    );
+                  }
                 },
               )
             : null,
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
           child: Padding(
-            padding: const EdgeInsets.only(
-                bottom: 32.0), // Add bottom padding to the entire content
+            padding: const EdgeInsets.only(bottom: 32.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -49,7 +86,7 @@ class BeforeChildDetails extends StatelessWidget {
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.2),
+                        color: FamRiseColorPalette.black.withValues(alpha: 0.2),
                         spreadRadius: 1,
                         blurRadius: 8,
                         offset: const Offset(0, 4),
@@ -66,7 +103,6 @@ class BeforeChildDetails extends StatelessWidget {
                   ),
                   child: Stack(
                     children: [
-                      // Gradient overlay for better text visibility
                       Container(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(16),
@@ -75,26 +111,26 @@ class BeforeChildDetails extends StatelessWidget {
                             end: Alignment.bottomCenter,
                             colors: [
                               Colors.transparent,
-                              Colors.black.withValues(alpha: 0.7),
+                              FamRiseColorPalette.black.withValues(alpha: 0.7),
                             ],
                           ),
                         ),
                       ),
-                      // Title on the image
                       Positioned(
                         left: 16,
                         bottom: 16,
                         child: Text(
                           BeforeChildStepValues.names[step]!,
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: FamRiseColorPalette.white,
                             fontSize: 28,
                             fontWeight: FontWeight.bold,
                             shadows: [
                               Shadow(
                                 offset: Offset(1, 1),
                                 blurRadius: 3,
-                                color: Colors.black54,
+                                color:
+                                    FamRiseColorPalette.blackGreySwatch[900]!,
                               ),
                             ],
                           ),
@@ -103,21 +139,15 @@ class BeforeChildDetails extends StatelessWidget {
                     ],
                   ),
                 ),
-
                 const SizedBox(height: 24),
-
-                // Note section
                 _buildSection(
                   context,
                   icon: Icons.lightbulb_outline,
-                  title: "Note",
-                  content: beforeChild.note,
+                  title: "Introduction",
+                  content: beforeChild.introduction,
                   mode: mode,
                 ),
-
                 const SizedBox(height: 24),
-
-                // Benefits section
                 _buildListSection(
                   context,
                   icon: Icons.check_circle_outline,
@@ -125,10 +155,7 @@ class BeforeChildDetails extends StatelessWidget {
                   items: beforeChild.benefits,
                   mode: mode,
                 ),
-
                 const SizedBox(height: 24),
-
-                // Homework section
                 _buildSection(
                   context,
                   icon: Icons.assignment_outlined,
@@ -156,15 +183,16 @@ class BeforeChildDetails extends StatelessWidget {
         16.0,
         0.0,
         16.0,
-        isLastSection ? 32.0 : 0.0, // Add bottom margin for the last section
+        isLastSection ? 32.0 : 0.0,
       ),
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: FamRiseColorPalette.white,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.1),
+            color: FamRiseColorPalette.blackGreySwatch[300]!
+                .withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 5,
             offset: const Offset(0, 2),
@@ -203,7 +231,7 @@ class BeforeChildDetails extends StatelessWidget {
             style: const TextStyle(
               fontSize: 16,
               height: 1.5,
-              color: Colors.black87,
+              color: FamRiseColorPalette.black,
             ),
           ),
           // Extra padding inside the container for the last section
@@ -224,11 +252,12 @@ class BeforeChildDetails extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16.0),
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: FamRiseColorPalette.white,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.1),
+            color: FamRiseColorPalette.blackGreySwatch[300]!
+                .withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 5,
             offset: const Offset(0, 2),
@@ -285,7 +314,7 @@ class BeforeChildDetails extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 16,
                           height: 1.5,
-                          color: Colors.black87,
+                          color: FamRiseColorPalette.black,
                         ),
                       ),
                     ),

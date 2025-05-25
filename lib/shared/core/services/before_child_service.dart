@@ -12,7 +12,7 @@ class BeforeChildService {
       BeforeChild(
         id: '1',
         title: 'Before Child 1',
-        note:
+        introduction:
             'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using Content here, content here, making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for lorem ipsum will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).',
         benefits: [
           'Benefit 1',
@@ -30,15 +30,16 @@ class BeforeChildService {
       BeforeChild(
         id: '2',
         title: 'Before Child 2',
-        note: 'Introduction to Before Child 2',
+        introduction: 'Introduction to Before Child 2',
         benefits: ['Benefit 3', 'Benefit 4'],
         homework: 'Homework for Before Child 2',
         step: BeforeChildStep.livingConditions,
+        readMoreUrl: 'https://www.googleapis.com',
       ),
       BeforeChild(
         id: '3',
         title: 'Before Child 3',
-        note: 'Introduction to Before Child 3',
+        introduction: 'Introduction to Before Child 3',
         benefits: ['Benefit 1', 'Benefit 2'],
         homework: 'Homework for Before Child 3',
         step: BeforeChildStep.finance,
@@ -48,7 +49,7 @@ class BeforeChildService {
       BeforeChild(
         id: '4',
         title: 'Before Child 4',
-        note: 'Introduction to Before Child 4',
+        introduction: 'Introduction to Before Child 4',
         benefits: ['Benefit 3', 'Benefit 4'],
         homework: 'Homework for Before Child 4',
         step: BeforeChildStep.healthcare,
@@ -56,7 +57,7 @@ class BeforeChildService {
       BeforeChild(
         id: '5',
         title: 'Before Child 5',
-        note: 'Introduction to Before Child 5',
+        introduction: 'Introduction to Before Child 5',
         benefits: ['Benefit 1', 'Benefit 2'],
         homework: 'Homework for Before Child 5',
         step: BeforeChildStep.diet,
@@ -66,7 +67,7 @@ class BeforeChildService {
       BeforeChild(
         id: '6',
         title: 'Before Child 6',
-        note: 'Introduction to Before Child 6',
+        introduction: 'Introduction to Before Child 6',
         benefits: ['Benefit 3', 'Benefit 4'],
         homework: 'Homework for Before Child 6',
         step: BeforeChildStep.babyGear,
@@ -74,7 +75,7 @@ class BeforeChildService {
       BeforeChild(
         id: '7',
         title: 'Before Child 7',
-        note: 'Introduction to Before Child 7',
+        introduction: 'Introduction to Before Child 7',
         benefits: ['Benefit 1', 'Benefit 2'],
         homework: 'Homework for Before Child 7',
         step: BeforeChildStep.babyProofingTheHouse,
@@ -82,7 +83,7 @@ class BeforeChildService {
       BeforeChild(
         id: '8',
         title: 'Before Child 8',
-        note: 'Introduction to Before Child 8',
+        introduction: 'Introduction to Before Child 8',
         benefits: ['Benefit 3', 'Benefit 4'],
         homework: 'Homework for Before Child 8',
         step: BeforeChildStep.paperwork,
@@ -90,7 +91,7 @@ class BeforeChildService {
       BeforeChild(
         id: '9',
         title: 'Before Child 9',
-        note: 'Introduction to Before Child 9',
+        introduction: 'Introduction to Before Child 9',
         benefits: ['Benefit 1', 'Benefit 2'],
         homework: 'Homework for Before Child 9',
         step: BeforeChildStep.workout,
@@ -98,7 +99,7 @@ class BeforeChildService {
       BeforeChild(
         id: '10',
         title: 'Before Child 10',
-        note: 'Introduction to Before Child 10',
+        introduction: 'Introduction to Before Child 10',
         benefits: ['Benefit 3', 'Benefit 4'],
         homework: 'Homework for Before Child 10',
         step: BeforeChildStep.sexEducation,
@@ -106,7 +107,7 @@ class BeforeChildService {
       BeforeChild(
         id: '11',
         title: 'Before Child 11',
-        note: 'Introduction to Before Child 11',
+        introduction: 'Introduction to Before Child 11',
         benefits: ['Benefit 1', 'Benefit 2'],
         homework: 'Homework for Before Child 11',
         step: BeforeChildStep.planningTheBirth,
@@ -114,7 +115,7 @@ class BeforeChildService {
       BeforeChild(
         id: '12',
         title: 'Before Child 12',
-        note: 'Introduction to Before Child 12',
+        introduction: 'Introduction to Before Child 12',
         benefits: ['Benefit 3', 'Benefit 4'],
         homework: 'Homework for Before Child 12',
         step: BeforeChildStep.prepareYourFamily,
@@ -122,7 +123,7 @@ class BeforeChildService {
       BeforeChild(
         id: '13',
         title: 'Before Child 13',
-        note: 'Introduction to Before Child 13',
+        introduction: 'Introduction to Before Child 13',
         benefits: ['Benefit 1', 'Benefit 2'],
         homework: 'Homework for Before Child 13',
         step: BeforeChildStep.finishYourBags,
@@ -130,7 +131,7 @@ class BeforeChildService {
       BeforeChild(
         id: '14',
         title: 'Before Child 14',
-        note: 'Introduction to Before Child 14',
+        introduction: 'Introduction to Before Child 14',
         benefits: ['Benefit 3', 'Benefit 4'],
         homework: 'Homework for Before Child 14',
         step: BeforeChildStep.createMemories,
@@ -138,7 +139,7 @@ class BeforeChildService {
       BeforeChild(
         id: '15',
         title: 'Before Child 15',
-        note: 'Introduction to Before Child 15',
+        introduction: 'Introduction to Before Child 15',
         benefits: ['Benefit 1', 'Benefit 2'],
         homework: 'Homework for Before Child 15',
         step: BeforeChildStep.attendParentingClasses,
@@ -146,7 +147,7 @@ class BeforeChildService {
       BeforeChild(
         id: '16',
         title: 'Before Child 16',
-        note: 'Introduction to Before Child 16',
+        introduction: 'Introduction to Before Child 16',
         benefits: ['Benefit 3', 'Benefit 4'],
         homework: 'Homework for Before Child 16',
         step: BeforeChildStep.lifehacks,
@@ -154,7 +155,7 @@ class BeforeChildService {
       BeforeChild(
         id: '17',
         title: 'Before Child 17',
-        note: 'Introduction to Before Child 17',
+        introduction: 'Introduction to Before Child 17',
         benefits: ['Benefit 1', 'Benefit 2'],
         homework: 'Homework for Before Child 17',
         step: BeforeChildStep.takeCareOfYourself,
@@ -162,7 +163,7 @@ class BeforeChildService {
       BeforeChild(
         id: '18',
         title: 'Before Child 18',
-        note: 'Introduction to Before Child 18',
+        introduction: 'Introduction to Before Child 18',
         benefits: ['Benefit 3', 'Benefit 4'],
         homework: 'Homework for Before Child 18',
         step: BeforeChildStep.findParentingPals,
@@ -170,7 +171,7 @@ class BeforeChildService {
       BeforeChild(
         id: '19',
         title: 'Before Child 19',
-        note: 'Introduction to Before Child 19',
+        introduction: 'Introduction to Before Child 19',
         benefits: ['Benefit 1', 'Benefit 2'],
         homework: 'Homework for Before Child 19',
         step: BeforeChildStep.theFirstWeek,
