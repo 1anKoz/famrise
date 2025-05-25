@@ -1,5 +1,5 @@
-import 'package:famrise/pages/parent/before_child_page.dart';
-import 'package:famrise/pages/parent/guidance_page.dart';
+import 'package:famrise/pages/parent/upbringing/before_child_page.dart';
+import 'package:famrise/pages/parent/upbringing/guidance_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:flutter/material.dart';

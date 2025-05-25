@@ -304,7 +304,8 @@ class _ArticlesPageState extends State<ArticlesPage> {
           borderRadius: BorderRadius.circular(16),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
-            onTap: () {
+            onTap: () async {
+              await Future.delayed(const Duration(milliseconds: 150));
               Navigator.push(
                 context,
                 MaterialPageRoute(

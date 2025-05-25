@@ -1,3 +1,4 @@
+import 'package:famrise/pages/parent/upbringing/before_child_details.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/before_child_step.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
@@ -54,6 +55,12 @@ class BeforeChildPage extends StatelessWidget {
       child: InkWell(
         onTap: () async {
           await Future.delayed(const Duration(milliseconds: 150));
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) =>
+                    BeforeChildDetails(step: step, mode: mode)),
+          );
           // Add navigation or action here
         },
         splashColor: mode.color[500]!.withValues(alpha: 0.2),
