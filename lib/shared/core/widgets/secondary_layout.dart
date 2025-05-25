@@ -19,6 +19,7 @@ class SecondaryLayout extends StatelessWidget {
     return Scaffold(
         appBar: AppBar(
             backgroundColor: Colors.white,
+            scrolledUnderElevation: 0,
             shape: Border(
               bottom: BorderSide(
                 color: mode.color[500]!,

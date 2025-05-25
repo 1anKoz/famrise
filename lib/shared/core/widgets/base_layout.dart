@@ -107,6 +107,7 @@ class BaseLayoutState extends State<BaseLayout> {
                   maxHeight: MediaQuery.of(context).size.height * 0.5,
                 ),
                 child: SingleChildScrollView(
+                  physics: BouncingScrollPhysics(),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: _buildNotificationsList(mockNotifications),
@@ -239,6 +240,7 @@ class BaseLayoutState extends State<BaseLayout> {
       },
       child: Scaffold(
         appBar: AppBar(
+          scrolledUnderElevation: 0,
           shape: Border(
             bottom: BorderSide(
               color: FamRiseColorPalette.blackGreySwatch[100]!,

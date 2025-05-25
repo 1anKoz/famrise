@@ -22,6 +22,7 @@ class CoupleDecksPage extends StatelessWidget {
         title: CoupleConversationCategoryValues.names[category] ?? '',
         mode: mode,
         child: ListView.separated(
+          physics: const BouncingScrollPhysics(),
           padding: const EdgeInsets.all(16.0),
           itemCount: decks.length,
           itemBuilder: (context, index) {

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:famrise/shared/core/entities/article.dart';
 import 'package:famrise/shared/core/entities/article_list_result.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
@@ -39,7 +40,7 @@ class ArticleService {
     }
   }
 
-  Future<Map<String, dynamic>> fetchArticleByUrl(String postUrl) async {
+  Future<Article> fetchArticleByUrl(String postUrl) async {
     final uri = Uri.parse(postUrl);
 
     final uriWithKey = uri.replace(
@@ -52,7 +53,8 @@ class ArticleService {
     final response = await http.get(uriWithKey);
 
     if (response.statusCode == 200) {
-      return json.decode(response.body) as Map<String, dynamic>;
+      final jsonData = json.decode(response.body) as Map<String, dynamic>;
+      return Article.fromJson(jsonData);
     } else {
       throw Exception('Failed to load article: ${response.statusCode}');
     }
