@@ -1,22 +1,20 @@
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
-import 'package:famrise/shared/core/entities/before_child.dart';
+import 'package:famrise/shared/core/enums/before_child_step.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
-import 'package:famrise/shared/core/services/before_child_service.dart';
 import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:flutter/material.dart';
 
 class BeforeChildPage extends StatelessWidget {
-  BeforeChildPage({super.key}) {
-    beforeChildList = BeforeChildService().getBeforeChilds();
-  }
-
   final Mode mode = Mode.parent;
-  late final List<BeforeChild> beforeChildList;
+
+  BeforeChildPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
-    int itemCount = beforeChildList.length;
+    // Use the enum values to determine the item count
+    final steps = BeforeChildStep.values;
+    final itemCount = steps.length;
 
     return SecondaryLayout(
       title: "Before child",
@@ -26,12 +24,14 @@ class BeforeChildPage extends StatelessWidget {
         itemCount: itemCount,
         itemBuilder: (context, index) {
           final isRightAligned = index % 2 == 0;
+          final currentStep = steps[index];
           return ZigZagSection(
             isRightAligned: isRightAligned,
             mode: mode,
             screenWidth: screenWidth,
             isFirst: index == 0,
             isLast: index == itemCount - 1,
+            step: currentStep,
           );
         },
       ),
@@ -45,6 +45,7 @@ class ZigZagSection extends StatelessWidget {
   final double screenWidth;
   final bool isFirst;
   final bool isLast;
+  final BeforeChildStep step;
 
   const ZigZagSection({
     required this.isRightAligned,
@@ -52,6 +53,7 @@ class ZigZagSection extends StatelessWidget {
     required this.screenWidth,
     required this.isFirst,
     required this.isLast,
+    required this.step,
     super.key,
   });
 
@@ -87,24 +89,62 @@ class ZigZagSection extends StatelessWidget {
                 left: isRightAligned ? 38.0 : null,
                 right: isRightAligned ? null : 38.0,
                 top: (sectionHeight - tileHeight) / 2,
-                child: Container(
-                  width: tileWidth,
-                  height: tileHeight,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(
-                      color: mode.color[500]!,
-                      width: 2.0,
-                    ),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Center(
-                    child: Text(
-                      "Tile ${!isRightAligned ? 'Right' : 'Left'}",
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        color: FamRiseColorPalette.blackGreySwatch[900],
+                child: Material(
+                  color: Colors.transparent,
+                  borderRadius: BorderRadius.circular(20),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () async {
+                      await Future.delayed(const Duration(milliseconds: 150));
+                      // Add navigation or action here
+                    },
+                    splashColor: mode.color[500]!.withValues(alpha: 0.2),
+                    highlightColor: mode.color[500]!.withValues(alpha: 0.1),
+                    child: Ink(
+                      width: tileWidth,
+                      height: tileHeight,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        border: Border.all(
+                          color: mode.color[500]!,
+                          width: 2.0,
+                        ),
+                        borderRadius: BorderRadius.circular(20),
+                        image: DecorationImage(
+                          image: NetworkImage(
+                              BeforeChildStepValues.imageUrls[step]!),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      child: Stack(
+                        children: [
+                          Positioned(
+                            bottom: 0,
+                            left: 0,
+                            right: 0,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  vertical: 8.0, horizontal: 12.0),
+                              decoration: BoxDecoration(
+                                color: FamRiseColorPalette.blackGreySwatch[100]!
+                                    .withValues(alpha: 0.8),
+                                borderRadius: const BorderRadius.only(
+                                  bottomLeft: Radius.circular(18),
+                                  bottomRight: Radius.circular(18),
+                                ),
+                              ),
+                              child: Text(
+                                BeforeChildStepValues.names[step]!,
+                                style: TextStyle(
+                                  color: mode.color[700],
+                                  fontSize: 18.0,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -132,22 +172,32 @@ class ZigZagSection extends StatelessWidget {
                 Positioned(
                   bottom: 20.0,
                   left: (screenWidth - 80) / 2,
-                  child: Container(
-                    width: 80,
-                    height: 80,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      border: Border.all(
-                        color: mode.color[100]!,
-                        width: 4.0,
-                      ),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Center(
-                      child: Icon(
-                        Icons.child_friendly_rounded,
-                        size: 64,
-                        color: mode.color[500]!,
+                  child: Material(
+                    color: Colors.transparent,
+                    borderRadius: BorderRadius.circular(20),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      onTap: () {},
+                      splashColor: mode.color[500]!.withValues(alpha: 0.2),
+                      highlightColor: mode.color[500]!.withValues(alpha: 0.1),
+                      child: Ink(
+                        width: 80,
+                        height: 80,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          border: Border.all(
+                            color: mode.color[100]!,
+                            width: 4.0,
+                          ),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Center(
+                          child: Icon(
+                            Icons.child_friendly_rounded,
+                            size: 64,
+                            color: mode.color[500]!,
+                          ),
+                        ),
                       ),
                     ),
                   ),

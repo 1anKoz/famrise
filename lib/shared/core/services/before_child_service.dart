@@ -1,5 +1,6 @@
 import 'package:famrise/shared/core/entities/before_child.dart';
 
+//TODO: Consider using an enum for all before-child steps. That way images and titles etc. can be hardcoded and I will only fetch the contents from the db
 class BeforeChildService {
   List<BeforeChild> getBeforeChilds() {
     return _getMockBeforeChilds();
