@@ -16,12 +16,10 @@ class BeforeChildPage extends StatelessWidget {
     final screenWidth = MediaQuery.of(context).size.width;
     final steps = BeforeChildStep.values;
 
-    // Create content tiles for each step
     final itemTiles = steps
         .map((step) => _buildStepTile(context, step, screenWidth))
         .toList();
 
-    // Create the final "done" item
     final finalItem = _buildFinalItem(context);
 
     return SecondaryLayout(
@@ -61,7 +59,6 @@ class BeforeChildPage extends StatelessWidget {
                 builder: (context) =>
                     BeforeChildDetails(step: step, mode: mode)),
           );
-          // Add navigation or action here
         },
         splashColor: mode.color[500]!.withValues(alpha: 0.2),
         highlightColor: mode.color[500]!.withValues(alpha: 0.1),

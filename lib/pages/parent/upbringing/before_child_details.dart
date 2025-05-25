@@ -1,5 +1,6 @@
 import 'package:famrise/pages/articles/article_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
+import 'package:famrise/shared/core/entities/article.dart';
 import 'package:famrise/shared/core/entities/before_child.dart';
 import 'package:famrise/shared/core/enums/before_child_step.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
@@ -9,16 +10,18 @@ import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:flutter/material.dart';
 
 class BeforeChildDetails extends StatelessWidget {
-  const BeforeChildDetails({super.key, required this.step, required this.mode});
-
   final BeforeChildStep step;
   final Mode mode;
 
+  late final BeforeChild beforeChild;
+  late final Article article;
+
+  BeforeChildDetails({super.key, required this.step, required this.mode}) {
+    beforeChild = BeforeChildService().getBeforeChild(step);
+  }
+
   @override
   Widget build(BuildContext context) {
-    final BeforeChild beforeChild = BeforeChildService().getBeforeChild(step);
-    final imageUrl = BeforeChildStepValues.imageUrls[step]!;
-
     return SecondaryLayout(
         title: BeforeChildStepValues.names[step]!,
         mode: mode,
@@ -93,7 +96,8 @@ class BeforeChildDetails extends StatelessWidget {
                       ),
                     ],
                     image: DecorationImage(
-                      image: NetworkImage(imageUrl),
+                      image:
+                          NetworkImage(BeforeChildStepValues.imageUrls[step]!),
                       fit: BoxFit.cover,
                       colorFilter: ColorFilter.mode(
                         mode.color[700]!.withValues(alpha: 0.3),
@@ -143,8 +147,8 @@ class BeforeChildDetails extends StatelessWidget {
                 _buildSection(
                   context,
                   icon: Icons.lightbulb_outline,
-                  title: "Introduction",
-                  content: beforeChild.introduction,
+                  title: "Description",
+                  content: beforeChild.description,
                   mode: mode,
                 ),
                 const SizedBox(height: 24),

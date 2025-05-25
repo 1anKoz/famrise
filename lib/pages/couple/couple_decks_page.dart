@@ -7,7 +7,6 @@ import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:flutter/material.dart';
 
 class CoupleDecksPage extends StatelessWidget {
-  // Category is needed to pass it later to the service
   final CoupleConversationCategory category;
   final Mode mode = Mode.couple;
   late final List<CoupleDeck> decks;
