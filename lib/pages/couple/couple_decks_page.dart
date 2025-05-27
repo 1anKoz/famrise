@@ -3,6 +3,7 @@ import 'package:famrise/shared/core/entities/deck.dart';
 import 'package:famrise/shared/core/enums/couple_conversation_category.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/services/couple_deck_service.dart';
+import 'package:famrise/shared/core/widgets/list_item_card.dart';
 import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:flutter/material.dart';
 
@@ -18,85 +19,37 @@ class CoupleDecksPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SecondaryLayout(
-        title: CoupleConversationCategoryValues.names[category] ?? '',
-        mode: mode,
-        child: ListView.separated(
-          physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.all(16.0),
-          itemCount: decks.length,
-          itemBuilder: (context, index) {
-            final deck = decks[index];
-            return Material(
-              clipBehavior: Clip.antiAlias,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8.0),
-                side: BorderSide(
-                  color: mode.color[500]!,
-                  width: 1.0,
+      title: CoupleConversationCategoryValues.names[category] ?? '',
+      mode: mode,
+      child: ListView.separated(
+        physics: const BouncingScrollPhysics(),
+        padding: const EdgeInsets.all(16.0),
+        itemCount: decks.length,
+        itemBuilder: (context, index) {
+          final deck = decks[index];
+          return ListItemCard(
+            title: deck.name,
+            description: deck.description,
+            imageUrl: CoupleConversationCategoryValues.imageUrls[category]!,
+            themeColor: mode.color[500]!,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => CardsPage(
+                    title: deck.name,
+                    deckId: deck.id,
+                    mode: mode,
+                  ),
                 ),
-              ),
-              color: Colors.white,
-              child: InkWell(
-                onTap: () async {
-                  await Future.delayed(const Duration(milliseconds: 150));
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => CardsPage(
-                        title: deck.name,
-                        deckId: deck.id,
-                        mode: mode,
-                      ),
-                    ),
-                  );
-                },
-                splashColor: mode.color[500]!.withValues(alpha: 0.3),
-                highlightColor: mode.color[500]!.withValues(alpha: 0.1),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Ink.image(
-                      image: NetworkImage(CoupleConversationCategoryValues
-                          .imageUrls[category]!),
-                      width: 100,
-                      height: 100,
-                      fit: BoxFit.fitHeight,
-                      child: Container(),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              deck.name,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              deck.description,
-                              style: TextStyle(
-                                color: Colors.grey[700],
-                                fontSize: 14,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-          separatorBuilder: (BuildContext context, int index) {
-            return Padding(padding: const EdgeInsets.all(8.0));
-          },
-        ));
+              );
+            },
+          );
+        },
+        separatorBuilder: (BuildContext context, int index) {
+          return const SizedBox(height: 16.0);
+        },
+      ),
+    );
   }
 }

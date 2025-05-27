@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class GuidanceAgeTips extends StatelessWidget {
-  const GuidanceAgeTips({super.key});
+class GuidanceAgeItemDetails extends StatelessWidget {
+  const GuidanceAgeItemDetails({super.key});
 
   @override
   Widget build(BuildContext context) {

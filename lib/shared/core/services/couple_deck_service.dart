@@ -11,7 +11,8 @@ class CoupleDeckService {
       CoupleDeck(
         id: '1',
         name: 'Deck 1',
-        description: 'Description of Deck 1',
+        description:
+            'Po uzgodnieniu możliwe są ustalone indywidualnie terminy konsultacji, zarówno osobistych ja i za pomocą platformy Microsoft "Teams".',
         category: CoupleConversationCategory.activities,
       ),
       CoupleDeck(
