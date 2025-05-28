@@ -147,14 +147,14 @@ class BeforeChildDetails extends StatelessWidget {
                 _buildSection(
                   context,
                   icon: Icons.lightbulb_outline,
-                  title: "Description",
-                  content: beforeChild.description,
+                  title: "Note",
+                  content: beforeChild.note,
                   mode: mode,
                 ),
                 const SizedBox(height: 24),
                 _buildListSection(
                   context,
-                  icon: Icons.check_circle_outline,
+                  icon: Icons.info_outline,
                   title: "Benefits",
                   items: beforeChild.benefits,
                   mode: mode,
@@ -300,18 +300,14 @@ class BeforeChildDetails extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      margin: const EdgeInsets.only(top: 4),
+                      margin: const EdgeInsets.only(top: 4.0, right: 8.0),
+                      width: 14,
+                      height: 14,
                       decoration: BoxDecoration(
-                        color: mode.color[100],
+                        color: mode.color[500],
                         shape: BoxShape.circle,
                       ),
-                      child: Icon(
-                        Icons.check,
-                        color: mode.color[600],
-                        size: 18,
-                      ),
                     ),
-                    const SizedBox(width: 12),
                     Expanded(
                       child: Text(
                         item,

@@ -161,7 +161,7 @@ class GuidanceTileDetails extends StatelessWidget {
                 const SizedBox(height: 24),
                 _buildListSection(
                   context,
-                  icon: Icons.check_circle_outline,
+                  icon: Icons.info_outline,
                   title: "Benefits",
                   items: guidanceDetails.benefits,
                   mode: mode,
@@ -169,7 +169,7 @@ class GuidanceTileDetails extends StatelessWidget {
                 const SizedBox(height: 24),
                 _buildListSection(
                   context,
-                  icon: Icons.star_outline,
+                  icon: Icons.help_outline_outlined,
                   title: "Examples",
                   items: guidanceDetails.examples,
                   mode: mode,
@@ -177,12 +177,21 @@ class GuidanceTileDetails extends StatelessWidget {
                 const SizedBox(height: 24),
                 _buildListSection(
                   context,
-                  icon: Icons.format_list_bulleted,
+                  icon: Icons.check_circle_outline,
                   title: "Tips",
                   items: guidanceDetails.tips,
                   mode: mode,
                 ),
                 const SizedBox(height: 24),
+                _buildTagsSection(
+                  context,
+                  icon: Icons.tag,
+                  title: "Tags",
+                  tags: guidanceDetails.tags,
+                  mode: mode,
+                  isLastSection: true,
+                ),
+                const SizedBox(height: 8),
               ],
             ),
           ),
@@ -315,18 +324,14 @@ class GuidanceTileDetails extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      margin: const EdgeInsets.only(top: 4),
+                      margin: const EdgeInsets.only(top: 4.0, right: 8.0),
+                      width: 14,
+                      height: 14,
                       decoration: BoxDecoration(
-                        color: mode.color[100],
+                        color: mode.color[500],
                         shape: BoxShape.circle,
                       ),
-                      child: Icon(
-                        Icons.check,
-                        color: mode.color[600],
-                        size: 18,
-                      ),
                     ),
-                    const SizedBox(width: 12),
                     Expanded(
                       child: Text(
                         item,
@@ -340,6 +345,86 @@ class GuidanceTileDetails extends StatelessWidget {
                   ],
                 ),
               )),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTagsSection(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required List<String> tags,
+    required Mode mode,
+    bool isLastSection = false,
+  }) {
+    return Container(
+      margin: EdgeInsets.fromLTRB(
+        16.0,
+        0.0,
+        16.0,
+        isLastSection ? 32.0 : 0.0,
+      ),
+      padding: const EdgeInsets.all(16.0),
+      decoration: BoxDecoration(
+        color: FamRiseColorPalette.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: FamRiseColorPalette.blackGreySwatch[300]!
+                .withValues(alpha: 0.1),
+            spreadRadius: 1,
+            blurRadius: 5,
+            offset: const Offset(0, 2),
+          ),
+        ],
+        border: Border.all(
+          color: mode.color[200]!,
+          width: 1.5,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                icon,
+                color: mode.color[500],
+                size: 28,
+              ),
+              const SizedBox(width: 12),
+              Text(
+                title,
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  color: mode.color[600],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 8.0,
+            runSpacing: 8.0,
+            children: tags
+                .map((tag) => Chip(
+                      label: Text(tag),
+                      backgroundColor: mode.color[100],
+                      labelStyle: TextStyle(
+                        color: mode.color[700],
+                        fontWeight: FontWeight.w500,
+                      ),
+                      side: BorderSide(
+                        color: mode.color[300]!,
+                        width: 1.0,
+                      ),
+                    ))
+                .toList(),
+          ),
+          // Extra padding inside the container for the last section
+          if (isLastSection) const SizedBox(height: 16),
         ],
       ),
     );

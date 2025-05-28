@@ -68,7 +68,7 @@ class GuidanceDetailsService {
             'Use with the Icon class to show specific icons.',
             'Use with the Icon class to show specific icons.'
           ],
-          tags: ['TagAlpha', 'TagBeta'],
+          tags: ['TagAlpha', 'TagBeta', 'parenting', 'chores', 'misbehaviour'],
           readMoreUrl:
               'https://www.googleapis.com/blogger/v3/blogs/2326163593579302592/posts/5147619818938107408',
           guidanceTileId: '6'),
