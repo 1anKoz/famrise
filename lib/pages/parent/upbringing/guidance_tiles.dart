@@ -1,19 +1,19 @@
-import 'package:famrise/pages/parent/upbringing/guidance_age_item_details.dart';
-import 'package:famrise/shared/core/entities/guidance.dart';
+import 'package:famrise/pages/parent/upbringing/guidance_tile_details.dart';
+import 'package:famrise/shared/core/entities/guidance_tile.dart';
 import 'package:famrise/shared/core/enums/guidance_age.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
-import 'package:famrise/shared/core/services/guidance_service.dart';
+import 'package:famrise/shared/core/services/guidance_tile_service.dart';
 import 'package:famrise/shared/core/widgets/list_item_card.dart';
 import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:flutter/material.dart';
 
-class GuidanceAgeItem extends StatelessWidget {
+class GuidanceTiles extends StatelessWidget {
   final GuidanceAge guidanceAge;
   final Mode mode;
-  late final List<Guidance> guidances;
+  late final List<GuidanceTile> guidanceTiles;
 
-  GuidanceAgeItem({super.key, required this.guidanceAge, required this.mode}) {
-    guidances = GuidanceService().getGuidancesByAge(guidanceAge);
+  GuidanceTiles({super.key, required this.guidanceAge, required this.mode}) {
+    guidanceTiles = GuidanceTileService().getGuidancesByAge(guidanceAge);
   }
 
   @override
@@ -24,19 +24,23 @@ class GuidanceAgeItem extends StatelessWidget {
       child: ListView.separated(
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.all(16.0),
-        itemCount: guidances.length,
+        itemCount: guidanceTiles.length,
         itemBuilder: (context, index) {
-          final guidance = guidances[index];
+          final guidanceTile = guidanceTiles[index];
           return ListItemCard(
-            title: guidance.title,
-            description: guidance.description,
+            title: guidanceTile.title,
+            description: guidanceTile.description,
             imageUrl: GuidanceAgeValues.imageUrls[guidanceAge]!,
             themeColor: mode.color[500]!,
             onTap: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                    builder: (context) => GuidanceAgeItemDetails()),
+                    builder: (context) => GuidanceTileDetails(
+                          mode: mode,
+                          age: guidanceAge,
+                          guidanceTile: guidanceTile,
+                        )),
               );
             },
           );

@@ -1,4 +1,4 @@
-import 'package:famrise/pages/parent/upbringing/guidance_age_items.dart';
+import 'package:famrise/pages/parent/upbringing/guidance_tiles.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/guidance_age.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
@@ -55,7 +55,7 @@ class GuidancePage extends StatelessWidget {
           Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (context) => GuidanceAgeItem(
+                builder: (context) => GuidanceTiles(
                       guidanceAge: age,
                       mode: mode,
                     )),

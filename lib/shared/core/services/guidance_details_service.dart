@@ -1,113 +1,105 @@
-import 'package:famrise/shared/core/entities/guidance.dart';
-import 'package:famrise/shared/core/enums/guidance_age.dart';
+import 'package:famrise/shared/core/entities/guidance_details.dart';
 
-class GuidanceService {
-  List<Guidance> getGuidancesByAge(GuidanceAge age) {
-    return _getMockGuidances()
-        .where((guidance) => guidance.age == age)
-        .toList();
+class GuidanceDetailsService {
+  GuidanceDetails getGuidanceByTileId(String tileId) {
+    final guidances = _getMockGuidances();
+    return guidances.firstWhere(
+      (guidance) => guidance.guidanceTileId == tileId,
+    );
   }
 
-  List<Guidance> _getMockGuidances() {
+  List<GuidanceDetails> _getMockGuidances() {
     return [
-      Guidance(
+      GuidanceDetails(
         id: '1',
-        title: 'Guidance 1',
-        description: 'Description of Guidance 1',
         note: 'Note for Guidance 1',
         examples: ['Example 1', 'Example 2'],
         benefits: ['Benefit 1', 'Benefit 2'],
         tips: ['Tip 1', 'Tip 2'],
         tags: ['Tag1', 'Tag2'],
-        age: GuidanceAge.toddlers,
+        guidanceTileId: '1',
       ),
-      Guidance(
+      GuidanceDetails(
         id: '2',
-        title: 'Guidance 2',
-        description: 'Description of Guidance 2',
         note: 'Note for Guidance 2',
         examples: ['Example A', 'Example B'],
         benefits: ['Benefit A', 'Benefit B'],
         tips: ['Tip A', 'Tip B'],
         tags: ['TagA', 'TagB'],
-        age: GuidanceAge.preschoolers,
+        guidanceTileId: '2',
       ),
-      Guidance(
+      GuidanceDetails(
         id: '3',
-        title: 'Guidance 3',
-        description: 'Description of Guidance 3',
         note: 'Note for Guidance 3',
         examples: ['Example X', 'Example Y'],
         benefits: ['Benefit X', 'Benefit Y'],
         tips: ['Tip X', 'Tip Y'],
         tags: ['TagX', 'TagY'],
-        age: GuidanceAge.gradeSchoolers,
+        guidanceTileId: '3',
       ),
-      Guidance(
+      GuidanceDetails(
         id: '4',
-        title: 'Guidance 4',
-        description: 'Description of Guidance 4',
         note: 'Note for Guidance 4',
         examples: ['Example I', 'Example II'],
         benefits: ['Benefit I', 'Benefit II'],
         tips: ['Tip I', 'Tip II'],
         tags: ['TagI', 'TagII'],
-        age: GuidanceAge.teens,
+        guidanceTileId: '4',
       ),
-      Guidance(
+      GuidanceDetails(
         id: '5',
-        title: 'Guidance 5',
-        description: 'Description of Guidance 5',
         note: 'Note for Guidance 5',
         examples: ['Example One', 'Example Two'],
         benefits: ['Benefit One', 'Benefit Two'],
         tips: ['Tip One', 'Tip Two'],
         tags: ['TagOne', 'TagTwo'],
-        age: GuidanceAge.youngAdults,
+        guidanceTileId: '5',
       ),
-      Guidance(
+      GuidanceDetails(
+          id: '6',
+          note:
+              'To use this class, make sure you set uses-material-design: true in your project\'s pubspec.yaml file in the flutter section. This ensures that the Material Icons font is included in your application. This font is used to display the icons.',
+          examples: [
+            'Search and find the perfect icon on the Google Fonts website.',
+            'Search and find the perfect icon on the Google Fonts website.'
+          ],
+          benefits: ['Benefit Alpha', 'Benefit Beta'],
+          tips: [
+            'Use with the Icon class to show specific icons.',
+            'Use with the Icon class to show specific icons.'
+          ],
+          tags: ['TagAlpha', 'TagBeta'],
+          readMoreUrl:
+              'https://www.googleapis.com/blogger/v3/blogs/2326163593579302592/posts/5147619818938107408',
+          guidanceTileId: '6'),
+      GuidanceDetails(
         id: '6',
-        title: 'Guidance 6',
-        description: 'Description of Guidance 6',
         note: 'Note for Guidance 6',
         examples: ['Example Alpha', 'Example Beta'],
         benefits: ['Benefit Alpha', 'Benefit Beta'],
         tips: ['Tip Alpha', 'Tip Beta'],
         tags: ['TagAlpha', 'TagBeta'],
-        age: GuidanceAge.babies,
+        guidanceTileId: '7',
+        readMoreUrl:
+            'https://www.googleapis.com/blogger/v3/blogs/2326163593579302592/posts/5147619818938107408',
       ),
-      Guidance(
+      GuidanceDetails(
         id: '6',
-        title: 'Guidance 6',
-        description: 'Description of Guidance 6',
         note: 'Note for Guidance 6',
         examples: ['Example Alpha', 'Example Beta'],
         benefits: ['Benefit Alpha', 'Benefit Beta'],
         tips: ['Tip Alpha', 'Tip Beta'],
         tags: ['TagAlpha', 'TagBeta'],
-        age: GuidanceAge.babies,
+        guidanceTileId: '8',
       ),
-      Guidance(
+      GuidanceDetails(
         id: '6',
-        title: 'Guidance 6',
-        description: 'Description of Guidance 6',
         note: 'Note for Guidance 6',
         examples: ['Example Alpha', 'Example Beta'],
         benefits: ['Benefit Alpha', 'Benefit Beta'],
         tips: ['Tip Alpha', 'Tip Beta'],
         tags: ['TagAlpha', 'TagBeta'],
-        age: GuidanceAge.babies,
-      ),
-      Guidance(
-        id: '6',
-        title: 'Guidance 6',
-        description: 'Description of Guidance 6',
-        note: 'Note for Guidance 6',
-        examples: ['Example Alpha', 'Example Beta'],
-        benefits: ['Benefit Alpha', 'Benefit Beta'],
-        tips: ['Tip Alpha', 'Tip Beta'],
-        tags: ['TagAlpha', 'TagBeta'],
-        age: GuidanceAge.babies,
+        guidanceTileId: '9',
       ),
     ];
   }
