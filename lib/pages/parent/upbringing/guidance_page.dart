@@ -30,7 +30,8 @@ class GuidancePage extends StatelessWidget {
         mode: mode,
         // Optional customizations can be added here
         // horizontalPadding: 40.0,
-        // itemLinePadding: 38.0,
+        itemLinePadding: 20.0,
+        dotRadius: 12.0,
         // lineWidth: 4.0,
         // cornerRadius: 20.0,
         // sectionHeight: 340.0,
@@ -115,29 +116,43 @@ class GuidancePage extends StatelessWidget {
   }
 
   Widget _buildFinalItem(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      borderRadius: BorderRadius.circular(20),
-      clipBehavior: Clip.antiAlias,
-      child: Container(
-        width: 80.0,
-        height: 80.0,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(
-            color: mode.color[100]!,
-            width: 4.0,
-          ),
-          borderRadius: BorderRadius.circular(20),
+    return SizedBox(
+      height: 80.0,
+      child: CustomPaint(
+        painter: VerticalLinePainter(
+          lineColor: mode.color[100]!,
+          lineWidth: 4.0,
         ),
-        child: Center(
-          child: Icon(
-            Icons.child_friendly_rounded,
-            size: 64,
-            color: mode.color[500]!,
-          ),
-        ),
+        child: Container(),
       ),
     );
   }
+}
+
+class VerticalLinePainter extends CustomPainter {
+  final Color lineColor;
+  final double lineWidth;
+
+  VerticalLinePainter({
+    required this.lineColor,
+    required this.lineWidth,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = lineColor
+      ..strokeWidth = lineWidth
+      ..strokeCap = StrokeCap.round
+      ..style = PaintingStyle.stroke;
+
+    final path = Path();
+    path.moveTo(size.width / 2, 0);
+    path.lineTo(size.width / 2, size.height * 3);
+
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

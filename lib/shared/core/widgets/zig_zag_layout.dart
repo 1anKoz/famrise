@@ -17,6 +17,8 @@ class ZigZagLayout extends StatelessWidget {
   /// The padding between items and the zigzag line
   final double itemLinePadding;
 
+  final double dotRadius;
+
   /// The width of the zigzag line
   final double lineWidth;
 
@@ -42,6 +44,7 @@ class ZigZagLayout extends StatelessWidget {
     this.finalItem,
     this.horizontalPadding = 40.0,
     this.itemLinePadding = 38.0,
+    this.dotRadius = 8.0,
     this.lineWidth = 4.0,
     this.cornerRadius = 20.0,
     this.sectionHeight = 340.0,
@@ -76,9 +79,10 @@ class ZigZagLayout extends StatelessWidget {
             screenWidth: screenWidth,
             isFirst: isFirst,
             isLast: isLast,
-            isPreFinal: isPreFinal, // Pass this new flag
+            isPreFinal: isPreFinal,
             horizontalPadding: horizontalPadding,
             itemLinePadding: itemLinePadding,
+            dotRadius: dotRadius,
             lineWidth: lineWidth,
             cornerRadius: cornerRadius,
             sectionHeight: sectionHeight,
@@ -107,9 +111,10 @@ class ZigZagSection extends StatelessWidget {
   final double screenWidth;
   final bool isFirst;
   final bool isLast;
-  final bool isPreFinal; // New parameter
+  final bool isPreFinal;
   final double horizontalPadding;
   final double itemLinePadding;
+  final double dotRadius;
   final double lineWidth;
   final double cornerRadius;
   final double sectionHeight;
@@ -125,6 +130,7 @@ class ZigZagSection extends StatelessWidget {
     this.isPreFinal = false, // Default to false
     required this.horizontalPadding,
     required this.itemLinePadding,
+    required this.dotRadius,
     required this.lineWidth,
     required this.cornerRadius,
     required this.sectionHeight,
@@ -149,6 +155,7 @@ class ZigZagSection extends StatelessWidget {
               isLast: isLast,
               isPreFinal: isPreFinal, // Pass the new flag
               horizontalPadding: horizontalPadding,
+              dotRadius: dotRadius,
               lineWidth: lineWidth,
               cornerRadius: cornerRadius,
             ),
@@ -209,6 +216,7 @@ class ZigZagSectionPainter extends CustomPainter {
   final bool isLast;
   final bool isPreFinal;
   final double horizontalPadding;
+  final double dotRadius;
   final double lineWidth;
   final double cornerRadius;
 
@@ -220,6 +228,7 @@ class ZigZagSectionPainter extends CustomPainter {
     required this.isLast,
     this.isPreFinal = false,
     required this.horizontalPadding,
+    required this.dotRadius,
     required this.lineWidth,
     required this.cornerRadius,
   });
@@ -507,14 +516,51 @@ class ZigZagSectionPainter extends CustomPainter {
       }
     }
 
-    // Draw the main path
     canvas.drawPath(path, paint);
 
     // Draw arrows on horizontal segments
     for (var segment in horizontalSegments) {
       if (segment.length > 100) {
-        // Only draw arrows on segments long enough to display them
         drawArrowsOnSegment(canvas, segment, paint);
+      }
+    }
+
+    // Now add dots at specific vertical line positions
+    final dotPaint = Paint()
+      ..color = lineColor
+      ..style = PaintingStyle.fill;
+
+    // Draw dots based on the current section type
+    if (isFirst) {
+      if (isRightAligned) {
+        // Dot on the right vertical line
+        canvas.drawCircle(
+            Offset(screenWidth - horizontalPadding,
+                (sectionHeight + cornerRadius) / 2),
+            dotRadius,
+            dotPaint);
+      } else {
+        // Dot on the left vertical line
+        canvas.drawCircle(
+            Offset(horizontalPadding, (sectionHeight + cornerRadius) / 2),
+            dotRadius,
+            dotPaint);
+      }
+    } else {
+      // Middle sections
+      if (isRightAligned) {
+        // Dot on the right vertical line
+        canvas.drawCircle(
+            Offset(screenWidth - horizontalPadding,
+                (sectionHeight + cornerRadius) / 2),
+            dotRadius,
+            dotPaint);
+      } else {
+        // Dot on the left vertical line
+        canvas.drawCircle(
+            Offset(horizontalPadding, (sectionHeight + cornerRadius) / 2),
+            dotRadius,
+            dotPaint);
       }
     }
   }

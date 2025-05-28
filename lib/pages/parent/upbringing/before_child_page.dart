@@ -31,7 +31,8 @@ class BeforeChildPage extends StatelessWidget {
         mode: mode,
         // Optional customizations can be added here
         // horizontalPadding: 40.0,
-        // itemLinePadding: 38.0,
+        itemLinePadding: 20.0,
+        dotRadius: 12.0,
         // lineWidth: 4.0,
         // cornerRadius: 20.0,
         // sectionHeight: 340.0,
