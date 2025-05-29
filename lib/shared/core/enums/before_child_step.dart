@@ -11,6 +11,7 @@ enum BeforeChildStep {
   sexEducation,
   planningTheBirth,
   prepareYourFamily,
+  //TODO: think of a better name
   finishYourBags, // or projects or sth
   createMemories,
   attendParentingClasses,

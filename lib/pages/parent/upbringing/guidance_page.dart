@@ -61,7 +61,6 @@ class GuidancePage extends StatelessWidget {
                       mode: mode,
                     )),
           );
-          // Add navigation or action here
         },
         splashColor: mode.color[500]!.withValues(alpha: 0.2),
         highlightColor: mode.color[500]!.withValues(alpha: 0.1),
