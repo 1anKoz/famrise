@@ -61,7 +61,6 @@ class _ArticlesPageState extends State<ArticlesPage> {
       final result = await _articleService.fetchArticles(
         searchQuery: _searchQuery,
       );
-      print(result.articles);
       setState(() {
         _articles = result.articles;
         _nextPageToken = result.nextPageToken;
@@ -305,7 +304,8 @@ class _ArticlesPageState extends State<ArticlesPage> {
           borderRadius: BorderRadius.circular(16),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
-            onTap: () {
+            onTap: () async {
+              await Future.delayed(const Duration(milliseconds: 150));
               Navigator.push(
                 context,
                 MaterialPageRoute(

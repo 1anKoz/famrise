@@ -7,6 +7,7 @@ class CoupleDeck extends _Deck {
   CoupleDeck(
       {required super.id,
       required super.name,
+      //TODO: Make it max 100 chars long
       required super.description,
       // required super.cards,
       required this.category});

@@ -107,6 +107,7 @@ class BaseLayoutState extends State<BaseLayout> {
                   maxHeight: MediaQuery.of(context).size.height * 0.5,
                 ),
                 child: SingleChildScrollView(
+                  physics: BouncingScrollPhysics(),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: _buildNotificationsList(mockNotifications),
@@ -228,8 +229,10 @@ class BaseLayoutState extends State<BaseLayout> {
       onPopInvoked: (bool didPop) async {
         if (didPop) return;
 
+        //TODO: ensure page returns to the home page if user currently is on the nested page by clicking the phone's back button
         final NavigatorState currentNavigator =
-            _navigatorKeys[_selectedNavBarIndex].currentState!;
+            _navigatorKeys[_selectedNavBarIndex].currentState ??
+                Navigator.of(context);
 
         if (currentNavigator.canPop()) {
           currentNavigator.pop();
@@ -237,6 +240,7 @@ class BaseLayoutState extends State<BaseLayout> {
       },
       child: Scaffold(
         appBar: AppBar(
+          scrolledUnderElevation: 0,
           shape: Border(
             bottom: BorderSide(
               color: FamRiseColorPalette.blackGreySwatch[100]!,

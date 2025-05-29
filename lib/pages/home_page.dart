@@ -1,5 +1,6 @@
 import 'package:famrise/pages/couple/couple_conversations_page.dart';
 import 'package:famrise/pages/family/family_conversations_page.dart';
+import 'package:famrise/pages/parent/upbringing_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/models/menu_item.dart';
@@ -273,13 +274,8 @@ class MainMenuWidget extends StatelessWidget {
                 name: 'Upbringing',
                 coverUrl:
                     'https://img.freepik.com/premium-vector/family-hikes-mountains-morning_701961-8958.jpg?w=996',
-                onTap: () => onNavigate(NotImplemented()),
-              ),
-              MenuItem(
-                name: 'Guidance',
-                coverUrl:
-                    'https://img.freepik.com/free-vector/unmarried-parents-abstract-concept-vector-illustration-unmarried-couple-fighting-partners-living-together-single-pregnant-woman-divorce-separation-unwed-mother-abstract-metaphor_335657-1381.jpg?t=st=1746640289~exp=1746643889~hmac=a9a689cb9fd71c2347f7ae5b14b05ca05677044f563f7f7b75839ebb021e3c89&w=740',
-                onTap: () => onNavigate(NotImplemented()),
+                onTap: () =>
+                    onNavigate(UpbringingPage(), color: Mode.parent.color),
               ),
               MenuItem(
                 name: 'Growth',
