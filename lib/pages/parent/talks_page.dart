@@ -2,6 +2,7 @@ import 'package:famrise/pages/parent/talks/hard_talks_page.dart';
 import 'package:famrise/pages/parent/talks/regular_talks_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
+import 'package:famrise/shared/core/widgets/not_implemented.dart';
 import 'package:famrise/shared/core/widgets/secondary_menu_selection_card.dart';
 import 'package:flutter/material.dart';
 
@@ -45,7 +46,8 @@ class TalksPage extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => RegularTalksPage(),
+                  builder: (context) => NotImplemented(),
+                  // builder: (context) => RegularTalksPage(),
                 ),
               );
             },
