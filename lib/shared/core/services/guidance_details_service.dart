@@ -63,7 +63,10 @@ class GuidanceDetailsService {
             'Search and find the perfect icon on the Google Fonts website.',
             'Search and find the perfect icon on the Google Fonts website.'
           ],
-          benefits: ['Benefit Alpha', 'Benefit Beta'],
+          benefits: [
+            'Use with the Icon class to show specific icons.a',
+            'Benefit Beta'
+          ],
           tips: [
             'Use with the Icon class to show specific icons.',
             'Use with the Icon class to show specific icons.'

@@ -1,5 +1,6 @@
 import 'package:famrise/pages/couple/couple_conversations_page.dart';
 import 'package:famrise/pages/family/family_conversations_page.dart';
+import 'package:famrise/pages/parent/talks_page.dart';
 import 'package:famrise/pages/parent/upbringing_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
@@ -265,11 +266,13 @@ class MainMenuWidget extends StatelessWidget {
             header: "Parent",
             actions: [
               MenuItem(
-                name: 'Talks',
-                coverUrl:
-                    'https://img.freepik.com/free-vector/asian-family-concept-illustration_114360-12099.jpg?t=st=1746640286~exp=1746643886~hmac=684cd45aac03092bcc9fdba7bb974922d3a74f383855123afff0c63da6279999&w=740',
-                onTap: () => onNavigate(NotImplemented()),
-              ),
+                  name: 'Talks',
+                  coverUrl:
+                      'https://img.freepik.com/free-vector/asian-family-concept-illustration_114360-12099.jpg?t=st=1746640286~exp=1746643886~hmac=684cd45aac03092bcc9fdba7bb974922d3a74f383855123afff0c63da6279999&w=740',
+                  onTap: () async {
+                    await Future.delayed(const Duration(milliseconds: 150));
+                    onNavigate(TalksPage(), color: Mode.parent.color);
+                  }),
               MenuItem(
                 name: 'Upbringing',
                 coverUrl:
