@@ -28,6 +28,7 @@ class HardTalksPage extends StatelessWidget {
           return ListItemCard(
             title: hardTalk.title,
             description: hardTalk.description,
+            //TODO: Consider not using an image if real content is on average long enough not to look weird
             imageUrl: hardTalk.imageUrl,
             themeColor: mode.color[500]!,
             onTap: () {
