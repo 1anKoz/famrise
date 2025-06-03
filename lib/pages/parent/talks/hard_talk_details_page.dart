@@ -10,6 +10,7 @@ import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:famrise/shared/core/widgets/talk_stepper.dart';
 import 'package:flutter/material.dart';
 
+//TODO: Add a summary page or redirect back to the list on clicking final next button
 class HardTalkDetailsPage extends StatefulWidget {
   final Mode mode;
   final HardTalkTile hardTalk;
