@@ -1,3 +1,4 @@
+import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:flutter/material.dart';
 
@@ -41,6 +42,7 @@ class SecondaryLayout extends StatelessWidget {
                 child: actionButton ?? const SizedBox(),
               )
             ]),
-        body: child);
+        body: Container(
+            color: FamRiseColorPalette.blackGreySwatch[50], child: child));
   }
 }
