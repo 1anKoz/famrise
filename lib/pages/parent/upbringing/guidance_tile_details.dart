@@ -69,8 +69,6 @@ class GuidanceTileDetails extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           DetailTagsSection(
-            icon: Icons.tag,
-            title: "Tags",
             tags: guidanceDetails.tags,
             mode: mode,
             isLastSection: true,

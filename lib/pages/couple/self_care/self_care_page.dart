@@ -298,7 +298,7 @@ class _SelfCarePageState extends State<SelfCarePage> {
                                 fontSize: 12,
                                 color: FamRiseColorPalette.blackGreySwatch[600],
                               ),
-                              maxLines: 4,
+                              maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),

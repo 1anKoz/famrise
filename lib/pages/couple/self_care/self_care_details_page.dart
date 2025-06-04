@@ -78,74 +78,10 @@ class SelfCareDetailsPage extends StatelessWidget {
               mode: mode,
             ),
             const SizedBox(height: 24),
-            _buildTagsSection(),
+            DetailTagsSection(tags: selfCareTile.tags, mode: mode)
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildTagsSection() {
-    if (selfCareTile.tags.isEmpty) {
-      return const SizedBox.shrink();
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0),
-          child: Row(
-            children: [
-              Icon(
-                Icons.tag,
-                color: mode.color[700],
-                size: 24,
-              ),
-              const SizedBox(width: 12),
-              Text(
-                "Tags",
-                style: TextStyle(
-                  color: mode.color[800],
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        Padding(
-          padding: const EdgeInsets.only(left: 16.0, right: 16.0, bottom: 24.0),
-          child: Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: selfCareTile.tags
-                .map((tag) => Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: mode.color[100],
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: mode.color[300]!,
-                          width: 1,
-                        ),
-                      ),
-                      child: Text(
-                        tag,
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: mode.color[700],
-                        ),
-                      ),
-                    ))
-                .toList(),
-          ),
-        ),
-      ],
     );
   }
 

@@ -205,16 +205,12 @@ class DetailListSection extends StatelessWidget {
 
 /// A section with title, icon and tags
 class DetailTagsSection extends StatelessWidget {
-  final IconData icon;
-  final String title;
   final List<String> tags;
   final Mode mode;
   final bool isLastSection;
 
   const DetailTagsSection({
     super.key,
-    required this.icon,
-    required this.title,
     required this.tags,
     required this.mode,
     this.isLastSection = false,
@@ -222,29 +218,66 @@ class DetailTagsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DetailSectionContainer(
-      icon: icon,
-      title: title,
-      mode: mode,
-      isLastSection: isLastSection,
-      child: Wrap(
-        spacing: 8.0,
-        runSpacing: 8.0,
-        children: tags
-            .map((tag) => Chip(
-                  label: Text(tag),
-                  backgroundColor: mode.color[100],
-                  labelStyle: TextStyle(
-                    color: mode.color[700],
-                    fontWeight: FontWeight.w500,
-                  ),
-                  side: BorderSide(
-                    color: mode.color[300]!,
-                    width: 1.0,
-                  ),
-                ))
-            .toList(),
-      ),
+    if (tags.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: Row(
+            children: [
+              Icon(
+                Icons.tag,
+                color: mode.color[700],
+                size: 24,
+              ),
+              const SizedBox(width: 12),
+              Text(
+                "Tags",
+                style: TextStyle(
+                  color: mode.color[800],
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        Padding(
+          padding: const EdgeInsets.only(left: 16.0, right: 16.0, bottom: 24.0),
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: tags
+                .map((tag) => Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: mode.color[100],
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          color: mode.color[300]!,
+                          width: 1,
+                        ),
+                      ),
+                      child: Text(
+                        tag,
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: mode.color[700],
+                        ),
+                      ),
+                    ))
+                .toList(),
+          ),
+        ),
+      ],
     );
   }
 }
