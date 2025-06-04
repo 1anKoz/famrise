@@ -1,7 +1,8 @@
-import 'package:famrise/pages/couple/couple_conversations_page.dart';
+import 'package:famrise/pages/couple/conversations/couple_conversations_page.dart';
+import 'package:famrise/pages/couple/self_care/self_care_page.dart';
 import 'package:famrise/pages/family/family_conversations_page.dart';
-import 'package:famrise/pages/parent/talks_page.dart';
-import 'package:famrise/pages/parent/upbringing_page.dart';
+import 'package:famrise/pages/parent/talks/talks_page.dart';
+import 'package:famrise/pages/parent/upbringing/upbringing_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/models/menu_item.dart';
@@ -222,7 +223,10 @@ class MainMenuWidget extends StatelessWidget {
                 name: 'Self-care',
                 coverUrl:
                     'https://img.freepik.com/free-vector/hand-drawn-toxic-relationship-illustration_23-2150790185.jpg?t=st=1746457282~exp=1746460882~hmac=1b3b26112602b8f1b0e784009147cbf50f64e7184f36a68b79d375560547ca5c&w=740',
-                onTap: () => onNavigate(NotImplemented()),
+                onTap: () async {
+                  await Future.delayed(const Duration(milliseconds: 150));
+                  onNavigate(SelfCarePage(), color: Mode.couple.color);
+                },
               ),
               MenuItem(
                   name: 'Growth',

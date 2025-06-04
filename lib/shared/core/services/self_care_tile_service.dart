@@ -29,7 +29,7 @@ class SelfCareTileService {
         description:
             'Strategies for carving out personal time while balancing family responsibilities and avoiding guilt.',
         imageUrl:
-            'https://img.freepik.com/free-vector/woman-relaxing-home-concept-illustration_114360-11039.jpg?w=740&t=st=1706292637~exp=1706293237~hmac=3c96a35f6eaee7957fb85be6920e35a293f5c86c6c3835e88518337b1f8ceb2c',
+            'https://img.freepik.com/free-vector/modern-style-stress-management-concept_23-2147792464.jpg?w=740&t=st=1706292668~exp=1706293268~hmac=b7c0e84bc58fea44d3de4f75ae4b4a2a1e37fa55089b3dcc6b88acef12f35f3a',
         tags: ['me-time', 'guilt-free', 'parenting', 'self-care', 'balance'],
       ),
       SelfCareTile(

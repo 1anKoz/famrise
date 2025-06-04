@@ -1,5 +1,4 @@
 import 'package:famrise/pages/parent/talks/hard_talks_page.dart';
-import 'package:famrise/pages/parent/talks/regular_talks_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/widgets/not_implemented.dart';
