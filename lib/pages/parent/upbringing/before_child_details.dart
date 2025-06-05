@@ -23,11 +23,10 @@ class BeforeChildDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SecondaryLayout(
-      title: BeforeChildStepValues.names[step]!,
+      title: "Before Child",
       mode: mode,
       actionButton: _buildReadMoreButton(context),
       child: DetailPageContainer(
-        title: BeforeChildStepValues.names[step]!,
         imagePath: BeforeChildStepValues.imageUrls[step]!,
         subtitle: BeforeChildStepValues.names[step]!,
         overlayColor: mode.color[700]!,

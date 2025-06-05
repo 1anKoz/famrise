@@ -25,7 +25,7 @@ class SelfCareDetailsService {
         ],
         boundaryGuidance:
             'Start by identifying your limits—what behaviors, requests, or situations make you feel uncomfortable, resentful, or drained. Begin setting small boundaries first, using clear, direct language without lengthy justifications. Remember that "No" is a complete sentence. Consistency is key; maintain your boundaries even when others push back. Use "I" statements to express your needs, such as "I need time to myself when I first get home from work."',
-        partnerConsiderations:
+        considerations:
             'Your partner may initially resist new boundaries, especially if they\'ve grown accustomed to certain patterns. Approach boundary conversations during calm moments, not in the heat of conflict. Emphasize that boundaries will ultimately strengthen your relationship and enable you to be more present and engaged. Invite your partner to share their boundaries too, making it a mutual exchange rather than a one-sided limitation.',
         avoidBehaviors: [
           'Apologizing when setting a reasonable boundary',
@@ -53,7 +53,7 @@ class SelfCareDetailsService {
         ],
         boundaryGuidance:
             'Schedule regular me-time in your calendar and treat it as non-negotiable. Start small with just 15-30 minutes if time is tight. Be specific about what you need during this time—complete solitude, a hobby, exercise, or social connection. Communicate clearly that this is protected time and establish what that means (e.g., no interruptions unless it\'s an emergency). Consider trading me-time with your partner so both of you get regular breaks.',
-        partnerConsiderations:
+        considerations:
             'Your partner may feel excluded when you prioritize alone time, especially if they don\'t understand its importance to your well-being. Share how me-time benefits not just you but the whole family through your improved mood and energy. Encourage your partner to also take regular me-time, creating a culture of mutual support for individual needs. Be transparent about your me-time plans rather than making last-minute announcements that might feel like rejection.',
         avoidBehaviors: [
           'Constantly checking your phone during me-time',
@@ -80,7 +80,7 @@ class SelfCareDetailsService {
         ],
         boundaryGuidance:
             'When experiencing burnout, you need to establish firm boundaries around your capacity. Learn to say no to additional responsibilities or commitments, even when they seem important. Delegate tasks whenever possible, both at home and work. Temporarily lower standards in less critical areas (e.g., housekeeping) to create recovery space. Communicate clearly to family members that you need additional support during this time.',
-        partnerConsiderations:
+        considerations:
             'Your partner may not fully understand the severity of burnout if they haven\'t experienced it. Share educational resources to help them recognize it as a legitimate condition, not just ordinary stress. Be specific about what support you need rather than assuming they\'ll know. Consider couples counseling if burnout is significantly affecting your relationship. Remember that burnout can be contagious in relationships, so supporting each other\'s well-being benefits you both.',
         avoidBehaviors: [
           'Using substances or unhealthy coping mechanisms to manage burnout',
@@ -108,7 +108,7 @@ class SelfCareDetailsService {
         ],
         boundaryGuidance:
             'Even mindful parents need boundaries. Set aside specific times for mindfulness practice that are protected from interruptions. Create a signal with family members for when you need a moment to pause and regulate before responding to a situation. Establish boundaries around activities that make mindfulness especially difficult, like multitasking or excessive screen time. Remember that mindfulness itself involves recognizing your limits and honoring them.',
-        partnerConsiderations:
+        considerations:
             'Invite your partner to learn about mindful parenting alongside you, making it a shared value rather than something only one parent practices. Avoid judging your partner\'s parenting style through the lens of mindfulness; this creates division rather than growth. Share specific mindfulness practices that have helped you, offering them as options rather than prescriptions. Practice mindful listening with your partner, giving them your full attention during conversations.',
         avoidBehaviors: [
           'Using mindfulness as a way to suppress or deny difficult emotions',
@@ -135,7 +135,7 @@ class SelfCareDetailsService {
         ],
         boundaryGuidance:
             'When communicating needs, distinguish between requests and demands. Use clear, specific language about what you need rather than hinting or expecting others to read your mind. Establish regular check-ins with your partner to discuss needs before they become urgent. Set boundaries around how needs are expressed—avoiding blame, criticism, or bringing up needs during conflicts. Remember that you have the right to express needs even if they can\'t always be met immediately.',
-        partnerConsiderations:
+        considerations:
             'Your partner may feel overwhelmed or defensive when you start expressing needs more clearly, especially if this represents a change in your relationship dynamic. Approach conversations about needs during calm moments, using "I" statements rather than accusations. Acknowledge and appreciate when your partner does meet your needs. Be equally interested in understanding and meeting their needs, creating reciprocity rather than a one-sided focus.',
         avoidBehaviors: [
           'Using indirect communication or "hinting" instead of clearly stating needs',
@@ -163,7 +163,7 @@ class SelfCareDetailsService {
         ],
         boundaryGuidance:
             'Even within support networks, boundaries matter. Be clear about what kind of support you\'re seeking in different situations—whether it\'s emotional validation, practical help, or advice. Establish guidelines for when and how people can contact you, especially during family time. Learn to decline support that comes with strings attached or doesn\'t align with your values. Remember that healthy support networks involve reciprocity, but you can set boundaries around what you can offer others.',
-        partnerConsiderations:
+        considerations:
             'Your partner may feel threatened if they perceive your support network as replacing their role or undermining their importance. Share how different relationships meet different needs, with your partner still in a primary position. Invite your partner to develop their own support connections rather than relying solely on you. Consider which support people or groups might strengthen your relationship by supporting you as a couple.',
         avoidBehaviors: [
           'Limiting your support network to only people who parent exactly like you',
@@ -190,7 +190,7 @@ class SelfCareDetailsService {
         ],
         boundaryGuidance:
             'Self-compassion requires boundaries around self-criticism. Notice when your inner critic becomes activated and create a pause before believing its messages. Limit exposure to people, social media, or content that triggers comparison or inadequacy. Establish a personal policy of speaking to yourself as respectfully as you would speak to a friend. Set boundaries with others who reinforce your self-critical tendencies.',
-        partnerConsiderations:
+        considerations:
             'Your partner may unintentionally reinforce your self-criticism through well-intentioned "helpful" comments or solutions. Share with them how specific types of responses either support or undermine your self-compassion practice. Notice patterns of mutual criticism in your relationship that might be addressed together. Recognize that your partner may struggle with self-compassion too; consider it a shared growth area rather than a personal failing.',
         avoidBehaviors: [
           'Confusing self-compassion with self-indulgence or selfishness',
@@ -218,7 +218,7 @@ class SelfCareDetailsService {
         ],
         boundaryGuidance:
             'Establish tech-free zones in your home, particularly bedrooms and dining areas. Create specific time boundaries for technology use, such as no screens during the first hour after waking or the last hour before sleep. Use technology tools to manage technology—screen time limits, app blockers, and notification settings. Regularly audit your digital life, unsubscribing, unfollowing, and deleting apps that create more stress than value.',
-        partnerConsiderations:
+        considerations:
             'Digital boundaries often need to be negotiated with partners, as mismatched technology habits can create relationship tension. Discuss how technology affects your connection and co-develop family technology guidelines together. Be sensitive to different technology needs; your partner may use digital tools differently for work or relaxation. Avoid criticizing your partner\'s technology use; instead, focus on the positive vision of what more presence could bring to your relationship.',
         avoidBehaviors: [
           'Creating rigid technology rules that ignore practical needs',

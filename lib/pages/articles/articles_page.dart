@@ -314,7 +314,7 @@ class _ArticlesPageState extends State<ArticlesPage> {
               );
             },
             splashColor: FamRiseColorPalette.blackGreySwatch[300]!
-                .withValues(alpha: 0.3),
+                .withValues(alpha: 0.2),
             highlightColor: FamRiseColorPalette.blackGreySwatch[300]!
                 .withValues(alpha: 0.1),
             child: Ink(
@@ -330,12 +330,32 @@ class _ArticlesPageState extends State<ArticlesPage> {
                 children: [
                   Expanded(
                     flex: 3,
-                    child: Ink.image(
-                      image: article.thumbnailUrl != null
-                          ? NetworkImage(article.thumbnailUrl!)
-                          : const AssetImage("assets/images/logo.png")
-                              as ImageProvider,
-                      fit: BoxFit.cover,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: const BorderRadius.only(
+                          topLeft: Radius.circular(14.5),
+                          topRight: Radius.circular(14.5),
+                        ),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: const BorderRadius.only(
+                          topLeft: Radius.circular(14),
+                          topRight: Radius.circular(14),
+                        ),
+                        child: article.thumbnailUrl != null
+                            ? Image.network(
+                                article.thumbnailUrl!,
+                                fit: BoxFit.cover,
+                                width: double.infinity,
+                                height: double.infinity,
+                              )
+                            : Image.asset(
+                                "assets/images/logo.png",
+                                fit: BoxFit.cover,
+                                width: double.infinity,
+                                height: double.infinity,
+                              ),
+                      ),
                     ),
                   ),
                   Expanded(

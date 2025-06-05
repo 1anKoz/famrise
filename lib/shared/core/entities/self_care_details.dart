@@ -3,7 +3,7 @@ class SelfCareDetails {
   final String note;
   final List<String> benefits;
   final String boundaryGuidance;
-  final String partnerConsiderations;
+  final String considerations;
   final List<String> avoidBehaviors;
   final String selfValidation;
   final String? readMoreUrl;
@@ -14,7 +14,7 @@ class SelfCareDetails {
     required this.note,
     required this.benefits,
     required this.boundaryGuidance,
-    required this.partnerConsiderations,
+    required this.considerations,
     required this.avoidBehaviors,
     required this.selfValidation,
     this.readMoreUrl,

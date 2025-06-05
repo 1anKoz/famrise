@@ -4,19 +4,17 @@ import 'package:flutter/material.dart';
 
 /// A wrapper for detail pages with a standard layout including header image
 class DetailPageContainer extends StatelessWidget {
-  final String title;
   final String imagePath;
-  final String? subtitle;
+  final String subtitle;
   final Color overlayColor;
   final List<Widget> sections;
   final Widget? actionButton;
 
   const DetailPageContainer({
     super.key,
-    required this.title,
     required this.imagePath,
     required this.sections,
-    this.subtitle,
+    required this.subtitle,
     required this.overlayColor,
     this.actionButton,
   });
@@ -85,7 +83,7 @@ class DetailPageContainer extends StatelessWidget {
             left: 16,
             bottom: 16,
             child: Text(
-              subtitle ?? title,
+              subtitle,
               style: const TextStyle(
                 color: FamRiseColorPalette.white,
                 fontSize: 28,

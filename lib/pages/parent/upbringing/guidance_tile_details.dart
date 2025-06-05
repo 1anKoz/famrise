@@ -31,13 +31,12 @@ class GuidanceTileDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SecondaryLayout(
-      title: guidanceTile.title,
+      title: GuidanceAgeValues.names[age]!,
       mode: mode,
       actionButton: _buildReadMoreButton(context),
       child: DetailPageContainer(
-        title: guidanceTile.title,
         imagePath: GuidanceAgeValues.imageUrls[age]!,
-        subtitle: GuidanceAgeValues.names[age]!,
+        subtitle: guidanceTile.title,
         overlayColor: mode.color[700]!,
         sections: [
           DetailTextSection(

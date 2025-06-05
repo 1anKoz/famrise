@@ -26,14 +26,13 @@ class SelfCareDetailsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SecondaryLayout(
-      title: selfCareTile.title,
+      title: "Self-Care",
       mode: mode,
       actionButton: _buildReadMoreButton(context),
       child: SingleChildScrollView(
         child: DetailPageContainer(
-          title: selfCareTile.title,
           imagePath: selfCareTile.imageUrl,
-          subtitle: "Self-Care",
+          subtitle: selfCareTile.title,
           overlayColor: mode.color[700]!,
           sections: [
             DetailTextSection(
@@ -59,8 +58,8 @@ class SelfCareDetailsPage extends StatelessWidget {
             const SizedBox(height: 24),
             DetailTextSection(
               icon: Icons.people_outline,
-              title: "Partner Considerations",
-              content: selfCareDetails.partnerConsiderations,
+              title: "Considerations",
+              content: selfCareDetails.considerations,
               mode: mode,
             ),
             const SizedBox(height: 24),
