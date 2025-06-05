@@ -314,7 +314,7 @@ class _ArticlesPageState extends State<ArticlesPage> {
               );
             },
             splashColor: FamRiseColorPalette.blackGreySwatch[300]!
-                .withValues(alpha: 0.2),
+                .withValues(alpha: 0.3),
             highlightColor: FamRiseColorPalette.blackGreySwatch[300]!
                 .withValues(alpha: 0.1),
             child: Ink(

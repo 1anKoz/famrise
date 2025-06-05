@@ -40,7 +40,7 @@ class FamilyConversationsPage extends StatelessWidget {
                     ),
                   );
                 },
-                splashColor: mode.color[500]!.withValues(alpha: 0.2),
+                splashColor: mode.color[500]!.withValues(alpha: 0.3),
                 highlightColor: mode.color[500]!.withValues(alpha: 0.1),
                 child: Ink(
                   decoration: BoxDecoration(

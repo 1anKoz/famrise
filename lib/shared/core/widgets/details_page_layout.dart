@@ -49,7 +49,7 @@ class DetailPageContainer extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: FamRiseColorPalette.black.withValues(alpha: 0.2),
+            color: FamRiseColorPalette.black.withValues(alpha: 0.3),
             spreadRadius: 1,
             blurRadius: 8,
             offset: const Offset(0, 4),

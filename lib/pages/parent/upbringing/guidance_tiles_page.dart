@@ -7,12 +7,13 @@ import 'package:famrise/shared/core/widgets/list_item_card.dart';
 import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:flutter/material.dart';
 
-class GuidanceTiles extends StatelessWidget {
+class GuidanceTilesPage extends StatelessWidget {
   final GuidanceAge guidanceAge;
   final Mode mode;
   late final List<GuidanceTile> guidanceTiles;
 
-  GuidanceTiles({super.key, required this.guidanceAge, required this.mode}) {
+  GuidanceTilesPage(
+      {super.key, required this.guidanceAge, required this.mode}) {
     guidanceTiles = GuidanceTileService().getGuidancesByAge(guidanceAge);
   }
 

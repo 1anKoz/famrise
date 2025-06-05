@@ -1,4 +1,4 @@
-import 'package:famrise/pages/parent/upbringing/guidance_tiles.dart';
+import 'package:famrise/pages/parent/upbringing/guidance_tiles_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/guidance_age.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
@@ -56,13 +56,13 @@ class GuidancePage extends StatelessWidget {
           Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (context) => GuidanceTiles(
+                builder: (context) => GuidanceTilesPage(
                       guidanceAge: age,
                       mode: mode,
                     )),
           );
         },
-        splashColor: mode.color[500]!.withValues(alpha: 0.2),
+        splashColor: mode.color[500]!.withValues(alpha: 0.3),
         highlightColor: mode.color[500]!.withValues(alpha: 0.1),
         child: Ink(
           width: tileWidth,
