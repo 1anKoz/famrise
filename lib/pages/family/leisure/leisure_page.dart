@@ -1,4 +1,4 @@
-import 'package:famrise/pages/family/leisure/activities_page.dart';
+import 'package:famrise/pages/family/leisure/activity_tiles_page.dart';
 import 'package:famrise/pages/parent/talks/hard_talks_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
@@ -33,7 +33,7 @@ class LeisurePage extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => ActivitiesPage(),
+                  builder: (context) => ActivityTilesPage(),
                 ),
               );
             },
