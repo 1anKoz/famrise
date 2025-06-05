@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 class TalksPage extends StatelessWidget {
   final Mode mode = Mode.parent;
 
+  const TalksPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height - 300;
@@ -36,9 +38,12 @@ class TalksPage extends StatelessWidget {
             },
           ),
           SecondaryMenuSelectionCard(
-            title: "Regular Talks",
+            // title: "Regular Talks",
+            title: "More Coming Soon",
             imagePath:
-                "https://img.freepik.com/premium-vector/telling-child-about-divorce-isolated-cartoon-vector-illustration_107173-39870.jpg?ga=GA1.1.1254697672.1743771147&semt=ais_items_boosted&w=740",
+                'https://img.freepik.com/free-vector/flat-coming-soon-background_52683-58443.jpg?ga=GA1.1.1254697672.1743771147&semt=ais_hybrid&w=740',
+            // imagePath:
+            //     "https://img.freepik.com/premium-vector/telling-child-about-divorce-isolated-cartoon-vector-illustration_107173-39870.jpg?ga=GA1.1.1254697672.1743771147&semt=ais_items_boosted&w=740",
             mode: mode,
             height: cardHeight,
             onTap: () {

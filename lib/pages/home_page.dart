@@ -1,6 +1,7 @@
 import 'package:famrise/pages/couple/conversations/couple_conversations_page.dart';
 import 'package:famrise/pages/couple/self_care/self_care_page.dart';
-import 'package:famrise/pages/family/family_conversations_page.dart';
+import 'package:famrise/pages/family/conversations/family_conversations_page.dart';
+import 'package:famrise/pages/family/leisure/leisure_page.dart';
 import 'package:famrise/pages/parent/talks/talks_page.dart';
 import 'package:famrise/pages/parent/upbringing/upbringing_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
@@ -252,10 +253,11 @@ class MainMenuWidget extends StatelessWidget {
                         color: Mode.family.color);
                   }),
               MenuItem(
-                name: 'Activities',
+                name: 'Leisure',
                 coverUrl:
                     'https://img.freepik.com/free-vector/hand-drawn-family-moments-illustration_23-2150220315.jpg?t=st=1746457596~exp=1746461196~hmac=187f86d4dba955fb4ce2b1bd246bcd9eefb3ace9dd0b25e87b7c6521b3a3c2be&w=1060',
-                onTap: () => onNavigate(NotImplemented()),
+                onTap: () =>
+                    onNavigate(LeisurePage(), color: Mode.family.color),
               ),
               MenuItem(
                 name: 'Growth',
