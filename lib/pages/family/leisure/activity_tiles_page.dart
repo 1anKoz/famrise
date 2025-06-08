@@ -31,7 +31,6 @@ class _ActivityTilesPageState extends State<ActivityTilesPage> {
       _isLoading = true;
     });
 
-    // Simple implementation without pagination
     _activityTiles = _activityService.getAllActivityTiles();
 
     setState(() {

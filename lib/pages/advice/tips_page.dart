@@ -38,9 +38,7 @@ class _TipsPageState extends State<TipsPage> {
   }
 
   void _loadInitialTips() {
-    // Start with 3 random tips
     setState(() {
-      _tips.add(_tipService.getRandomTip());
       _tips.add(_tipService.getRandomTip());
       _tips.add(_tipService.getRandomTip());
     });
@@ -53,7 +51,7 @@ class _TipsPageState extends State<TipsPage> {
       _isLoadingMore = true;
     });
 
-    // Simulate network delay
+    //TODO: Remove this delay in production
     await Future.delayed(const Duration(milliseconds: 300));
 
     setState(() {

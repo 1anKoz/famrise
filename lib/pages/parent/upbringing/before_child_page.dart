@@ -1,4 +1,4 @@
-import 'package:famrise/pages/parent/upbringing/before_child_details.dart';
+import 'package:famrise/pages/parent/upbringing/before_child_details_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/before_child_step.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
@@ -58,7 +58,7 @@ class BeforeChildPage extends StatelessWidget {
             context,
             MaterialPageRoute(
                 builder: (context) =>
-                    BeforeChildDetails(step: step, mode: mode)),
+                    BeforeChildDetailsPage(step: step, mode: mode)),
           );
         },
         splashColor: mode.color[500]!.withValues(alpha: 0.3),

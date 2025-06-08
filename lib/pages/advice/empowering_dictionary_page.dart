@@ -40,9 +40,7 @@ class _EmpoweringDictionaryPageState extends State<EmpoweringDictionaryPage> {
   }
 
   void _loadInitialEntries() {
-    // Start with 3 random entries
     setState(() {
-      _entries.add(_dictionaryService.getRandomEntry());
       _entries.add(_dictionaryService.getRandomEntry());
       _entries.add(_dictionaryService.getRandomEntry());
     });
@@ -55,7 +53,7 @@ class _EmpoweringDictionaryPageState extends State<EmpoweringDictionaryPage> {
       _isLoadingMore = true;
     });
 
-    // Simulate network delay
+    //TODO: remove this delay in production
     await Future.delayed(const Duration(milliseconds: 300));
 
     setState(() {
@@ -86,7 +84,7 @@ class _EmpoweringDictionaryPageState extends State<EmpoweringDictionaryPage> {
                     return _buildLoadingCard();
                   }
                 },
-                itemCount: _entries.length + 1, // +1 for loading card
+                itemCount: _entries.length + 1,
                 itemWidth: 350.0,
                 itemHeight: 650.0,
                 layout: SwiperLayout.STACK,
@@ -96,7 +94,6 @@ class _EmpoweringDictionaryPageState extends State<EmpoweringDictionaryPage> {
                     _currentIndex = index;
                   });
 
-                  // If we're at the second to last card, load a new one
                   if (index == _entries.length - 1) {
                     _loadMoreEntries();
                   }
@@ -346,7 +343,7 @@ class _EmpoweringDictionaryPageState extends State<EmpoweringDictionaryPage> {
           ),
           boxShadow: [
             BoxShadow(
-              color: widget.mode.color[200]!.withOpacity(0.4),
+              color: widget.mode.color[200]!.withValues(alpha: 0.4),
               spreadRadius: 2,
               blurRadius: 8,
               offset: const Offset(0, 3),

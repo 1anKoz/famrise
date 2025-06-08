@@ -1,4 +1,4 @@
-import 'package:famrise/pages/parent/upbringing/guidance_tile_details.dart';
+import 'package:famrise/pages/parent/upbringing/guidance_details_page.dart';
 import 'package:famrise/shared/core/entities/guidance_tile.dart';
 import 'package:famrise/shared/core/enums/guidance_age.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
@@ -37,7 +37,7 @@ class GuidanceTilesPage extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                    builder: (context) => GuidanceTileDetails(
+                    builder: (context) => GuidanceDetailsPage(
                           mode: mode,
                           age: guidanceAge,
                           guidanceTile: guidanceTile,

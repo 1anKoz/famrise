@@ -1,74 +1,54 @@
 import 'package:famrise/pages/articles/article_page.dart';
 import 'package:famrise/shared/core/entities/article.dart';
-import 'package:famrise/shared/core/entities/guidance_details.dart';
-import 'package:famrise/shared/core/entities/guidance_tile.dart';
-import 'package:famrise/shared/core/enums/guidance_age.dart';
+import 'package:famrise/shared/core/entities/before_child.dart';
+import 'package:famrise/shared/core/enums/before_child_step.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/services/article_service.dart';
-import 'package:famrise/shared/core/services/guidance_details_service.dart';
+import 'package:famrise/shared/core/services/before_child_service.dart';
 import 'package:famrise/shared/core/widgets/details_page_layout.dart';
 import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:flutter/material.dart';
 
-class GuidanceTileDetails extends StatelessWidget {
-  final GuidanceAge age;
+class BeforeChildDetailsPage extends StatelessWidget {
+  final BeforeChildStep step;
   final Mode mode;
-  final GuidanceTile guidanceTile;
 
-  late final GuidanceDetails guidanceDetails;
+  late final BeforeChild beforeChild;
   late final Article article;
 
-  GuidanceTileDetails({
-    super.key,
-    required this.mode,
-    required this.age,
-    required this.guidanceTile,
-  }) {
-    guidanceDetails =
-        GuidanceDetailsService().getGuidanceByTileId(guidanceTile.id);
+  BeforeChildDetailsPage({super.key, required this.step, required this.mode}) {
+    beforeChild = BeforeChildService().getBeforeChild(step);
   }
 
   @override
   Widget build(BuildContext context) {
     return SecondaryLayout(
-      title: GuidanceAgeValues.names[age]!,
+      title: "Before Child",
       mode: mode,
       actionButton: _buildReadMoreButton(context),
       child: DetailPageContainer(
-        imagePath: GuidanceAgeValues.imageUrls[age]!,
-        subtitle: guidanceTile.title,
+        imagePath: BeforeChildStepValues.imageUrls[step]!,
+        subtitle: BeforeChildStepValues.names[step]!,
         overlayColor: mode.color[700]!,
         sections: [
           DetailTextSection(
             icon: Icons.lightbulb_outline,
             title: "Note",
-            content: guidanceDetails.note,
+            content: beforeChild.note,
             mode: mode,
           ),
           const SizedBox(height: 24),
           DetailListSection(
             icon: Icons.info_outline,
             title: "Benefits",
-            items: guidanceDetails.benefits,
+            items: beforeChild.benefits,
             mode: mode,
           ),
           const SizedBox(height: 24),
-          DetailListSection(
-            icon: Icons.help_outline_outlined,
-            title: "Examples",
-            items: guidanceDetails.examples,
-            mode: mode,
-          ),
-          const SizedBox(height: 24),
-          DetailListSection(
-            icon: Icons.check_circle_outline,
-            title: "Tips",
-            items: guidanceDetails.tips,
-            mode: mode,
-          ),
-          const SizedBox(height: 24),
-          DetailTagsSection(
-            tags: guidanceDetails.tags,
+          DetailTextSection(
+            icon: Icons.assignment_outlined,
+            title: "Homework",
+            content: beforeChild.homework,
             mode: mode,
             isLastSection: true,
           ),
@@ -78,7 +58,7 @@ class GuidanceTileDetails extends StatelessWidget {
   }
 
   IconButton? _buildReadMoreButton(BuildContext context) {
-    if (guidanceDetails.readMoreUrl == null) {
+    if (beforeChild.readMoreUrl == null) {
       return null;
     }
 
@@ -101,7 +81,7 @@ class GuidanceTileDetails extends StatelessWidget {
         );
         try {
           final article = await ArticleService().fetchArticleByUrl(
-            guidanceDetails.readMoreUrl!,
+            beforeChild.readMoreUrl!,
           );
 
           Navigator.pop(context);
