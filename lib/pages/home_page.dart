@@ -27,6 +27,25 @@ class _HomePageState extends State<HomePage>
   Widget? _currentPage;
   MaterialColor? _currentPageColor;
 
+  final double _baseButtonLabelFontSize = 16.0;
+  final double _baseTabLabelFontSize = 16.0;
+  final double _baseDashboardTextFontSize = 18.0;
+
+  double _calculateButtonLabelFontSize(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    return _baseButtonLabelFontSize * (0.9 + (screenWidth / 2500));
+  }
+
+  double _calculateTabLabelFontSize(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    return _baseTabLabelFontSize * (0.9 + (screenWidth / 2500));
+  }
+
+  double _calculateDashboardTextFontSize(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    return _baseDashboardTextFontSize * (0.9 + (screenWidth / 2500));
+  }
+
   @override
   void initState() {
     super.initState();
@@ -105,13 +124,17 @@ class _HomePageState extends State<HomePage>
           color: FamRiseColorPalette.blackGreySwatch[50],
           child: Padding(
             padding: const EdgeInsets.only(top: 8.0, bottom: 8.0),
-            child: _CustomTabBar(tabController: _tabController),
+            child: _CustomTabBar(
+              tabController: _tabController,
+              tabLabelFontSize: _calculateTabLabelFontSize(context),
+            ),
           ),
         ),
         Expanded(
           child: _CustomTabBarView(
             tabController: _tabController,
             onNavigate: _navigateToPage,
+            dashboardTextFontSize: _calculateDashboardTextFontSize(context),
           ),
         ),
       ],
@@ -126,6 +149,8 @@ class _HomePageState extends State<HomePage>
   }) {
     final buttonColor =
         color?[500] ?? FamRiseColorPalette.blackGreySwatch[600]!;
+    final labelFontSize = _calculateButtonLabelFontSize(context);
+    final iconSize = labelFontSize + 4;
 
     return Expanded(
       child: OutlinedButton(
@@ -148,7 +173,10 @@ class _HomePageState extends State<HomePage>
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8.0),
               child: IconTheme(
-                data: IconThemeData(color: buttonColor),
+                data: IconThemeData(
+                  color: buttonColor,
+                  size: iconSize,
+                ),
                 child: icon,
               ),
             ),
@@ -157,7 +185,7 @@ class _HomePageState extends State<HomePage>
               child: Text(
                 label,
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: labelFontSize,
                   fontWeight: FontWeight.bold,
                   color: buttonColor,
                 ),
@@ -174,10 +202,12 @@ class _CustomTabBarView extends StatelessWidget {
   const _CustomTabBarView({
     required this.tabController,
     required this.onNavigate,
+    required this.dashboardTextFontSize,
   });
 
   final TabController tabController;
   final Function(Widget, {MaterialColor? color}) onNavigate;
+  final double dashboardTextFontSize;
 
   @override
   Widget build(BuildContext context) {
@@ -186,7 +216,15 @@ class _CustomTabBarView extends StatelessWidget {
       physics: NeverScrollableScrollPhysics(),
       children: [
         MainMenuWidget(onNavigate: onNavigate),
-        Center(child: Text("Content for Dashboard")),
+        Center(
+          child: Text(
+            "Content for Dashboard",
+            style: TextStyle(
+              fontSize: dashboardTextFontSize,
+              color: FamRiseColorPalette.blackGreySwatch[700],
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -381,9 +419,11 @@ class MainMenuWidget extends StatelessWidget {
 class _CustomTabBar extends StatelessWidget {
   const _CustomTabBar({
     required TabController tabController,
+    required this.tabLabelFontSize,
   }) : _tabController = tabController;
 
   final TabController _tabController;
+  final double tabLabelFontSize;
 
   @override
   Widget build(BuildContext context) {
@@ -435,7 +475,7 @@ class _CustomTabBar extends StatelessWidget {
         child: Text(
           label,
           style: TextStyle(
-            fontSize: 16,
+            fontSize: tabLabelFontSize,
             fontWeight: FontWeight.w500,
           ),
         ),
