@@ -28,7 +28,7 @@ class BeforeChildDetailsPage extends StatelessWidget {
       actionButton: _buildReadMoreButton(context),
       child: DetailPageContainer(
         imagePath: BeforeChildStepValues.imageUrls[step]!,
-        subtitle: BeforeChildStepValues.names[step]!,
+        title: BeforeChildStepValues.names[step]!,
         overlayColor: mode.color[700]!,
         sections: [
           DetailTextSection(

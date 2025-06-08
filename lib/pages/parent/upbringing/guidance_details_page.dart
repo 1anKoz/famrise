@@ -36,7 +36,7 @@ class GuidanceDetailsPage extends StatelessWidget {
       actionButton: _buildReadMoreButton(context),
       child: DetailPageContainer(
         imagePath: GuidanceAgeValues.imageUrls[age]!,
-        subtitle: guidanceTile.title,
+        title: guidanceTile.title,
         overlayColor: mode.color[700]!,
         sections: [
           DetailTextSection(

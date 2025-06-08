@@ -47,7 +47,7 @@ class _HardTalkDetailsPageState extends State<HardTalkDetailsPage> {
           Expanded(
             child: DetailPageContainer(
               imagePath: widget.hardTalk.imageUrl,
-              subtitle: widget.hardTalk.title,
+              title: widget.hardTalk.title,
               overlayColor: widget.mode.color[700]!,
               sections: [
                 TalkStepper(

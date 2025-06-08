@@ -3,33 +3,12 @@ import 'dart:math';
 
 class EmpoweringDictionaryService {
   final Random _random = Random();
+  //TODO: Refactor this
   final List<String> _usedEntryIds = [];
 
-  /// Get all empowering dictionary entries
-  List<EmpoweringDictionary> getAllEntries() {
-    return _mockEntries();
-  }
-
-  /// Get entry by ID
-  EmpoweringDictionary getEntryById(String id) {
-    return _mockEntries().firstWhere(
-      (entry) => entry.id == id,
-      orElse: () => throw Exception('Dictionary entry with ID $id not found'),
-    );
-  }
-
-  /// Get entries by tag
-  List<EmpoweringDictionary> getEntriesByTag(String tag) {
-    return _mockEntries()
-        .where((entry) => entry.tags.contains(tag.toLowerCase()))
-        .toList();
-  }
-
-  /// Get random entry (ensuring no repetition if possible)
   EmpoweringDictionary getRandomEntry() {
     final allEntries = _mockEntries();
 
-    // If we've used all entries, reset the used list
     if (_usedEntryIds.length >= allEntries.length) {
       _usedEntryIds.clear();
     }
@@ -48,12 +27,10 @@ class EmpoweringDictionaryService {
     return selectedEntry;
   }
 
-  /// Clear the used entries history
   void clearHistory() {
     _usedEntryIds.clear();
   }
 
-  /// Mock data for empowering dictionary entries
   List<EmpoweringDictionary> _mockEntries() {
     return [
       EmpoweringDictionary(

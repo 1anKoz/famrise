@@ -5,27 +5,6 @@ class TipService {
   final Random _random = Random();
   final List<String> _usedTipIds = [];
 
-  /// Get all tips
-  List<Tip> getAllTips() {
-    return _mockTips();
-  }
-
-  /// Get tip by ID
-  Tip getTipById(String id) {
-    return _mockTips().firstWhere(
-      (tip) => tip.id == id,
-      orElse: () => throw Exception('Tip with ID $id not found'),
-    );
-  }
-
-  /// Get tips by tag
-  List<Tip> getTipsByTag(String tag) {
-    return _mockTips()
-        .where((tip) => tip.tags.contains(tag.toLowerCase()))
-        .toList();
-  }
-
-  /// Get random tip (ensuring no repetition if possible)
   Tip getRandomTip() {
     final allTips = _mockTips();
 
@@ -48,12 +27,10 @@ class TipService {
     return selectedTip;
   }
 
-  /// Clear the used tips history
   void clearHistory() {
     _usedTipIds.clear();
   }
 
-  /// Mock data for tips
   List<Tip> _mockTips() {
     return [
       Tip(
@@ -68,7 +45,6 @@ class TipService {
             'Start the day with a short gratitude practice by naming three things you appreciate about your family.',
         tags: ['gratitude', 'morning routine', 'positivity'],
       ),
-      // ... other tips with proper escape characters for apostrophes
       Tip(
         id: '3',
         content:

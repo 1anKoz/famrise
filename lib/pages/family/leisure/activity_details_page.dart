@@ -85,7 +85,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
       mode: widget.mode,
       child: DetailPageContainer(
         imagePath: _activityTile.imageUrl,
-        subtitle: _activityTile.name,
+        title: _activityTile.name,
         overlayColor: widget.mode.color[700]!,
         sections: [
           DetailTextSection(

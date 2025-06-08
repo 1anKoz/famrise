@@ -32,7 +32,7 @@ class SelfCareDetailsPage extends StatelessWidget {
       child: SingleChildScrollView(
         child: DetailPageContainer(
           imagePath: selfCareTile.imageUrl,
-          subtitle: selfCareTile.title,
+          title: selfCareTile.title,
           overlayColor: mode.color[700]!,
           sections: [
             DetailTextSection(
