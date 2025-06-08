@@ -7,7 +7,7 @@ import 'package:famrise/pages/parent/upbringing/upbringing_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/models/menu_item.dart';
-import 'package:famrise/shared/core/widgets/horizontal_menu.dart';
+import 'package:famrise/shared/core/widgets/category_menu.dart';
 import 'package:famrise/shared/core/widgets/not_implemented.dart';
 import 'package:flutter/material.dart';
 
@@ -179,7 +179,6 @@ class _CustomTabBarView extends StatelessWidget {
   final TabController tabController;
   final Function(Widget, {MaterialColor? color}) onNavigate;
 
-  //TODO: Consider abstracting each mode to enums and create menu items in loops to make code cleaner
   @override
   Widget build(BuildContext context) {
     return TabBarView(
@@ -203,102 +202,186 @@ class MainMenuWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Check if we're in landscape mode
+    final isLandscape =
+        MediaQuery.of(context).orientation == Orientation.landscape;
+
+    // Container for all menus
     return Container(
       color: FamRiseColorPalette.blackGreySwatch[50],
-      child: Column(
-        children: [
-          HorizontalMenu(
-            header: "Couple",
-            actions: [
-              MenuItem(
-                name: 'Conversations',
-                coverUrl:
-                    'https://img.freepik.com/free-vector/fast-date-couple-love_80328-57.jpg?t=st=1746457148~exp=1746460748~hmac=f18313afe92b9b63cd55f22f8df3c9c195162a1e5bb32c900c4ef17d57467852&w=1060',
-                onTap: () async {
-                  await Future.delayed(const Duration(milliseconds: 150));
-                  onNavigate(CoupleConversationsPage(),
-                      color: Mode.couple.color);
-                },
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          // For portrait mode (vertical layout of categories)
+          if (!isLandscape) {
+            return SingleChildScrollView(
+              child: Column(
+                children: [
+                  // Make each menu take about 1/3 of the available height
+                  SizedBox(
+                    height: (MediaQuery.of(context).size.height -
+                            kToolbarHeight -
+                            200) /
+                        3, // Approximate height division
+                    child: CategoryMenu(
+                      header: "Couple",
+                      actions: _coupleActions(),
+                      primaryColor: Mode.couple.color,
+                    ),
+                  ),
+                  SizedBox(
+                    height: (MediaQuery.of(context).size.height -
+                            kToolbarHeight -
+                            200) /
+                        3,
+                    child: CategoryMenu(
+                      header: "Family",
+                      actions: _familyActions(),
+                      primaryColor: Mode.family.color,
+                    ),
+                  ),
+                  SizedBox(
+                    height: (MediaQuery.of(context).size.height -
+                            kToolbarHeight -
+                            200) /
+                        3,
+                    child: CategoryMenu(
+                      header: "Parent",
+                      actions: _parentActions(),
+                      primaryColor: Mode.parent.color,
+                    ),
+                  ),
+                ],
               ),
-              MenuItem(
-                name: 'Self-care',
-                coverUrl:
-                    'https://img.freepik.com/free-vector/hand-drawn-toxic-relationship-illustration_23-2150790185.jpg?t=st=1746457282~exp=1746460882~hmac=1b3b26112602b8f1b0e784009147cbf50f64e7184f36a68b79d375560547ca5c&w=740',
-                onTap: () async {
-                  await Future.delayed(const Duration(milliseconds: 150));
-                  onNavigate(SelfCarePage(), color: Mode.couple.color);
-                },
-              ),
-              MenuItem(
-                  name: 'Growth',
-                  coverUrl:
-                      'https://img.freepik.com/free-vector/happy-valentine-flat-illustration-design-set_23-2149242637.jpg?t=st=1746457382~exp=1746460982~hmac=fc72c960c1433191fd45d2d882d4090c0f83762467a58ef570db3a6a27990b74&w=740',
-                  onTap: () async {
-                    await Future.delayed(const Duration(milliseconds: 150));
-                    onNavigate(NotImplemented());
-                  }),
-            ],
-            primaryColor: Mode.couple.color,
-          ),
-          HorizontalMenu(
-            header: "Family",
-            actions: [
-              MenuItem(
-                  name: 'Conversations',
-                  coverUrl:
-                      'https://img.freepik.com/premium-vector/family-conversation-isolated-cartoon-vector-illustration_107173-34826.jpg?w=740',
-                  onTap: () async {
-                    await Future.delayed(const Duration(milliseconds: 150));
-                    onNavigate(FamilyConversationsPage(),
-                        color: Mode.family.color);
-                  }),
-              MenuItem(
-                  name: 'Leisure',
-                  coverUrl:
-                      'https://img.freepik.com/free-vector/hand-drawn-family-moments-illustration_23-2150220315.jpg?t=st=1746457596~exp=1746461196~hmac=187f86d4dba955fb4ce2b1bd246bcd9eefb3ace9dd0b25e87b7c6521b3a3c2be&w=1060',
-                  onTap: () async {
-                    await Future.delayed(const Duration(milliseconds: 150));
-                    onNavigate(LeisurePage(), color: Mode.family.color);
-                  }),
-              MenuItem(
-                name: 'Growth',
-                coverUrl:
-                    'https://imgs.search.brave.com/6m3xgQN3DlbdTGDHkHgGvbXk5QyaqyaVM6NfkR1Crj0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA3LzQxLzcxLzkz/LzM2MF9GXzc0MTcx/OTM5NF9DOUJQM1li/aVhTSjdXc3BTREx0/S2RZeFpLS1dsZjBK/ei5qcGc',
-                onTap: () => onNavigate(NotImplemented()),
-              ),
-            ],
-            primaryColor: Mode.family.color,
-          ),
-          HorizontalMenu(
-            header: "Parent",
-            actions: [
-              MenuItem(
-                  name: 'Talks',
-                  coverUrl:
-                      'https://img.freepik.com/free-vector/asian-family-concept-illustration_114360-12099.jpg?t=st=1746640286~exp=1746643886~hmac=684cd45aac03092bcc9fdba7bb974922d3a74f383855123afff0c63da6279999&w=740',
-                  onTap: () async {
-                    await Future.delayed(const Duration(milliseconds: 150));
-                    onNavigate(TalksPage(), color: Mode.parent.color);
-                  }),
-              MenuItem(
-                name: 'Upbringing',
-                coverUrl:
-                    'https://img.freepik.com/premium-vector/family-hikes-mountains-morning_701961-8958.jpg?w=996',
-                onTap: () =>
-                    onNavigate(UpbringingPage(), color: Mode.parent.color),
-              ),
-              MenuItem(
-                name: 'Growth',
-                coverUrl:
-                    'https://img.freepik.com/free-vector/decision-making-abstract-concept_335657-3039.jpg?ga=GA1.1.1254697672.1743771147&semt=ais_hybrid&w=740',
-                onTap: () => onNavigate(NotImplemented()),
-              ),
-            ],
-            primaryColor: Mode.parent.color,
-          ),
-        ],
+            );
+          }
+          // For landscape mode (horizontal layout of categories)
+          else {
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Each category takes 1/3 of the width
+                Expanded(
+                  flex: 1,
+                  child: SingleChildScrollView(
+                    child: CategoryMenu(
+                      header: "Couple",
+                      actions: _coupleActions(),
+                      primaryColor: Mode.couple.color,
+                      isLandscape: true,
+                    ),
+                  ),
+                ),
+                Expanded(
+                  flex: 1,
+                  child: SingleChildScrollView(
+                    child: CategoryMenu(
+                      header: "Family",
+                      actions: _familyActions(),
+                      primaryColor: Mode.family.color,
+                      isLandscape: true,
+                    ),
+                  ),
+                ),
+                Expanded(
+                  flex: 1,
+                  child: SingleChildScrollView(
+                    child: CategoryMenu(
+                      header: "Parent",
+                      actions: _parentActions(),
+                      primaryColor: Mode.parent.color,
+                      isLandscape: true,
+                    ),
+                  ),
+                ),
+              ],
+            );
+          }
+        },
       ),
     );
+  }
+
+  List<MenuItem> _coupleActions() {
+    return [
+      MenuItem(
+        name: 'Conversations',
+        coverUrl:
+            'https://img.freepik.com/free-vector/fast-date-couple-love_80328-57.jpg?t=st=1746457148~exp=1746460748~hmac=f18313afe92b9b63cd55f22f8df3c9c195162a1e5bb32c900c4ef17d57467852&w=1060',
+        onTap: () async {
+          await Future.delayed(const Duration(milliseconds: 150));
+          onNavigate(CoupleConversationsPage(), color: Mode.couple.color);
+        },
+      ),
+      MenuItem(
+        name: 'Self-care',
+        coverUrl:
+            'https://img.freepik.com/free-vector/hand-drawn-toxic-relationship-illustration_23-2150790185.jpg?t=st=1746457282~exp=1746460882~hmac=1b3b26112602b8f1b0e784009147cbf50f64e7184f36a68b79d375560547ca5c&w=740',
+        onTap: () async {
+          await Future.delayed(const Duration(milliseconds: 150));
+          onNavigate(SelfCarePage(), color: Mode.couple.color);
+        },
+      ),
+      MenuItem(
+          name: 'Growth',
+          coverUrl:
+              'https://img.freepik.com/free-vector/happy-valentine-flat-illustration-design-set_23-2149242637.jpg?t=st=1746457382~exp=1746460982~hmac=fc72c960c1433191fd45d2d882d4090c0f83762467a58ef570db3a6a27990b74&w=740',
+          onTap: () async {
+            await Future.delayed(const Duration(milliseconds: 150));
+            onNavigate(NotImplemented());
+          }),
+    ];
+  }
+
+  List<MenuItem> _familyActions() {
+    return [
+      MenuItem(
+          name: 'Conversations',
+          coverUrl:
+              'https://img.freepik.com/premium-vector/family-conversation-isolated-cartoon-vector-illustration_107173-34826.jpg?w=740',
+          onTap: () async {
+            await Future.delayed(const Duration(milliseconds: 150));
+            onNavigate(FamilyConversationsPage(), color: Mode.family.color);
+          }),
+      MenuItem(
+          name: 'Leisure',
+          coverUrl:
+              'https://img.freepik.com/free-vector/hand-drawn-family-moments-illustration_23-2150220315.jpg?t=st=1746457596~exp=1746461196~hmac=187f86d4dba955fb4ce2b1bd246bcd9eefb3ace9dd0b25e87b7c6521b3a3c2be&w=1060',
+          onTap: () async {
+            await Future.delayed(const Duration(milliseconds: 150));
+            onNavigate(LeisurePage(), color: Mode.family.color);
+          }),
+      MenuItem(
+        name: 'Growth',
+        coverUrl:
+            'https://imgs.search.brave.com/6m3xgQN3DlbdTGDHkHgGvbXk5QyaqyaVM6NfkR1Crj0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA3LzQxLzcxLzkz/LzM2MF9GXzc0MTcx/OTM5NF9DOUJQM1li/aVhTSjdXc3BTREx0/S2RZeFpLS1dsZjBK/ei5qcGc',
+        onTap: () => onNavigate(NotImplemented()),
+      ),
+    ];
+  }
+
+  List<MenuItem> _parentActions() {
+    return [
+      MenuItem(
+          name: 'Talks',
+          coverUrl:
+              'https://img.freepik.com/free-vector/asian-family-concept-illustration_114360-12099.jpg?t=st=1746640286~exp=1746643886~hmac=684cd45aac03092bcc9fdba7bb974922d3a74f383855123afff0c63da6279999&w=740',
+          onTap: () async {
+            await Future.delayed(const Duration(milliseconds: 150));
+            onNavigate(TalksPage(), color: Mode.parent.color);
+          }),
+      MenuItem(
+        name: 'Upbringing',
+        coverUrl:
+            'https://img.freepik.com/premium-vector/family-hikes-mountains-morning_701961-8958.jpg?w=996',
+        onTap: () => onNavigate(UpbringingPage(), color: Mode.parent.color),
+      ),
+      MenuItem(
+        name: 'Growth',
+        coverUrl:
+            'https://img.freepik.com/free-vector/decision-making-abstract-concept_335657-3039.jpg?ga=GA1.1.1254697672.1743771147&semt=ais_hybrid&w=740',
+        onTap: () => onNavigate(NotImplemented()),
+      ),
+    ];
   }
 }
 
