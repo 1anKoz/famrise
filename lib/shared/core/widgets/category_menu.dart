@@ -8,9 +8,11 @@ class CategoryMenu extends StatelessWidget {
   final MaterialColor primaryColor;
   final bool isLandscape;
 
-  // Make card sizes responsive based on screen size
   final double _baseCardHeight = 150.0;
   final double _baseCardWidth = 150.0;
+
+  final double _baseHeaderFontSize = 20.0;
+  final double _baseCardTitleFontSize = 16.0;
 
   const CategoryMenu({
     super.key,
@@ -24,31 +26,28 @@ class CategoryMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Calculate responsive card sizes
         final double cardHeight = _calculateCardHeight(context);
         final double cardWidth = _calculateCardWidth(context);
 
-        // Horizontal mode (portrait)
         if (!isLandscape) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               const SizedBox(height: 15),
-              _buildHeader(),
+              _buildHeader(context),
               Expanded(
-                child: _buildHorizontalScrollingList(cardHeight, cardWidth),
+                child: _buildHorizontalScrollingList(
+                    context, cardHeight, cardWidth),
               ),
             ],
           );
-        }
-        // Vertical mode (landscape)
-        else {
+        } else {
           return Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              _buildHeader(),
-              _buildVerticalScrollingList(cardHeight, cardWidth),
+              _buildHeader(context),
+              _buildVerticalScrollingList(context, cardHeight, cardWidth),
             ],
           );
         }
@@ -56,21 +55,31 @@ class CategoryMenu extends StatelessWidget {
     );
   }
 
-  // Calculate responsive card height based on screen size
   double _calculateCardHeight(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
-    // Scale between 120-180 based on screen height
     return _baseCardHeight * (0.8 + (screenHeight / 1500));
   }
 
-  // Calculate responsive card width based on screen size
   double _calculateCardWidth(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
-    // Scale between 120-180 based on screen width
     return _baseCardWidth * (0.8 + (screenWidth / 1500));
   }
 
-  Widget _buildHeader() {
+  double _calculateHeaderFontSize(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    return _baseHeaderFontSize * (0.9 + (screenWidth / 2500));
+  }
+
+  double _calculateCardTitleFontSize(BuildContext context, bool isPrimary) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final baseSize =
+        isPrimary ? _baseCardTitleFontSize : _baseCardTitleFontSize - 2;
+    return baseSize * (0.9 + (screenWidth / 2500));
+  }
+
+  Widget _buildHeader(BuildContext context) {
+    final headerFontSize = _calculateHeaderFontSize(context);
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
       child: Row(
@@ -87,7 +96,7 @@ class CategoryMenu extends StatelessWidget {
               header,
               style: TextStyle(
                 color: primaryColor[400],
-                fontSize: 20.0,
+                fontSize: headerFontSize,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -103,16 +112,15 @@ class CategoryMenu extends StatelessWidget {
     );
   }
 
-  // Horizontal scrolling list for portrait mode
-  Widget _buildHorizontalScrollingList(double cardHeight, double cardWidth) {
+  Widget _buildHorizontalScrollingList(
+      BuildContext context, double cardHeight, double cardWidth) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Calculate if we need scrolling based on content width
         double totalContentWidth = (cardWidth + 20) * actions.length;
         bool needsScrolling = totalContentWidth > constraints.maxWidth;
 
         return SizedBox(
-          height: cardHeight + 20, // Add some padding
+          height: cardHeight + 20,
           child: needsScrolling
               ? ListView.separated(
                   scrollDirection: Axis.horizontal,
@@ -148,15 +156,13 @@ class CategoryMenu extends StatelessWidget {
     );
   }
 
-  // Vertical scrolling list for landscape mode
-  Widget _buildVerticalScrollingList(double cardHeight, double cardWidth) {
+  Widget _buildVerticalScrollingList(
+      BuildContext context, double cardHeight, double cardWidth) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Calculate if we need scrolling based on content height
         double totalContentHeight = (cardHeight + 20) * actions.length;
         bool needsScrolling = totalContentHeight > constraints.maxHeight;
 
-        // Use ListView if scrolling is needed, otherwise use Column
         if (needsScrolling) {
           return ListView.separated(
             shrinkWrap: true,
@@ -204,6 +210,10 @@ class CategoryMenu extends StatelessWidget {
     required double width,
     required double height,
   }) {
+    final bool isPrimary = color == primaryColor;
+    final double titleFontSize =
+        _calculateCardTitleFontSize(context, isPrimary);
+
     return Container(
       margin: margin,
       child: Material(
@@ -232,8 +242,10 @@ class CategoryMenu extends StatelessWidget {
               alignment: Alignment.bottomCenter,
               child: Container(
                 width: double.infinity,
-                padding:
-                    const EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
+                padding: EdgeInsets.symmetric(
+                  vertical: 4.0 + (width / 150),
+                  horizontal: 8.0 + (width / 150),
+                ),
                 decoration: BoxDecoration(
                   color: FamRiseColorPalette.blackGreySwatch[100]!
                       .withValues(alpha: 0.8),
@@ -245,10 +257,10 @@ class CategoryMenu extends StatelessWidget {
                 child: Text(
                   action.name,
                   style: TextStyle(
-                    color: color == primaryColor
+                    color: isPrimary
                         ? color[800]
                         : FamRiseColorPalette.blackGreySwatch[500],
-                    fontSize: color == primaryColor ? 16.0 : 14.0,
+                    fontSize: titleFontSize,
                     fontWeight: FontWeight.bold,
                   ),
                   textAlign: TextAlign.center,

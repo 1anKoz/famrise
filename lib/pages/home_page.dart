@@ -202,26 +202,22 @@ class MainMenuWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Check if we're in landscape mode
     final isLandscape =
         MediaQuery.of(context).orientation == Orientation.landscape;
 
-    // Container for all menus
     return Container(
       color: FamRiseColorPalette.blackGreySwatch[50],
       child: LayoutBuilder(
         builder: (context, constraints) {
-          // For portrait mode (vertical layout of categories)
           if (!isLandscape) {
             return SingleChildScrollView(
               child: Column(
                 children: [
-                  // Make each menu take about 1/3 of the available height
                   SizedBox(
                     height: (MediaQuery.of(context).size.height -
                             kToolbarHeight -
                             200) /
-                        3, // Approximate height division
+                        3,
                     child: CategoryMenu(
                       header: "Couple",
                       actions: _coupleActions(),
@@ -253,13 +249,10 @@ class MainMenuWidget extends StatelessWidget {
                 ],
               ),
             );
-          }
-          // For landscape mode (horizontal layout of categories)
-          else {
+          } else {
             return Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Each category takes 1/3 of the width
                 Expanded(
                   flex: 1,
                   child: SingleChildScrollView(
