@@ -25,6 +25,31 @@ class BaseLayoutState extends State<BaseLayout> {
     GlobalKey<NavigatorState>(),
   ];
 
+  final double _baseTitleFontSize = 16.0;
+  final double _baseMessageFontSize = 14.0;
+  final double _baseNavLabelFontSize = 12.0;
+  final double _baseEmptyNotificationFontSize = 14.0;
+
+  double _calculateTitleFontSize(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    return _baseTitleFontSize * (0.9 + (screenWidth / 2500));
+  }
+
+  double _calculateMessageFontSize(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    return _baseMessageFontSize * (0.9 + (screenWidth / 2500));
+  }
+
+  double _calculateNavLabelFontSize(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    return _baseNavLabelFontSize * (0.9 + (screenWidth / 2500));
+  }
+
+  double _calculateEmptyNotificationFontSize(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    return _baseEmptyNotificationFontSize * (0.9 + (screenWidth / 2500));
+  }
+
   List<CustomNotification> mockNotifications = [
     CustomNotification(
       title: 'New Message',
@@ -126,6 +151,10 @@ class BaseLayoutState extends State<BaseLayout> {
       return List.generate(notifications.length, (index) {
         final item = notifications[index];
         final modeColor = item.mode.color;
+
+        final titleFontSize = _calculateTitleFontSize(context);
+        final messageFontSize = _calculateMessageFontSize(context);
+
         return Container(
           decoration: BoxDecoration(
             color: FamRiseColorPalette.white,
@@ -183,12 +212,32 @@ class BaseLayoutState extends State<BaseLayout> {
                     Icon(
                       item.icon,
                       color: modeColor[500],
+                      size: titleFontSize + 8,
                     ),
                     SizedBox(width: 16.0),
-                    Text(
-                      item.title,
-                      style: TextStyle(
-                        color: modeColor[700],
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            item.title,
+                            style: TextStyle(
+                              color: modeColor[700],
+                              fontSize: titleFontSize,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          if (item.message.isNotEmpty)
+                            Text(
+                              item.message,
+                              style: TextStyle(
+                                color: FamRiseColorPalette.blackGreySwatch[700],
+                                fontSize: messageFontSize,
+                              ),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                        ],
                       ),
                     ),
                   ],
@@ -199,6 +248,9 @@ class BaseLayoutState extends State<BaseLayout> {
         );
       });
     } else {
+      final emptyNotificationFontSize =
+          _calculateEmptyNotificationFontSize(context);
+
       return [
         Container(
           decoration: BoxDecoration(
@@ -214,6 +266,7 @@ class BaseLayoutState extends State<BaseLayout> {
               "No notifications",
               style: TextStyle(
                 color: FamRiseColorPalette.blackGreySwatch[500],
+                fontSize: emptyNotificationFontSize,
               ),
             ),
           ),
@@ -224,9 +277,11 @@ class BaseLayoutState extends State<BaseLayout> {
 
   @override
   Widget build(BuildContext context) {
+    final navLabelFontSize = _calculateNavLabelFontSize(context);
+
     return PopScope(
       canPop: false,
-      onPopInvoked: (bool didPop) async {
+      onPopInvokedWithResult: (bool didPop, dynamic result) async {
         if (didPop) return;
 
         //TODO: ensure page returns to the home page if user currently is on the nested page by clicking the phone's back button
@@ -313,21 +368,24 @@ class BaseLayoutState extends State<BaseLayout> {
             unselectedItemColor: FamRiseColorPalette.blackGreySwatch[200],
             currentIndex: _selectedNavBarIndex,
             onTap: _onItemTapped,
-            items: const <BottomNavigationBarItem>[
+            selectedFontSize: navLabelFontSize,
+            unselectedFontSize: navLabelFontSize * 0.9,
+            items: <BottomNavigationBarItem>[
               BottomNavigationBarItem(
-                icon: Icon(Icons.home),
+                icon: Icon(Icons.home, size: navLabelFontSize + 12),
                 label: 'Home',
               ),
               BottomNavigationBarItem(
-                icon: Icon(Icons.tips_and_updates_outlined),
+                icon: Icon(Icons.tips_and_updates_outlined,
+                    size: navLabelFontSize + 12),
                 label: 'Advice',
               ),
               BottomNavigationBarItem(
-                icon: Icon(Icons.newspaper),
+                icon: Icon(Icons.newspaper, size: navLabelFontSize + 12),
                 label: 'Articles',
               ),
               BottomNavigationBarItem(
-                icon: Icon(Icons.more_horiz),
+                icon: Icon(Icons.more_horiz, size: navLabelFontSize + 12),
                 label: 'More',
               ),
             ],
