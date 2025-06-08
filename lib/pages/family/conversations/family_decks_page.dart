@@ -3,11 +3,11 @@ import 'package:famrise/shared/core/entities/deck.dart';
 import 'package:famrise/shared/core/enums/family_conversation_category.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/services/family_deck_service.dart';
+import 'package:famrise/shared/core/widgets/list_item_card.dart';
 import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:flutter/material.dart';
 
 class FamilyDecksPage extends StatelessWidget {
-  // Category is needed to pass it later to the service
   final FamilyConversationCategory category;
   final Mode mode = Mode.family;
   late final List<FamilyDeck> decks;
@@ -18,86 +18,51 @@ class FamilyDecksPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final isLandscape =
+        MediaQuery.of(context).orientation == Orientation.landscape;
+
+    final scaleFactor = 0.9 + (screenWidth / 2500);
+    final spacing = 16.0 * scaleFactor;
+
     return SecondaryLayout(
-        title: FamilyConversationCategoryValues.names[category] ?? '',
-        mode: mode,
-        child: ListView.separated(
-          physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.all(16.0),
-          itemCount: decks.length,
-          itemBuilder: (context, index) {
-            final deck = decks[index];
-            return Material(
-              clipBehavior: Clip.antiAlias,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8.0),
-                side: BorderSide(
-                  color: mode.color[500]!,
-                  width: 1.0,
+      title: FamilyConversationCategoryValues.names[category] ?? '',
+      mode: mode,
+      child: ListView.separated(
+        physics: const BouncingScrollPhysics(),
+        padding: EdgeInsets.all(spacing),
+        itemCount: decks.length,
+        itemBuilder: (context, index) {
+          final deck = decks[index];
+          return ListItemCard(
+            title: deck.name,
+            description: deck.description,
+            imageUrl: FamilyConversationCategoryValues.imageUrls[category]!,
+            themeColor: mode.color[500]!,
+            baseImageWidth: isLandscape ? 150 : 120,
+            baseImageHeight: isLandscape ? 112 : 90,
+            borderRadius: 8.0 * scaleFactor,
+            borderWidth: 1.0 * scaleFactor,
+            contentPadding: EdgeInsets.all(8.0 * scaleFactor),
+            onTap: () async {
+              await Future.delayed(const Duration(milliseconds: 150));
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => CardsPage(
+                    title: deck.name,
+                    deckId: deck.id,
+                    mode: mode,
+                  ),
                 ),
-              ),
-              color: Colors.white,
-              child: InkWell(
-                onTap: () async {
-                  await Future.delayed(const Duration(milliseconds: 150));
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => CardsPage(
-                        title: deck.name,
-                        deckId: deck.id,
-                        mode: mode,
-                      ),
-                    ),
-                  );
-                },
-                splashColor: mode.color[500]!.withValues(alpha: 0.3),
-                highlightColor: mode.color[500]!.withValues(alpha: 0.1),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Ink.image(
-                      image: NetworkImage(FamilyConversationCategoryValues
-                          .imageUrls[category]!),
-                      width: 100,
-                      height: 100,
-                      fit: BoxFit.fitHeight,
-                      child: Container(),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              deck.name,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              deck.description,
-                              style: TextStyle(
-                                color: Colors.grey[700],
-                                fontSize: 14,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-          separatorBuilder: (BuildContext context, int index) {
-            return Padding(padding: const EdgeInsets.all(8.0));
-          },
-        ));
+              );
+            },
+          );
+        },
+        separatorBuilder: (BuildContext context, int index) {
+          return SizedBox(height: spacing);
+        },
+      ),
+    );
   }
 }

@@ -25,6 +25,12 @@ class _TipsPageState extends State<TipsPage> {
   int _currentIndex = 0;
   bool _isLoadingMore = false;
 
+  // Base font sizes for responsive scaling
+  final double _baseTitleFontSize = 20.0;
+  final double _baseContentFontSize = 18.0;
+  final double _baseFooterFontSize = 14.0;
+  final double _baseButtonLabelFontSize = 16.0;
+
   @override
   void initState() {
     super.initState();
@@ -62,136 +68,320 @@ class _TipsPageState extends State<TipsPage> {
 
   @override
   Widget build(BuildContext context) {
+    // Determine orientation
+    final isLandscape =
+        MediaQuery.of(context).orientation == Orientation.landscape;
+
+    // Get screen dimensions
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+
+    // Calculate responsive scale factor
+    final scaleFactor = 0.9 + (screenWidth / 2500);
+
+    // Calculate card dimensions based on screen size and orientation
+    final cardWidth = isLandscape
+        ? screenWidth * 0.45 // Less width in landscape
+        : screenWidth * 0.85; // Most of the width in portrait
+
+    final cardHeight = isLandscape
+        ? screenHeight * 0.75 // Most of the height in landscape
+        : screenHeight * 0.65; // Less height in portrait for buttons
+
+    // Calculate responsive font sizes
+    final titleFontSize = _baseTitleFontSize * scaleFactor;
+    final contentFontSize = _baseContentFontSize * scaleFactor;
+    final footerFontSize = _baseFooterFontSize * scaleFactor;
+    final buttonLabelFontSize = _baseButtonLabelFontSize * scaleFactor;
+
+    // Calculate responsive spacing
+    final horizontalSpacing = 16.0 * scaleFactor;
+    final verticalSpacing = 16.0 * scaleFactor;
+
     return SecondaryLayout(
       title: "Tips",
       mode: widget.mode,
       child: Container(
         color: FamRiseColorPalette.blackGreySwatch[50],
-        child: Column(
-          children: [
-            const SizedBox(height: 32),
-            Expanded(
-              child: Swiper(
-                controller: _swiperController,
-                axisDirection: AxisDirection.right,
-                loop: false,
-                itemBuilder: (BuildContext context, int index) {
-                  if (index < _tips.length) {
-                    return _buildTipCard(_tips[index], index + 1);
-                  } else {
-                    return _buildLoadingCard();
-                  }
-                },
-                itemCount: _tips.length + 1,
-                itemWidth: 350.0,
-                itemHeight: 650.0,
-                layout: SwiperLayout.STACK,
-                index: _currentIndex,
-                onIndexChanged: (int index) {
-                  setState(() {
-                    _currentIndex = index;
-                  });
-
-                  if (index == _tips.length - 1) {
-                    _loadMoreTips();
-                  }
-                },
+        child: isLandscape
+            ? _buildLandscapeLayout(
+                cardWidth,
+                cardHeight,
+                titleFontSize,
+                contentFontSize,
+                footerFontSize,
+                buttonLabelFontSize,
+                horizontalSpacing,
+                verticalSpacing,
+              )
+            : _buildPortraitLayout(
+                cardWidth,
+                cardHeight,
+                titleFontSize,
+                contentFontSize,
+                footerFontSize,
+                buttonLabelFontSize,
+                horizontalSpacing,
+                verticalSpacing,
               ),
-            ),
-            const SizedBox(height: 16),
-            Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: _currentIndex > 0
-                          ? () {
-                              _swiperController.previous();
-                            }
-                          : null,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: FamRiseColorPalette.white,
-                        foregroundColor: widget.mode.color[500],
-                        side: BorderSide(
-                          color: widget.mode.color[500]!,
-                          width: 2,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        disabledBackgroundColor:
-                            FamRiseColorPalette.blackGreySwatch[100],
-                        disabledForegroundColor:
-                            FamRiseColorPalette.blackGreySwatch[400],
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.arrow_back_rounded,
-                            color: _currentIndex > 0
-                                ? widget.mode.color[500]
-                                : FamRiseColorPalette.blackGreySwatch[400],
-                            size: 24,
-                          ),
-                          const SizedBox(width: 8),
-                          const Text(
-                            "Previous",
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 24),
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () {
-                        _swiperController.next();
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: widget.mode.color[500],
-                        foregroundColor: FamRiseColorPalette.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Text(
-                            "Next",
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Icon(
-                            Icons.arrow_forward_rounded,
-                            color: FamRiseColorPalette.white,
-                            size: 24,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
 
-  Widget _buildTipCard(Tip tip, int index) {
+  // Layout for portrait orientation
+  Widget _buildPortraitLayout(
+    double cardWidth,
+    double cardHeight,
+    double titleFontSize,
+    double contentFontSize,
+    double footerFontSize,
+    double buttonLabelFontSize,
+    double horizontalSpacing,
+    double verticalSpacing,
+  ) {
+    return Column(
+      children: [
+        SizedBox(height: verticalSpacing * 1.5),
+        Expanded(
+          child: Swiper(
+            controller: _swiperController,
+            axisDirection: AxisDirection.right,
+            loop: false,
+            itemBuilder: (BuildContext context, int index) {
+              if (index < _tips.length) {
+                return _buildTipCard(
+                  _tips[index],
+                  index + 1,
+                  titleFontSize,
+                  contentFontSize,
+                  footerFontSize,
+                );
+              } else {
+                return _buildLoadingCard(contentFontSize);
+              }
+            },
+            itemCount: _tips.length + 1,
+            itemWidth: cardWidth,
+            itemHeight: cardHeight,
+            layout: SwiperLayout.STACK,
+            index: _currentIndex,
+            viewportFraction: 0.9,
+            scale: 0.95, // Adjust to make cards closer together
+            onIndexChanged: (int index) {
+              setState(() {
+                _currentIndex = index;
+              });
+
+              if (index == _tips.length - 1) {
+                _loadMoreTips();
+              }
+            },
+          ),
+        ),
+        SizedBox(height: verticalSpacing),
+        Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: horizontalSpacing,
+            vertical: verticalSpacing,
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              Expanded(
+                child: _buildNavigationButton(
+                  onPressed: _currentIndex > 0
+                      ? () {
+                          _swiperController.previous();
+                        }
+                      : null,
+                  label: "Previous",
+                  icon: Icons.arrow_back_rounded,
+                  isPrimary: false,
+                  fontSize: buttonLabelFontSize,
+                  isDisabled: _currentIndex <= 0,
+                ),
+              ),
+              SizedBox(width: horizontalSpacing),
+              Expanded(
+                child: _buildNavigationButton(
+                  onPressed: () {
+                    _swiperController.next();
+                  },
+                  label: "Next",
+                  icon: Icons.arrow_forward_rounded,
+                  isPrimary: true,
+                  fontSize: buttonLabelFontSize,
+                  isDisabled: false,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // Layout for landscape orientation
+  Widget _buildLandscapeLayout(
+    double cardWidth,
+    double cardHeight,
+    double titleFontSize,
+    double contentFontSize,
+    double footerFontSize,
+    double buttonLabelFontSize,
+    double horizontalSpacing,
+    double verticalSpacing,
+  ) {
+    return Row(
+      children: [
+        Expanded(
+          flex: 3,
+          child: Swiper(
+            controller: _swiperController,
+            axisDirection: AxisDirection.right,
+            loop: false,
+            itemBuilder: (BuildContext context, int index) {
+              if (index < _tips.length) {
+                return _buildTipCard(
+                  _tips[index],
+                  index + 1,
+                  titleFontSize,
+                  contentFontSize,
+                  footerFontSize,
+                );
+              } else {
+                return _buildLoadingCard(contentFontSize);
+              }
+            },
+            itemCount: _tips.length + 1,
+            itemWidth: cardWidth,
+            itemHeight: cardHeight,
+            layout: SwiperLayout.STACK,
+            index: _currentIndex,
+            viewportFraction: 0.9,
+            scale: 0.95, // Adjust to make cards closer together
+            onIndexChanged: (int index) {
+              setState(() {
+                _currentIndex = index;
+              });
+
+              if (index == _tips.length - 1) {
+                _loadMoreTips();
+              }
+            },
+          ),
+        ),
+        Expanded(
+          flex: 1,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: horizontalSpacing),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _buildNavigationButton(
+                  onPressed: _currentIndex > 0
+                      ? () {
+                          _swiperController.previous();
+                        }
+                      : null,
+                  label: "Previous",
+                  icon: Icons.arrow_back_rounded,
+                  isPrimary: false,
+                  fontSize: buttonLabelFontSize,
+                  isDisabled: _currentIndex <= 0,
+                ),
+                SizedBox(height: verticalSpacing),
+                _buildNavigationButton(
+                  onPressed: () {
+                    _swiperController.next();
+                  },
+                  label: "Next",
+                  icon: Icons.arrow_forward_rounded,
+                  isPrimary: true,
+                  fontSize: buttonLabelFontSize,
+                  isDisabled: false,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // Reusable navigation button
+  Widget _buildNavigationButton({
+    required VoidCallback? onPressed,
+    required String label,
+    required IconData icon,
+    required bool isPrimary,
+    required double fontSize,
+    required bool isDisabled,
+  }) {
+    final Color buttonColor =
+        isPrimary ? widget.mode.color[500]! : FamRiseColorPalette.white;
+
+    final Color textIconColor =
+        isPrimary ? FamRiseColorPalette.white : widget.mode.color[500]!;
+
+    final Color disabledBgColor = FamRiseColorPalette.blackGreySwatch[100]!;
+    final Color disabledFgColor = FamRiseColorPalette.blackGreySwatch[400]!;
+
+    return ElevatedButton(
+      onPressed: onPressed,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: isDisabled ? disabledBgColor : buttonColor,
+        foregroundColor: isDisabled ? disabledFgColor : textIconColor,
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+        side: BorderSide(
+          color: isDisabled
+              ? FamRiseColorPalette.blackGreySwatch[300]!
+              : widget.mode.color[500]!,
+          width: 2,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+        disabledBackgroundColor: disabledBgColor,
+        disabledForegroundColor: disabledFgColor,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (!isPrimary)
+            Icon(
+              icon,
+              size: fontSize + 2,
+              color: isDisabled ? disabledFgColor : textIconColor,
+            ),
+          if (!isPrimary) const SizedBox(width: 8),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: fontSize,
+              fontWeight: FontWeight.w500,
+              color: isDisabled ? disabledFgColor : textIconColor,
+            ),
+          ),
+          if (isPrimary) const SizedBox(width: 8),
+          if (isPrimary)
+            Icon(
+              icon,
+              size: fontSize + 2,
+              color: isDisabled ? disabledFgColor : textIconColor,
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTipCard(
+    Tip tip,
+    int index,
+    double titleFontSize,
+    double contentFontSize,
+    double footerFontSize,
+  ) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 8.0),
       child: Container(
@@ -221,11 +411,13 @@ class _TipsPageState extends State<TipsPage> {
                 Icon(
                   Icons.lightbulb_outline,
                   color: widget.mode.color[500],
-                  size: 28,
+                  size: titleFontSize + 6,
                 ),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: widget.mode.color[100],
                     borderRadius: BorderRadius.circular(16),
@@ -233,6 +425,7 @@ class _TipsPageState extends State<TipsPage> {
                   child: Text(
                     "Tip #$index",
                     style: TextStyle(
+                      fontSize: titleFontSize * 0.7,
                       color: widget.mode.color[700],
                       fontWeight: FontWeight.bold,
                     ),
@@ -240,27 +433,28 @@ class _TipsPageState extends State<TipsPage> {
                 ),
               ],
             ),
-            const SizedBox(height: 32),
+            SizedBox(height: 32),
             Expanded(
               child: Center(
-                child: Text(
-                  tip.content,
-                  style: const TextStyle(
-                    fontSize: 20,
-                    height: 1.5,
-                    color: FamRiseColorPalette.blackGreySwatch,
+                child: SingleChildScrollView(
+                  child: Text(
+                    tip.content,
+                    style: TextStyle(
+                      fontSize: contentFontSize,
+                      height: 1.5,
+                      color: FamRiseColorPalette.blackGreySwatch,
+                    ),
+                    textAlign: TextAlign.left,
                   ),
-                  textAlign: TextAlign.left,
                 ),
               ),
             ),
-            const SizedBox(height: 16),
-            // Removed tags section
+            SizedBox(height: 16),
             Center(
               child: Text(
                 "FamRise - Tips",
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: footerFontSize,
                   color: widget.mode.color[300],
                 ),
               ),
@@ -271,7 +465,7 @@ class _TipsPageState extends State<TipsPage> {
     );
   }
 
-  Widget _buildLoadingCard() {
+  Widget _buildLoadingCard(double fontSize) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 8.0),
       child: Container(
@@ -303,7 +497,7 @@ class _TipsPageState extends State<TipsPage> {
               Text(
                 "Loading more tips...",
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: fontSize * 0.9,
                   color: widget.mode.color[700],
                 ),
               ),

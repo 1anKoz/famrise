@@ -32,7 +32,8 @@ class CoupleDecksPage extends StatelessWidget {
             description: deck.description,
             imageUrl: CoupleConversationCategoryValues.imageUrls[category]!,
             themeColor: mode.color[500]!,
-            onTap: () {
+            onTap: () async {
+              await Future.delayed(const Duration(milliseconds: 150));
               Navigator.push(
                 context,
                 MaterialPageRoute(

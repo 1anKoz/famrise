@@ -27,6 +27,12 @@ class _EmpoweringDictionaryPageState extends State<EmpoweringDictionaryPage> {
   int _currentIndex = 0;
   bool _isLoadingMore = false;
 
+  final double _baseTitleFontSize = 20.0;
+  final double _baseContentFontSize = 18.0;
+  final double _baseSmallTextFontSize = 14.0;
+  final double _baseButtonLabelFontSize = 16.0;
+  final double _baseIconSize = 24.0;
+
   @override
   void initState() {
     super.initState();
@@ -64,136 +70,322 @@ class _EmpoweringDictionaryPageState extends State<EmpoweringDictionaryPage> {
 
   @override
   Widget build(BuildContext context) {
+    // Determine orientation
+    final isLandscape =
+        MediaQuery.of(context).orientation == Orientation.landscape;
+
+    // Get screen dimensions
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+
+    final scaleFactor = 0.9 + (screenWidth / 2500);
+
+    final cardWidth = isLandscape ? screenWidth * 0.45 : screenWidth * 0.85;
+
+    final cardHeight = isLandscape ? screenHeight * 0.75 : screenHeight * 0.65;
+
+    final titleFontSize = _baseTitleFontSize * scaleFactor;
+    final contentFontSize = _baseContentFontSize * scaleFactor;
+    final smallTextFontSize = _baseSmallTextFontSize * scaleFactor;
+    final buttonLabelFontSize = _baseButtonLabelFontSize * scaleFactor;
+    final iconSize = _baseIconSize * scaleFactor;
+
+    final horizontalSpacing = 16.0 * scaleFactor;
+    final verticalSpacing = 16.0 * scaleFactor;
+
     return SecondaryLayout(
       title: "Empowering Dictionary",
       mode: widget.mode,
       child: Container(
         color: FamRiseColorPalette.blackGreySwatch[50],
-        child: Column(
-          children: [
-            const SizedBox(height: 32),
-            Expanded(
-              child: Swiper(
-                controller: _swiperController,
-                axisDirection: AxisDirection.right,
-                loop: false,
-                itemBuilder: (BuildContext context, int index) {
-                  if (index < _entries.length) {
-                    return _buildDictionaryCard(_entries[index], index + 1);
-                  } else {
-                    return _buildLoadingCard();
-                  }
-                },
-                itemCount: _entries.length + 1,
-                itemWidth: 350.0,
-                itemHeight: 650.0,
-                layout: SwiperLayout.STACK,
-                index: _currentIndex,
-                onIndexChanged: (int index) {
-                  setState(() {
-                    _currentIndex = index;
-                  });
-
-                  if (index == _entries.length - 1) {
-                    _loadMoreEntries();
-                  }
-                },
+        child: isLandscape
+            ? _buildLandscapeLayout(
+                cardWidth,
+                cardHeight,
+                titleFontSize,
+                contentFontSize,
+                smallTextFontSize,
+                buttonLabelFontSize,
+                iconSize,
+                horizontalSpacing,
+                verticalSpacing,
+              )
+            : _buildPortraitLayout(
+                cardWidth,
+                cardHeight,
+                titleFontSize,
+                contentFontSize,
+                smallTextFontSize,
+                buttonLabelFontSize,
+                iconSize,
+                horizontalSpacing,
+                verticalSpacing,
               ),
-            ),
-            const SizedBox(height: 16),
-            Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: _currentIndex > 0
-                          ? () {
-                              _swiperController.previous();
-                            }
-                          : null,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: FamRiseColorPalette.white,
-                        foregroundColor: widget.mode.color[500],
-                        side: BorderSide(
-                          color: widget.mode.color[500]!,
-                          width: 2,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        disabledBackgroundColor:
-                            FamRiseColorPalette.blackGreySwatch[100],
-                        disabledForegroundColor:
-                            FamRiseColorPalette.blackGreySwatch[400],
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.arrow_back_rounded,
-                            color: _currentIndex > 0
-                                ? widget.mode.color[500]
-                                : FamRiseColorPalette.blackGreySwatch[400],
-                            size: 24,
-                          ),
-                          const SizedBox(width: 8),
-                          const Text(
-                            "Previous",
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 24),
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () {
-                        _swiperController.next();
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: widget.mode.color[500],
-                        foregroundColor: FamRiseColorPalette.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Text(
-                            "Next",
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Icon(
-                            Icons.arrow_forward_rounded,
-                            color: FamRiseColorPalette.white,
-                            size: 24,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
 
-  Widget _buildDictionaryCard(EmpoweringDictionary entry, int index) {
+  Widget _buildPortraitLayout(
+    double cardWidth,
+    double cardHeight,
+    double titleFontSize,
+    double contentFontSize,
+    double smallTextFontSize,
+    double buttonLabelFontSize,
+    double iconSize,
+    double horizontalSpacing,
+    double verticalSpacing,
+  ) {
+    return Column(
+      children: [
+        SizedBox(height: verticalSpacing * 1.5),
+        Expanded(
+          child: Swiper(
+            controller: _swiperController,
+            axisDirection: AxisDirection.right,
+            loop: false,
+            itemBuilder: (BuildContext context, int index) {
+              if (index < _entries.length) {
+                return _buildDictionaryCard(
+                  _entries[index],
+                  index + 1,
+                  titleFontSize,
+                  contentFontSize,
+                  smallTextFontSize,
+                  iconSize,
+                );
+              } else {
+                return _buildLoadingCard(contentFontSize, smallTextFontSize);
+              }
+            },
+            itemCount: _entries.length + 1,
+            itemWidth: cardWidth,
+            itemHeight: cardHeight,
+            layout: SwiperLayout.STACK,
+            index: _currentIndex,
+            viewportFraction: 0.9,
+            scale: 0.95,
+            onIndexChanged: (int index) {
+              setState(() {
+                _currentIndex = index;
+              });
+
+              if (index == _entries.length - 1) {
+                _loadMoreEntries();
+              }
+            },
+          ),
+        ),
+        SizedBox(height: verticalSpacing),
+        Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: horizontalSpacing,
+            vertical: verticalSpacing,
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              Expanded(
+                child: _buildNavigationButton(
+                  onPressed: _currentIndex > 0
+                      ? () {
+                          _swiperController.previous();
+                        }
+                      : null,
+                  label: "Previous",
+                  icon: Icons.arrow_back_rounded,
+                  isPrimary: false,
+                  fontSize: buttonLabelFontSize,
+                  iconSize: iconSize,
+                  isDisabled: _currentIndex <= 0,
+                ),
+              ),
+              SizedBox(width: horizontalSpacing),
+              Expanded(
+                child: _buildNavigationButton(
+                  onPressed: () {
+                    _swiperController.next();
+                  },
+                  label: "Next",
+                  icon: Icons.arrow_forward_rounded,
+                  isPrimary: true,
+                  fontSize: buttonLabelFontSize,
+                  iconSize: iconSize,
+                  isDisabled: false,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildLandscapeLayout(
+    double cardWidth,
+    double cardHeight,
+    double titleFontSize,
+    double contentFontSize,
+    double smallTextFontSize,
+    double buttonLabelFontSize,
+    double iconSize,
+    double horizontalSpacing,
+    double verticalSpacing,
+  ) {
+    return Row(
+      children: [
+        Expanded(
+          flex: 3,
+          child: Swiper(
+            controller: _swiperController,
+            axisDirection: AxisDirection.right,
+            loop: false,
+            itemBuilder: (BuildContext context, int index) {
+              if (index < _entries.length) {
+                return _buildDictionaryCard(
+                  _entries[index],
+                  index + 1,
+                  titleFontSize,
+                  contentFontSize,
+                  smallTextFontSize,
+                  iconSize,
+                );
+              } else {
+                return _buildLoadingCard(contentFontSize, smallTextFontSize);
+              }
+            },
+            itemCount: _entries.length + 1,
+            itemWidth: cardWidth,
+            itemHeight: cardHeight,
+            layout: SwiperLayout.STACK,
+            index: _currentIndex,
+            viewportFraction: 0.9,
+            scale: 0.95,
+            onIndexChanged: (int index) {
+              setState(() {
+                _currentIndex = index;
+              });
+
+              if (index == _entries.length - 1) {
+                _loadMoreEntries();
+              }
+            },
+          ),
+        ),
+        Expanded(
+          flex: 1,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: horizontalSpacing),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _buildNavigationButton(
+                  onPressed: _currentIndex > 0
+                      ? () {
+                          _swiperController.previous();
+                        }
+                      : null,
+                  label: "Previous",
+                  icon: Icons.arrow_back_rounded,
+                  isPrimary: false,
+                  fontSize: buttonLabelFontSize,
+                  iconSize: iconSize,
+                  isDisabled: _currentIndex <= 0,
+                ),
+                SizedBox(height: verticalSpacing),
+                _buildNavigationButton(
+                  onPressed: () {
+                    _swiperController.next();
+                  },
+                  label: "Next",
+                  icon: Icons.arrow_forward_rounded,
+                  isPrimary: true,
+                  fontSize: buttonLabelFontSize,
+                  iconSize: iconSize,
+                  isDisabled: false,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildNavigationButton({
+    required VoidCallback? onPressed,
+    required String label,
+    required IconData icon,
+    required bool isPrimary,
+    required double fontSize,
+    required double iconSize,
+    required bool isDisabled,
+  }) {
+    final Color buttonColor =
+        isPrimary ? widget.mode.color[500]! : FamRiseColorPalette.white;
+
+    final Color textIconColor =
+        isPrimary ? FamRiseColorPalette.white : widget.mode.color[500]!;
+
+    final Color disabledBgColor = FamRiseColorPalette.blackGreySwatch[100]!;
+    final Color disabledFgColor = FamRiseColorPalette.blackGreySwatch[400]!;
+
+    return ElevatedButton(
+      onPressed: onPressed,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: isDisabled ? disabledBgColor : buttonColor,
+        foregroundColor: isDisabled ? disabledFgColor : textIconColor,
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+        side: BorderSide(
+          color: isDisabled
+              ? FamRiseColorPalette.blackGreySwatch[300]!
+              : widget.mode.color[500]!,
+          width: 2,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+        disabledBackgroundColor: disabledBgColor,
+        disabledForegroundColor: disabledFgColor,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (!isPrimary)
+            Icon(
+              icon,
+              size: iconSize,
+              color: isDisabled ? disabledFgColor : textIconColor,
+            ),
+          if (!isPrimary) const SizedBox(width: 8),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: fontSize,
+              fontWeight: FontWeight.w500,
+              color: isDisabled ? disabledFgColor : textIconColor,
+            ),
+          ),
+          if (isPrimary) const SizedBox(width: 8),
+          if (isPrimary)
+            Icon(
+              icon,
+              size: iconSize,
+              color: isDisabled ? disabledFgColor : textIconColor,
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDictionaryCard(
+    EmpoweringDictionary entry,
+    int index,
+    double titleFontSize,
+    double contentFontSize,
+    double smallTextFontSize,
+    double iconSize,
+  ) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 8.0),
       child: Container(
@@ -223,11 +415,13 @@ class _EmpoweringDictionaryPageState extends State<EmpoweringDictionaryPage> {
                 Icon(
                   Icons.sync_alt,
                   color: widget.mode.color[500],
-                  size: 28,
+                  size: iconSize + 4,
                 ),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: widget.mode.color[100],
                     borderRadius: BorderRadius.circular(16),
@@ -235,6 +429,7 @@ class _EmpoweringDictionaryPageState extends State<EmpoweringDictionaryPage> {
                   child: Text(
                     "Entry #$index",
                     style: TextStyle(
+                      fontSize: smallTextFontSize,
                       color: widget.mode.color[700],
                       fontWeight: FontWeight.bold,
                     ),
@@ -242,76 +437,78 @@ class _EmpoweringDictionaryPageState extends State<EmpoweringDictionaryPage> {
                 ),
               ],
             ),
-            const SizedBox(height: 28),
+            SizedBox(height: 28),
             Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "INSTEAD OF SAYING:",
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                          color: FamRiseColorPalette.blackGreySwatch[600],
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: FamRiseColorPalette.blackGreySwatch[100],
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          entry.insteadOf,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "INSTEAD OF SAYING:",
                           style: TextStyle(
-                            fontSize: 18,
-                            color: FamRiseColorPalette.blackGreySwatch[800],
-                            fontStyle: FontStyle.italic,
+                            fontSize: smallTextFontSize,
+                            fontWeight: FontWeight.bold,
+                            color: FamRiseColorPalette.blackGreySwatch[600],
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 32),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "TRY:",
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                          color: widget.mode.color[700],
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: widget.mode.color[50],
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(
-                            color: widget.mode.color[200]!,
-                            width: 1,
+                        const SizedBox(height: 8),
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: FamRiseColorPalette.blackGreySwatch[100],
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            entry.insteadOf,
+                            style: TextStyle(
+                              fontSize: contentFontSize,
+                              color: FamRiseColorPalette.blackGreySwatch[800],
+                              fontStyle: FontStyle.italic,
+                            ),
                           ),
                         ),
-                        child: Text(
-                          entry.trySaying,
+                      ],
+                    ),
+                    const SizedBox(height: 32),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "TRY:",
                           style: TextStyle(
-                            fontSize: 18,
-                            color: widget.mode.color[900],
-                            fontWeight: FontWeight.w500,
+                            fontSize: smallTextFontSize,
+                            fontWeight: FontWeight.bold,
+                            color: widget.mode.color[700],
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
+                        const SizedBox(height: 8),
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: widget.mode.color[50],
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(
+                              color: widget.mode.color[200]!,
+                              width: 1,
+                            ),
+                          ),
+                          child: Text(
+                            entry.trySaying,
+                            style: TextStyle(
+                              fontSize: contentFontSize,
+                              color: widget.mode.color[900],
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
             const SizedBox(height: 12),
@@ -319,7 +516,7 @@ class _EmpoweringDictionaryPageState extends State<EmpoweringDictionaryPage> {
               child: Text(
                 "FamRise - Empowering Dictionary",
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: smallTextFontSize,
                   color: widget.mode.color[300],
                 ),
               ),
@@ -330,7 +527,7 @@ class _EmpoweringDictionaryPageState extends State<EmpoweringDictionaryPage> {
     );
   }
 
-  Widget _buildLoadingCard() {
+  Widget _buildLoadingCard(double contentFontSize, double smallTextFontSize) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 8.0),
       child: Container(
@@ -362,7 +559,7 @@ class _EmpoweringDictionaryPageState extends State<EmpoweringDictionaryPage> {
               Text(
                 "Loading more entries...",
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: contentFontSize,
                   color: widget.mode.color[700],
                 ),
               ),

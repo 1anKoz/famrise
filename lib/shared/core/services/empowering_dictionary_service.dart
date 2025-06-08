@@ -35,9 +35,10 @@ class EmpoweringDictionaryService {
     return [
       EmpoweringDictionary(
         id: '1',
-        insteadOf: 'I have to cook dinner tonight.',
+        insteadOf:
+            'I have to cook dinner tonight.I have to cook dinner tonight.I have to cook dinner tonight.I have to cook dinner tonight.I have to cook dinner tonight.I have to cook dinner tonight.I have to cook dinner tonight.I have to cook dinner tonight.I have to cook dinner tonight.I have to cook dinner tonight.I have to cook dinner tonight.I have to cook dinner tonight.I have to cook dinner tonight.I have to cook dinner tonight.I have to cook dinner tonight.I have to cook dinner tonight.I have to cook dinner tonight.I have to cook dinner tonight.I have to cook dinner tonight.I have to cook dinner tonight.I have to cook dinner tonight.',
         trySaying:
-            'I get to nourish my family with a home-cooked meal tonight.',
+            'I get to nourish my family with a home-cooked meal tonight.I get to nourish my family with a home-cooked meal tonight.I get to nourish my family with a home-cooked meal tonight.I get to nourish my family with a home-cooked meal tonight.I get to nourish my family with a home-cooked meal tonight.I get to nourish my family with a home-cooked meal tonight.I get to nourish my family with a home-cooked meal tonight.I get to nourish my family with a home-cooked meal tonight.I get to nourish my family with a home-cooked meal tonight.I get to nourish my family with a home-cooked meal tonight.',
         tags: ['reframing', 'gratitude', 'chores'],
       ),
       EmpoweringDictionary(
