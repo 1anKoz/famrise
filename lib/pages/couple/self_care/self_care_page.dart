@@ -18,14 +18,11 @@ class SelfCarePage extends StatefulWidget {
 
 class _SelfCarePageState extends State<SelfCarePage> {
   final SelfCareTileService _selfCareService = SelfCareTileService();
-  final TextEditingController _searchController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
-  final FocusNode _searchFocusNode = FocusNode();
 
-  List<SelfCareTile> _filteredSelfCareTiles = [];
+  List<SelfCareTile> _selfCareTiles = [];
   bool _isLoading = false;
   bool _isLoadingMore = false;
-  String? _searchQuery;
   int _currentPage = 0;
   final int _pageSize = 6;
   bool _hasMoreData = true;
@@ -39,10 +36,8 @@ class _SelfCarePageState extends State<SelfCarePage> {
 
   @override
   void dispose() {
-    _searchController.dispose();
     _scrollController.removeListener(_scrollListener);
     _scrollController.dispose();
-    _searchFocusNode.dispose();
     super.dispose();
   }
 
@@ -61,18 +56,17 @@ class _SelfCarePageState extends State<SelfCarePage> {
       _isLoading = true;
       _currentPage = 0;
       _hasMoreData = true;
-      _filteredSelfCareTiles = [];
+      _selfCareTiles = [];
     });
 
     try {
       final tiles = await _selfCareService.getSelfCareTilesPaginated(
         page: _currentPage,
         pageSize: _pageSize,
-        searchQuery: _searchQuery,
       );
 
       setState(() {
-        _filteredSelfCareTiles = tiles;
+        _selfCareTiles = tiles;
         _isLoading = false;
         _hasMoreData = tiles.length == _pageSize;
       });
@@ -94,12 +88,11 @@ class _SelfCarePageState extends State<SelfCarePage> {
       final moreTiles = await _selfCareService.getSelfCareTilesPaginated(
         page: _currentPage + 1,
         pageSize: _pageSize,
-        searchQuery: _searchQuery,
       );
 
       setState(() {
         _currentPage++;
-        _filteredSelfCareTiles.addAll(moreTiles);
+        _selfCareTiles.addAll(moreTiles);
         _isLoadingMore = false;
         _hasMoreData = moreTiles.length == _pageSize;
       });
@@ -108,17 +101,6 @@ class _SelfCarePageState extends State<SelfCarePage> {
         _isLoadingMore = false;
       });
     }
-  }
-
-  void _handleSearch(String query) {
-    if (query == _searchQuery) return;
-
-    setState(() {
-      _searchQuery = query.trim();
-    });
-
-    _loadSelfCareTiles();
-    _searchFocusNode.unfocus();
   }
 
   Widget _buildSelfCareGrid() {
@@ -131,13 +113,13 @@ class _SelfCarePageState extends State<SelfCarePage> {
         crossAxisSpacing: 12.0,
         childAspectRatio: 4 / 5,
       ),
-      itemCount: _filteredSelfCareTiles.length + (_hasMoreData ? 1 : 0),
+      itemCount: _selfCareTiles.length + (_hasMoreData ? 1 : 0),
       itemBuilder: (context, index) {
-        if (index == _filteredSelfCareTiles.length) {
+        if (index == _selfCareTiles.length) {
           return _buildLoadingIndicator();
         }
 
-        final selfCareTile = _filteredSelfCareTiles[index];
+        final selfCareTile = _selfCareTiles[index];
         return Material(
           color: Colors.transparent,
           borderRadius: BorderRadius.circular(16),
@@ -220,7 +202,7 @@ class _SelfCarePageState extends State<SelfCarePage> {
                       ),
                     ),
                   ),
-                  // Content section - existing code
+                  // Content section
                   Expanded(
                     flex: 3,
                     child: Padding(
@@ -278,92 +260,15 @@ class _SelfCarePageState extends State<SelfCarePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: FamRiseColorPalette.blackGreySwatch[50],
-      body: GestureDetector(
-        onTap: () {
-          _searchFocusNode.unfocus();
-        },
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(12.0),
-              child: TextField(
-                controller: _searchController,
-                focusNode: _searchFocusNode,
-                cursorColor: widget.mode.color[700],
-                decoration: InputDecoration(
-                  hintText: 'Search by title or tag...',
-                  hintStyle: TextStyle(
-                    color: widget.mode.color[500],
-                  ),
-                  prefixIcon: Icon(
-                    Icons.search,
-                    color: widget.mode.color[500],
-                  ),
-                  suffixIcon: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (_searchQuery != null && _searchQuery!.isNotEmpty)
-                        IconButton(
-                          icon: Icon(
-                            Icons.clear,
-                            color: widget.mode.color[500],
-                          ),
-                          onPressed: () {
-                            _searchController.clear();
-                            _handleSearch('');
-                          },
-                        ),
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8.0),
-                        child: IconButton(
-                          icon: Icon(
-                            Icons.arrow_forward,
-                            color: widget.mode.color[500],
-                          ),
-                          onPressed: () {
-                            _handleSearch(_searchController.text);
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(30),
-                    borderSide: BorderSide(
-                      color: widget.mode.color[500]!,
-                      width: 1.0,
-                    ),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(30),
-                    borderSide: BorderSide(
-                      color: widget.mode.color[500]!,
-                      width: 2.0,
-                    ),
-                  ),
-                  filled: true,
-                  fillColor: Colors.white,
-                ),
-                onSubmitted: (value) {
-                  _handleSearch(value);
-                },
-                textInputAction: TextInputAction.search,
+      body: _isLoading
+          ? Center(
+              child: CircularProgressIndicator(
+                color: widget.mode.color[500],
               ),
-            ),
-            Expanded(
-              child: _isLoading
-                  ? Center(
-                      child: CircularProgressIndicator(
-                        color: widget.mode.color[500],
-                      ),
-                    )
-                  : _filteredSelfCareTiles.isEmpty
-                      ? _buildEmptyView()
-                      : _buildSelfCareGrid(),
-            ),
-          ],
-        ),
-      ),
+            )
+          : _selfCareTiles.isEmpty
+              ? _buildEmptyView()
+              : _buildSelfCareGrid(),
     );
   }
 
@@ -379,26 +284,19 @@ class _SelfCarePageState extends State<SelfCarePage> {
           ),
           const SizedBox(height: 16),
           Text(
-            _searchQuery != null && _searchQuery!.isNotEmpty
-                ? 'No results found for "$_searchQuery"'
-                : 'No self-care items available',
+            'No self-care items available',
             style: Theme.of(context).textTheme.titleMedium,
             textAlign: TextAlign.center,
           ),
-          if (_searchQuery != null && _searchQuery!.isNotEmpty) ...[
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: () {
-                _searchController.clear();
-                _handleSearch('');
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: widget.mode.color[500],
-                foregroundColor: Colors.white,
-              ),
-              child: const Text('Clear Search'),
+          const SizedBox(height: 16),
+          ElevatedButton(
+            onPressed: _loadSelfCareTiles,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: widget.mode.color[500],
+              foregroundColor: Colors.white,
             ),
-          ],
+            child: const Text('Refresh'),
+          ),
         ],
       ),
     );

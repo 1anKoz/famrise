@@ -15,49 +15,22 @@ class SelfCareTileService {
   Future<List<SelfCareTile>> getSelfCareTilesPaginated({
     int page = 0,
     int pageSize = 10,
-    String? searchQuery,
   }) async {
-    //TODO: remove this delay in production
+    // Simulate network delay
     await Future.delayed(const Duration(milliseconds: 300));
 
     final allTiles = _mockSelfCareTiles();
 
-    final filteredTiles = searchQuery != null && searchQuery.isNotEmpty
-        ? _searchTiles(allTiles, searchQuery)
-        : allTiles;
-
     final startIndex = page * pageSize;
-    final endIndex = (startIndex + pageSize) < filteredTiles.length
+    final endIndex = (startIndex + pageSize) < allTiles.length
         ? startIndex + pageSize
-        : filteredTiles.length;
+        : allTiles.length;
 
-    if (startIndex >= filteredTiles.length) {
+    if (startIndex >= allTiles.length) {
       return [];
     }
 
-    return filteredTiles.sublist(startIndex, endIndex);
-  }
-
-  List<SelfCareTile> _searchTiles(List<SelfCareTile> tiles, String query) {
-    final lowerQuery = query.toLowerCase();
-
-    return tiles.where((tile) {
-      if (tile.title.toLowerCase().contains(lowerQuery)) {
-        return true;
-      }
-
-      if (tile.description.toLowerCase().contains(lowerQuery)) {
-        return true;
-      }
-
-      for (final tag in tile.tags) {
-        if (tag.toLowerCase().contains(lowerQuery)) {
-          return true;
-        }
-      }
-
-      return false;
-    }).toList();
+    return allTiles.sublist(startIndex, endIndex);
   }
 
   List<SelfCareTile> _mockSelfCareTiles() {

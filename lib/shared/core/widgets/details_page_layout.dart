@@ -68,7 +68,10 @@ class DetailPageContainer extends StatelessWidget {
         children: [
           Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: const BorderRadius.only(
+                bottomLeft: Radius.circular(16),
+                bottomRight: Radius.circular(16),
+              ),
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -81,23 +84,35 @@ class DetailPageContainer extends StatelessWidget {
           ),
           Positioned(
             left: 16,
+            right: 16, // Add right constraint to enable text wrapping
             bottom: 16,
-            child: Text(
-              subtitle,
-              style: const TextStyle(
-                color: FamRiseColorPalette.white,
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-                shadows: [
-                  Shadow(
-                    offset: Offset(1, 1),
-                    blurRadius: 3,
-                    color: FamRiseColorPalette.blackGreySwatch,
-                  ),
-                ],
+            child: Container(
+              width: double.infinity,
+              child: Text(
+                subtitle,
+                style: const TextStyle(
+                  color: FamRiseColorPalette.white,
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  shadows: [
+                    Shadow(
+                      offset: Offset(1, 1),
+                      blurRadius: 3,
+                      color: FamRiseColorPalette.blackGreySwatch,
+                    ),
+                  ],
+                ),
+                maxLines: 4,
+                overflow: TextOverflow.ellipsis,
               ),
             ),
           ),
+          if (actionButton != null)
+            Positioned(
+              right: 16,
+              bottom: 16,
+              child: actionButton!,
+            ),
         ],
       ),
     );
