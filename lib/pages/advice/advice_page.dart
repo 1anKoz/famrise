@@ -32,26 +32,26 @@ class AdvicePage extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => TipsPage(),
+                  builder: (context) => TipsPage(
+                    mode: mode,
+                  ),
                 ),
               );
             },
           ),
           SecondaryMenuSelectionCard(
-            // title: "Quizzes",
             title: "Empowering Dictionary",
             imagePath:
                 'https://img.freepik.com/premium-vector/parents-teaching-their-child-how-cook-family-making-food_277904-22115.jpg?ga=GA1.1.1254697672.1743771147&semt=ais_hybrid&w=740',
-            // imagePath:
-            //     "https://img.freepik.com/premium-vector/telling-child-about-divorce-isolated-cartoon-vector-illustration_107173-39870.jpg?ga=GA1.1.1254697672.1743771147&semt=ais_items_boosted&w=740",
             mode: mode,
             height: cardHeight,
             onTap: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => EmpoweringDictionaryPage(),
-                  // builder: (context) => RegularTalksPage(),
+                  builder: (context) => EmpoweringDictionaryPage(
+                    mode: mode,
+                  ),
                 ),
               );
             },
