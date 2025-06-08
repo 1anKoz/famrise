@@ -10,6 +10,7 @@ import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:famrise/shared/core/widgets/talk_stepper.dart';
 import 'package:flutter/material.dart';
 
+//TODO: Add a summary page or redirect back to the list on clicking final next button
 class HardTalkDetailsPage extends StatefulWidget {
   final Mode mode;
   final HardTalkTile hardTalk;
@@ -38,16 +39,15 @@ class _HardTalkDetailsPageState extends State<HardTalkDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return SecondaryLayout(
-      title: widget.hardTalk.title,
+      title: "Hard Talk",
       mode: widget.mode,
       actionButton: _buildReadMoreButton(context),
       child: Column(
         children: [
           Expanded(
             child: DetailPageContainer(
-              title: widget.hardTalk.title,
               imagePath: widget.hardTalk.imageUrl,
-              subtitle: "Hard Talk",
+              title: widget.hardTalk.title,
               overlayColor: widget.mode.color[700]!,
               sections: [
                 TalkStepper(

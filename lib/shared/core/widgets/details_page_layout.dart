@@ -4,19 +4,17 @@ import 'package:flutter/material.dart';
 
 /// A wrapper for detail pages with a standard layout including header image
 class DetailPageContainer extends StatelessWidget {
-  final String title;
   final String imagePath;
-  final String? subtitle;
+  final String title;
   final Color overlayColor;
   final List<Widget> sections;
   final Widget? actionButton;
 
   const DetailPageContainer({
     super.key,
-    required this.title,
     required this.imagePath,
     required this.sections,
-    this.subtitle,
+    required this.title,
     required this.overlayColor,
     this.actionButton,
   });
@@ -51,7 +49,7 @@ class DetailPageContainer extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: FamRiseColorPalette.black.withValues(alpha: 0.2),
+            color: FamRiseColorPalette.black.withValues(alpha: 0.3),
             spreadRadius: 1,
             blurRadius: 8,
             offset: const Offset(0, 4),
@@ -70,7 +68,10 @@ class DetailPageContainer extends StatelessWidget {
         children: [
           Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: const BorderRadius.only(
+                bottomLeft: Radius.circular(16),
+                bottomRight: Radius.circular(16),
+              ),
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -83,23 +84,35 @@ class DetailPageContainer extends StatelessWidget {
           ),
           Positioned(
             left: 16,
+            right: 16, // Add right constraint to enable text wrapping
             bottom: 16,
-            child: Text(
-              subtitle ?? title,
-              style: const TextStyle(
-                color: FamRiseColorPalette.white,
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-                shadows: [
-                  Shadow(
-                    offset: Offset(1, 1),
-                    blurRadius: 3,
-                    color: FamRiseColorPalette.blackGreySwatch,
-                  ),
-                ],
+            child: Container(
+              width: double.infinity,
+              child: Text(
+                title,
+                style: const TextStyle(
+                  color: FamRiseColorPalette.white,
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  shadows: [
+                    Shadow(
+                      offset: Offset(1, 1),
+                      blurRadius: 3,
+                      color: FamRiseColorPalette.blackGreySwatch,
+                    ),
+                  ],
+                ),
+                maxLines: 4,
+                overflow: TextOverflow.ellipsis,
               ),
             ),
           ),
+          if (actionButton != null)
+            Positioned(
+              right: 16,
+              bottom: 16,
+              child: actionButton!,
+            ),
         ],
       ),
     );
@@ -205,16 +218,12 @@ class DetailListSection extends StatelessWidget {
 
 /// A section with title, icon and tags
 class DetailTagsSection extends StatelessWidget {
-  final IconData icon;
-  final String title;
   final List<String> tags;
   final Mode mode;
   final bool isLastSection;
 
   const DetailTagsSection({
     super.key,
-    required this.icon,
-    required this.title,
     required this.tags,
     required this.mode,
     this.isLastSection = false,
@@ -222,29 +231,66 @@ class DetailTagsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DetailSectionContainer(
-      icon: icon,
-      title: title,
-      mode: mode,
-      isLastSection: isLastSection,
-      child: Wrap(
-        spacing: 8.0,
-        runSpacing: 8.0,
-        children: tags
-            .map((tag) => Chip(
-                  label: Text(tag),
-                  backgroundColor: mode.color[100],
-                  labelStyle: TextStyle(
-                    color: mode.color[700],
-                    fontWeight: FontWeight.w500,
-                  ),
-                  side: BorderSide(
-                    color: mode.color[300]!,
-                    width: 1.0,
-                  ),
-                ))
-            .toList(),
-      ),
+    if (tags.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: Row(
+            children: [
+              Icon(
+                Icons.tag,
+                color: mode.color[700],
+                size: 24,
+              ),
+              const SizedBox(width: 12),
+              Text(
+                "Tags",
+                style: TextStyle(
+                  color: mode.color[800],
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        Padding(
+          padding: const EdgeInsets.only(left: 16.0, right: 16.0, bottom: 24.0),
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: tags
+                .map((tag) => Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: mode.color[100],
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          color: mode.color[300]!,
+                          width: 1,
+                        ),
+                      ),
+                      child: Text(
+                        tag,
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: mode.color[700],
+                        ),
+                      ),
+                    ))
+                .toList(),
+          ),
+        ),
+      ],
     );
   }
 }

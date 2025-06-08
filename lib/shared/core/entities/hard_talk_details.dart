@@ -20,7 +20,7 @@ class HardTalkDetails {
     required this.adviceForChildren,
     required this.potentialQuestions,
     required this.importantTopics,
-    required this.readMoreUrl,
+    this.readMoreUrl,
     required this.hardTalkId,
   });
 }

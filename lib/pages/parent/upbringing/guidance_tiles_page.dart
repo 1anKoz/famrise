@@ -1,4 +1,4 @@
-import 'package:famrise/pages/parent/upbringing/guidance_tile_details.dart';
+import 'package:famrise/pages/parent/upbringing/guidance_details_page.dart';
 import 'package:famrise/shared/core/entities/guidance_tile.dart';
 import 'package:famrise/shared/core/enums/guidance_age.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
@@ -7,12 +7,13 @@ import 'package:famrise/shared/core/widgets/list_item_card.dart';
 import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:flutter/material.dart';
 
-class GuidanceTiles extends StatelessWidget {
+class GuidanceTilesPage extends StatelessWidget {
   final GuidanceAge guidanceAge;
   final Mode mode;
   late final List<GuidanceTile> guidanceTiles;
 
-  GuidanceTiles({super.key, required this.guidanceAge, required this.mode}) {
+  GuidanceTilesPage(
+      {super.key, required this.guidanceAge, required this.mode}) {
     guidanceTiles = GuidanceTileService().getGuidancesByAge(guidanceAge);
   }
 
@@ -36,7 +37,7 @@ class GuidanceTiles extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                    builder: (context) => GuidanceTileDetails(
+                    builder: (context) => GuidanceDetailsPage(
                           mode: mode,
                           age: guidanceAge,
                           guidanceTile: guidanceTile,

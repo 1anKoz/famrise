@@ -1,6 +1,6 @@
 import 'package:famrise/pages/home_page.dart';
 import 'package:famrise/pages/articles/articles_page.dart';
-import 'package:famrise/pages/tips/tips_page.dart';
+import 'package:famrise/pages/advice/advice_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/models/custom_notification.dart';
@@ -51,7 +51,7 @@ class BaseLayoutState extends State<BaseLayout> {
 
   final List<Widget> _pages = [
     HomePage(),
-    TipsPage(),
+    AdvicePage(),
     ArticlesPage(),
     MorePage(),
   ];
@@ -320,7 +320,7 @@ class BaseLayoutState extends State<BaseLayout> {
               ),
               BottomNavigationBarItem(
                 icon: Icon(Icons.tips_and_updates_outlined),
-                label: 'Tips',
+                label: 'Advice',
               ),
               BottomNavigationBarItem(
                 icon: Icon(Icons.newspaper),

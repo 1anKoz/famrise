@@ -49,7 +49,7 @@ class SecondaryMenuSelectionCard extends StatelessWidget {
             await Future.delayed(const Duration(milliseconds: 150));
             onTap();
           },
-          splashColor: mode.color[500]!.withValues(alpha: 0.2),
+          splashColor: mode.color[500]!.withValues(alpha: 0.3),
           highlightColor: mode.color[500]!.withValues(alpha: 0.1),
           child: Ink(
             height: height,

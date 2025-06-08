@@ -1,4 +1,4 @@
-import 'package:famrise/pages/couple/couple_decks_page.dart';
+import 'package:famrise/pages/couple/conversations/couple_decks_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/couple_conversation_category.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
@@ -40,7 +40,7 @@ class CoupleConversationsPage extends StatelessWidget {
                     ),
                   );
                 },
-                splashColor: mode.color[500]!.withValues(alpha: 0.2),
+                splashColor: mode.color[500]!.withValues(alpha: 0.3),
                 highlightColor: mode.color[500]!.withValues(alpha: 0.1),
                 child: Ink(
                   decoration: BoxDecoration(
