@@ -86,7 +86,7 @@ class DetailPageContainer extends StatelessWidget {
             left: 16,
             right: 16, // Add right constraint to enable text wrapping
             bottom: 16,
-            child: Container(
+            child: SizedBox(
               width: double.infinity,
               child: Text(
                 title,
