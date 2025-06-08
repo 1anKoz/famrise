@@ -5,11 +5,6 @@ class TipsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Text(
-        'Tips Page',
-        style: TextStyle(fontSize: 24),
-      ),
-    );
+    return Container();
   }
 }

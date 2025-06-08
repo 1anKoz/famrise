@@ -253,12 +253,13 @@ class MainMenuWidget extends StatelessWidget {
                         color: Mode.family.color);
                   }),
               MenuItem(
-                name: 'Leisure',
-                coverUrl:
-                    'https://img.freepik.com/free-vector/hand-drawn-family-moments-illustration_23-2150220315.jpg?t=st=1746457596~exp=1746461196~hmac=187f86d4dba955fb4ce2b1bd246bcd9eefb3ace9dd0b25e87b7c6521b3a3c2be&w=1060',
-                onTap: () =>
-                    onNavigate(LeisurePage(), color: Mode.family.color),
-              ),
+                  name: 'Leisure',
+                  coverUrl:
+                      'https://img.freepik.com/free-vector/hand-drawn-family-moments-illustration_23-2150220315.jpg?t=st=1746457596~exp=1746461196~hmac=187f86d4dba955fb4ce2b1bd246bcd9eefb3ace9dd0b25e87b7c6521b3a3c2be&w=1060',
+                  onTap: () async {
+                    await Future.delayed(const Duration(milliseconds: 150));
+                    onNavigate(LeisurePage(), color: Mode.family.color);
+                  }),
               MenuItem(
                 name: 'Growth',
                 coverUrl:
@@ -289,7 +290,7 @@ class MainMenuWidget extends StatelessWidget {
               MenuItem(
                 name: 'Growth',
                 coverUrl:
-                    'https://img.freepik.com/free-vector/unmarried-parents-abstract-concept-vector-illustration-unmarried-couple-fighting-partners-living-together-single-pregnant-woman-divorce-separation-unwed-mother-abstract-metaphor_335657-1381.jpg?t=st=1746640289~exp=1746643889~hmac=a9a689cb9fd71c2347f7ae5b14b05ca05677044f563f7f7b75839ebb021e3c89&w=740',
+                    'https://img.freepik.com/free-vector/decision-making-abstract-concept_335657-3039.jpg?ga=GA1.1.1254697672.1743771147&semt=ais_hybrid&w=740',
                 onTap: () => onNavigate(NotImplemented()),
               ),
             ],
