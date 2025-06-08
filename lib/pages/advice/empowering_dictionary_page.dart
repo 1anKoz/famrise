@@ -70,11 +70,9 @@ class _EmpoweringDictionaryPageState extends State<EmpoweringDictionaryPage> {
 
   @override
   Widget build(BuildContext context) {
-    // Determine orientation
     final isLandscape =
         MediaQuery.of(context).orientation == Orientation.landscape;
 
-    // Get screen dimensions
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
 
@@ -439,76 +437,56 @@ class _EmpoweringDictionaryPageState extends State<EmpoweringDictionaryPage> {
             ),
             SizedBox(height: 28),
             Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "INSTEAD OF SAYING:",
-                          style: TextStyle(
-                            fontSize: smallTextFontSize,
-                            fontWeight: FontWeight.bold,
-                            color: FamRiseColorPalette.blackGreySwatch[600],
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Container(
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            color: FamRiseColorPalette.blackGreySwatch[100],
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Text(
-                            entry.insteadOf,
-                            style: TextStyle(
-                              fontSize: contentFontSize,
-                              color: FamRiseColorPalette.blackGreySwatch[800],
-                              fontStyle: FontStyle.italic,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 32),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "TRY:",
-                          style: TextStyle(
-                            fontSize: smallTextFontSize,
-                            fontWeight: FontWeight.bold,
-                            color: widget.mode.color[700],
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Container(
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            color: widget.mode.color[50],
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(
-                              color: widget.mode.color[200]!,
-                              width: 1,
-                            ),
-                          ),
-                          child: Text(
-                            entry.trySaying,
-                            style: TextStyle(
-                              fontSize: contentFontSize,
-                              color: widget.mode.color[900],
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final headerHeight = smallTextFontSize * 1.5;
+                  final insteadBoxHeight = _estimateTextHeight(
+                        entry.insteadOf,
+                        contentFontSize,
+                        constraints.maxWidth - 24,
+                      ) +
+                      24;
+
+                  final spacerHeight = 32.0;
+
+                  final tryHeaderHeight = smallTextFontSize * 1.5;
+                  final tryBoxHeight = _estimateTextHeight(
+                        entry.trySaying,
+                        contentFontSize,
+                        constraints.maxWidth - 24,
+                      ) +
+                      24;
+
+                  final totalContentHeight = headerHeight +
+                      8 +
+                      insteadBoxHeight +
+                      spacerHeight +
+                      tryHeaderHeight +
+                      8 +
+                      tryBoxHeight;
+
+                  final contentOverflows =
+                      totalContentHeight > constraints.maxHeight;
+
+                  if (contentOverflows) {
+                    return SingleChildScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      child: _buildCardContent(
+                        entry,
+                        smallTextFontSize,
+                        contentFontSize,
+                      ),
+                    );
+                  } else {
+                    return Center(
+                      child: _buildCardContent(
+                        entry,
+                        smallTextFontSize,
+                        contentFontSize,
+                      ),
+                    );
+                  }
+                },
               ),
             ),
             const SizedBox(height: 12),
@@ -525,6 +503,96 @@ class _EmpoweringDictionaryPageState extends State<EmpoweringDictionaryPage> {
         ),
       ),
     );
+  }
+
+  Widget _buildCardContent(
+    EmpoweringDictionary entry,
+    double smallTextFontSize,
+    double contentFontSize,
+  ) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "INSTEAD OF SAYING:",
+              style: TextStyle(
+                fontSize: smallTextFontSize,
+                fontWeight: FontWeight.bold,
+                color: FamRiseColorPalette.blackGreySwatch[600],
+              ),
+            ),
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: FamRiseColorPalette.blackGreySwatch[100],
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                entry.insteadOf,
+                style: TextStyle(
+                  fontSize: contentFontSize,
+                  color: FamRiseColorPalette.blackGreySwatch[800],
+                  fontStyle: FontStyle.italic,
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 32),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "TRY:",
+              style: TextStyle(
+                fontSize: smallTextFontSize,
+                fontWeight: FontWeight.bold,
+                color: widget.mode.color[700],
+              ),
+            ),
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: widget.mode.color[50],
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(
+                  color: widget.mode.color[200]!,
+                  width: 1,
+                ),
+              ),
+              child: Text(
+                entry.trySaying,
+                style: TextStyle(
+                  fontSize: contentFontSize,
+                  color: widget.mode.color[900],
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  double _estimateTextHeight(String text, double fontSize, double maxWidth) {
+    final TextPainter textPainter = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: TextStyle(fontSize: fontSize),
+      ),
+      maxLines: null,
+      textDirection: TextDirection.ltr,
+    );
+
+    textPainter.layout(maxWidth: maxWidth);
+    return textPainter.height;
   }
 
   Widget _buildLoadingCard(double contentFontSize, double smallTextFontSize) {

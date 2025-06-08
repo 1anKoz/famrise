@@ -357,15 +357,60 @@ class _CardsPageState extends State<CardsPage> {
             const SizedBox(height: 16),
             Expanded(
               child: Center(
-                child: Text(
-                  card.question,
-                  style: TextStyle(
-                    fontSize: questionFontSize,
-                    height: 1.4,
-                    fontWeight: FontWeight.w500,
-                    color: Colors.black87,
-                  ),
-                  textAlign: TextAlign.center,
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final textSpan = TextSpan(
+                      text: card.question,
+                      style: TextStyle(
+                        fontSize: questionFontSize,
+                        height: 1.4,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.black87,
+                      ),
+                    );
+
+                    final textPainter = TextPainter(
+                      text: textSpan,
+                      textDirection: TextDirection.ltr,
+                      textAlign: TextAlign.center,
+                      maxLines: null,
+                    );
+
+                    textPainter.layout(maxWidth: constraints.maxWidth);
+
+                    final textOverflows =
+                        textPainter.height > constraints.maxHeight;
+
+                    if (textOverflows) {
+                      return SingleChildScrollView(
+                        physics: const BouncingScrollPhysics(),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8.0),
+                          child: Text(
+                            card.question,
+                            style: TextStyle(
+                              fontSize: questionFontSize,
+                              height: 1.4,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.black87,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      );
+                    } else {
+                      return Text(
+                        card.question,
+                        style: TextStyle(
+                          fontSize: questionFontSize,
+                          height: 1.4,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.black87,
+                        ),
+                        textAlign: TextAlign.center,
+                      );
+                    }
+                  },
                 ),
               ),
             ),

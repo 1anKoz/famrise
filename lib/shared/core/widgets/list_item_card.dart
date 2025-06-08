@@ -1,5 +1,6 @@
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:flutter/material.dart';
+import 'dart:math' as math;
 
 class ListItemCard extends StatelessWidget {
   final String title;
@@ -13,6 +14,7 @@ class ListItemCard extends StatelessWidget {
   final double borderRadius;
   final double borderWidth;
   final EdgeInsetsGeometry contentPadding;
+  final double maxHeight;
 
   final double imageAspectRatio;
 
@@ -32,20 +34,30 @@ class ListItemCard extends StatelessWidget {
     this.borderRadius = 8.0,
     this.borderWidth = 1.0,
     this.contentPadding = const EdgeInsets.all(8.0),
+    this.maxHeight = 90.0,
   });
 
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
+    final isLandscape =
+        MediaQuery.of(context).orientation == Orientation.landscape;
 
     final widthScaleFactor = 0.9 + (screenWidth / 2500);
     final heightScaleFactor = 0.9 + (screenHeight / 1500);
 
-    final cardHeight = (baseImageHeight * 1.2) * heightScaleFactor;
+    final calculatedHeight = isLandscape
+        ? (baseImageHeight * 1.2) * heightScaleFactor
+        : (baseImageHeight * 1.4) * heightScaleFactor;
 
-    final titleFontSize = _baseTitleFontSize * widthScaleFactor;
-    final descriptionFontSize = _baseDescriptionFontSize * widthScaleFactor;
+    final scaledMaxHeight = maxHeight * heightScaleFactor;
+    final cardHeight = math.min(calculatedHeight, scaledMaxHeight);
+
+    final titleFontSize = _baseTitleFontSize *
+        (isLandscape ? widthScaleFactor : widthScaleFactor * 0.9);
+    final descriptionFontSize = _baseDescriptionFontSize *
+        (isLandscape ? widthScaleFactor : widthScaleFactor * 0.9);
 
     final horizontalSpacing = 12.0 * widthScaleFactor;
     final verticalSpacing = 6.0 * heightScaleFactor;
@@ -58,6 +70,19 @@ class ListItemCard extends StatelessWidget {
             bottom: (contentPadding as EdgeInsets).bottom * heightScaleFactor,
           )
         : contentPadding;
+
+    final titleMaxLines = isLandscape ? 1 : 2;
+
+    final estimatedTitleHeight = titleMaxLines * titleFontSize * 1.2;
+    final availableDescHeight = cardHeight -
+        estimatedTitleHeight -
+        verticalSpacing * 2 -
+        scaledPadding.vertical;
+    final estimatedLinesForDesc =
+        (availableDescHeight / (descriptionFontSize * 1.2)).floor();
+
+    final descMaxLines = math.min(
+        estimatedLinesForDesc, isLandscape ? (screenWidth > 1000 ? 4 : 3) : 4);
 
     return Material(
       clipBehavior: Clip.antiAlias,
@@ -76,53 +101,71 @@ class ListItemCard extends StatelessWidget {
         },
         splashColor: themeColor.withValues(alpha: 0.3),
         highlightColor: themeColor.withValues(alpha: 0.1),
-        child: SizedBox(
-          height: cardHeight,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              AspectRatio(
-                aspectRatio: imageAspectRatio,
-                child: Ink.image(
-                  image: NetworkImage(imageUrl),
-                  fit: BoxFit.cover,
-                  child: Container(),
-                ),
-              ),
-              SizedBox(width: horizontalSpacing),
-              Expanded(
-                child: Padding(
-                  padding: scaledPadding,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        title,
-                        style: TextStyle(
-                          fontSize: titleFontSize,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black87,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: 80.0 * heightScaleFactor,
+            maxHeight: scaledMaxHeight,
+          ),
+          child: SizedBox(
+            height: cardHeight,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                isLandscape
+                    ? AspectRatio(
+                        aspectRatio: imageAspectRatio,
+                        child: Ink.image(
+                          image: NetworkImage(imageUrl),
+                          fit: BoxFit.cover,
+                          child: Container(),
                         ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      SizedBox(height: verticalSpacing),
-                      Text(
-                        description,
-                        style: TextStyle(
-                          color: Colors.grey[700],
-                          fontSize: descriptionFontSize,
+                      )
+                    : Container(
+                        width: baseImageWidth * widthScaleFactor * 0.9,
+                        child: Ink.image(
+                          image: NetworkImage(imageUrl),
+                          fit: BoxFit.cover,
+                          child: Container(),
                         ),
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
                       ),
-                    ],
+                SizedBox(width: horizontalSpacing),
+                Expanded(
+                  child: Padding(
+                    padding: scaledPadding,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          title,
+                          style: TextStyle(
+                            fontSize: titleFontSize,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black87,
+                          ),
+                          maxLines: titleMaxLines,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        SizedBox(height: verticalSpacing),
+                        Expanded(
+                          child: Text(
+                            description,
+                            style: TextStyle(
+                              color: Colors.grey[700],
+                              fontSize: descriptionFontSize,
+                              height: 1.2,
+                            ),
+                            maxLines: descMaxLines,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              SizedBox(width: horizontalSpacing / 2),
-            ],
+                SizedBox(width: horizontalSpacing / 2),
+              ],
+            ),
           ),
         ),
       ),

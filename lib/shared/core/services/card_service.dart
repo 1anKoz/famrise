@@ -15,7 +15,8 @@ class CardService {
       ),
       ConversationCard(
         id: '2',
-        question: 'What is your dream vacation destination?',
+        question:
+            'What is your dream vacation destination?What is your dream vacation destination?What is your dream vacation destination?',
         deckId: '1',
       ),
       ConversationCard(
