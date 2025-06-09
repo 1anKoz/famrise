@@ -25,7 +25,6 @@ class _TipsPageState extends State<TipsPage> {
   int _currentIndex = 0;
   bool _isLoadingMore = false;
 
-  // Base font sizes for responsive scaling
   final double _baseTitleFontSize = 20.0;
   final double _baseContentFontSize = 18.0;
   final double _baseFooterFontSize = 14.0;
@@ -68,33 +67,23 @@ class _TipsPageState extends State<TipsPage> {
 
   @override
   Widget build(BuildContext context) {
-    // Determine orientation
     final isLandscape =
         MediaQuery.of(context).orientation == Orientation.landscape;
 
-    // Get screen dimensions
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
 
-    // Calculate responsive scale factor
     final scaleFactor = 0.9 + (screenWidth / 2500);
 
-    // Calculate card dimensions based on screen size and orientation
-    final cardWidth = isLandscape
-        ? screenWidth * 0.45 // Less width in landscape
-        : screenWidth * 0.85; // Most of the width in portrait
+    final cardWidth = isLandscape ? screenWidth * 0.45 : screenWidth * 0.85;
 
-    final cardHeight = isLandscape
-        ? screenHeight * 0.75 // Most of the height in landscape
-        : screenHeight * 0.65; // Less height in portrait for buttons
+    final cardHeight = isLandscape ? screenHeight * 0.75 : screenHeight * 0.65;
 
-    // Calculate responsive font sizes
     final titleFontSize = _baseTitleFontSize * scaleFactor;
     final contentFontSize = _baseContentFontSize * scaleFactor;
     final footerFontSize = _baseFooterFontSize * scaleFactor;
     final buttonLabelFontSize = _baseButtonLabelFontSize * scaleFactor;
 
-    // Calculate responsive spacing
     final horizontalSpacing = 16.0 * scaleFactor;
     final verticalSpacing = 16.0 * scaleFactor;
 
@@ -128,7 +117,6 @@ class _TipsPageState extends State<TipsPage> {
     );
   }
 
-  // Layout for portrait orientation
   Widget _buildPortraitLayout(
     double cardWidth,
     double cardHeight,
@@ -166,7 +154,7 @@ class _TipsPageState extends State<TipsPage> {
             layout: SwiperLayout.STACK,
             index: _currentIndex,
             viewportFraction: 0.9,
-            scale: 0.95, // Adjust to make cards closer together
+            scale: 0.95,
             onIndexChanged: (int index) {
               setState(() {
                 _currentIndex = index;
@@ -221,7 +209,6 @@ class _TipsPageState extends State<TipsPage> {
     );
   }
 
-  // Layout for landscape orientation
   Widget _buildLandscapeLayout(
     double cardWidth,
     double cardHeight,
@@ -259,7 +246,7 @@ class _TipsPageState extends State<TipsPage> {
             layout: SwiperLayout.STACK,
             index: _currentIndex,
             viewportFraction: 0.9,
-            scale: 0.95, // Adjust to make cards closer together
+            scale: 0.95,
             onIndexChanged: (int index) {
               setState(() {
                 _currentIndex = index;
@@ -309,7 +296,6 @@ class _TipsPageState extends State<TipsPage> {
     );
   }
 
-  // Reusable navigation button
   Widget _buildNavigationButton({
     required VoidCallback? onPressed,
     required String label,

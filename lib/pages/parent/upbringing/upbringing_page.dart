@@ -11,48 +11,110 @@ class UpbringingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height - 300;
-    final cardHeight = screenHeight / 3;
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+    final isLandscape =
+        MediaQuery.of(context).orientation == Orientation.landscape;
+
+    final scaleFactor = 0.9 + (screenWidth / 2500);
+
+    final padding = 16.0 * scaleFactor;
+
+    final cardHeight =
+        isLandscape ? screenHeight * 0.6 : (screenHeight - 300) / 3;
+
+    final fontSize = 24.0 * scaleFactor * (isLandscape ? 0.8 : 1.0);
+    final titleStyle = TextStyle(
+      color: mode.color[700],
+      fontSize: fontSize,
+      fontWeight: FontWeight.bold,
+    );
+
+    final cards = [
+      {
+        'title': 'Before Child',
+        'imagePath':
+            'https://img.freepik.com/free-vector/cute-lovers-couple-pregnancy-characters-landscape_25030-39502.jpg?ga=GA1.1.1254697672.1743771147&semt=ais_hybrid&w=740',
+        'onTap': () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => BeforeChildPage(),
+            ),
+          );
+        },
+      },
+      {
+        'title': 'Guidance',
+        'imagePath':
+            'https://img.freepik.com/free-vector/parents-preparing-cute-daughter-school-love-study-backpack-flat-illustration-cartoon-illustration_74855-14475.jpg?ga=GA1.1.1254697672.1743771147&semt=ais_hybrid&w=740',
+        'onTap': () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => GuidancePage(),
+            ),
+          );
+        },
+      },
+    ];
 
     return Container(
-      padding: const EdgeInsets.all(16.0),
+      padding: EdgeInsets.all(padding),
       color: FamRiseColorPalette.blackGreySwatch[50],
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          SecondaryMenuSelectionCard(
-            title: "Before Child",
-            imagePath:
-                "https://img.freepik.com/free-vector/cute-lovers-couple-pregnancy-characters-landscape_25030-39502.jpg?ga=GA1.1.1254697672.1743771147&semt=ais_hybrid&w=740",
+      child: isLandscape
+          ? _buildLandscapeLayout(cards, cardHeight, titleStyle, scaleFactor)
+          : _buildPortraitLayout(cards, cardHeight, titleStyle, scaleFactor),
+    );
+  }
+
+  Widget _buildPortraitLayout(
+    List<Map<String, dynamic>> cards,
+    double cardHeight,
+    TextStyle titleStyle,
+    double scaleFactor,
+  ) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      children: cards.map((card) {
+        return Padding(
+          padding: EdgeInsets.only(bottom: 16.0 * scaleFactor),
+          child: SecondaryMenuSelectionCard(
+            title: card['title'],
+            imagePath: card['imagePath'],
             mode: mode,
             height: cardHeight,
-            margin: const EdgeInsets.only(bottom: 16.0),
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => BeforeChildPage(),
-                ),
-              );
-            },
+            titleStyle: titleStyle,
+            onTap: card['onTap'],
           ),
-          SecondaryMenuSelectionCard(
-            title: "Guidance",
-            imagePath:
-                "https://img.freepik.com/free-vector/parents-preparing-cute-daughter-school-love-study-backpack-flat-illustration-cartoon-illustration_74855-14475.jpg?ga=GA1.1.1254697672.1743771147&semt=ais_hybrid&w=740",
-            mode: mode,
-            height: cardHeight,
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => GuidancePage(),
-                ),
-              );
-            },
+        );
+      }).toList(),
+    );
+  }
+
+  Widget _buildLandscapeLayout(
+    List<Map<String, dynamic>> cards,
+    double cardHeight,
+    TextStyle titleStyle,
+    double scaleFactor,
+  ) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: cards.map((card) {
+        return Expanded(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 8.0 * scaleFactor),
+            child: SecondaryMenuSelectionCard(
+              title: card['title'],
+              imagePath: card['imagePath'],
+              mode: mode,
+              height: cardHeight,
+              titleStyle: titleStyle,
+              onTap: card['onTap'],
+            ),
           ),
-        ],
-      ),
+        );
+      }).toList(),
     );
   }
 }
