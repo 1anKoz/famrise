@@ -8,20 +8,16 @@ class TipService {
   Tip getRandomTip() {
     final allTips = _mockTips();
 
-    // If we've used all tips, reset the used list
     if (_usedTipIds.length >= allTips.length) {
       _usedTipIds.clear();
     }
 
-    // Filter out used tips
     final availableTips =
         allTips.where((tip) => !_usedTipIds.contains(tip.id)).toList();
 
-    // Select a random tip
     final randomIndex = _random.nextInt(availableTips.length);
     final selectedTip = availableTips[randomIndex];
 
-    // Track this tip as used
     _usedTipIds.add(selectedTip.id);
 
     return selectedTip;

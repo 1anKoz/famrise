@@ -5,7 +5,6 @@ class ActivityTileService {
     return _mockActivityTiles();
   }
 
-  // Get activity tile by ID
   ActivityTile getActivityTileById(String id) {
     return _mockActivityTiles().firstWhere(
       (tile) => tile.id == id,
@@ -13,7 +12,6 @@ class ActivityTileService {
     );
   }
 
-  // Mock data for activity tiles
   List<ActivityTile> _mockActivityTiles() {
     return [
       ActivityTile(

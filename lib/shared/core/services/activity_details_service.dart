@@ -9,7 +9,6 @@ class ActivityDetailsService {
     );
   }
 
-  // Mock data for activity details
   List<ActivityDetails> _mockActivityDetails() {
     return [
       ActivityDetails(

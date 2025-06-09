@@ -8,7 +8,6 @@ class CoupleConversationsPage extends StatelessWidget {
   final Mode mode = Mode.couple;
   final categories = CoupleConversationCategory.values;
 
-  // Base font size constants
   final double _baseTitleFontSize = 16.0;
   final double _baseBorderRadius = 16.0;
   final double _baseBorderWidth = 2.0;

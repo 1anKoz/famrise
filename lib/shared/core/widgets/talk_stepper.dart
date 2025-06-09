@@ -68,12 +68,10 @@ class _TalkStepperState extends State<TalkStepper> {
         children: List.generate(
           widget.steps.length * 2 - 1,
           (index) {
-            // If even index, it's a step
             if (index % 2 == 0) {
               final stepIndex = index ~/ 2;
               return _buildStep(stepIndex);
             } else {
-              // It's a connector
               return Expanded(
                 child: Container(
                   height: 2,

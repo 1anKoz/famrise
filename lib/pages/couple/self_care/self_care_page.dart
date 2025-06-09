@@ -27,7 +27,6 @@ class _SelfCarePageState extends State<SelfCarePage> {
   final int _pageSize = 12;
   bool _hasMoreData = true;
 
-  // Base sizes for responsive scaling
   final double _baseTitleFontSize = 15.0;
   final double _baseDescriptionFontSize = 12.0;
   final double _baseIconSize = 40.0;

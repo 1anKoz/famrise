@@ -16,7 +16,7 @@ class SelfCareTileService {
     int page = 0,
     int pageSize = 10,
   }) async {
-    // Simulate network delay
+    //TODO: Remove this in production
     await Future.delayed(const Duration(milliseconds: 300));
 
     final allTiles = _mockSelfCareTiles();

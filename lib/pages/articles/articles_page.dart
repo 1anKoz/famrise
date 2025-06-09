@@ -25,7 +25,6 @@ class _ArticlesPageState extends State<ArticlesPage> {
   bool _hasReachedEnd = false;
   String? _searchQuery;
 
-  // Base sizes for responsive scaling
   final double _baseTitleFontSize = 15.0;
   final double _baseAuthorFontSize = 13.0;
   final double _baseDateFontSize = 12.0;
@@ -133,14 +132,12 @@ class _ArticlesPageState extends State<ArticlesPage> {
 
   @override
   Widget build(BuildContext context) {
-    // Calculate responsive values
     final screenWidth = MediaQuery.of(context).size.width;
     final isLandscape =
         MediaQuery.of(context).orientation == Orientation.landscape;
 
     final scaleFactor = 0.9 + (screenWidth / 2500);
 
-    // Calculate responsive sizes
     final titleFontSize = _baseTitleFontSize * scaleFactor;
     final authorFontSize = _baseAuthorFontSize * scaleFactor;
     final dateFontSize = _baseDateFontSize * scaleFactor;
@@ -159,7 +156,6 @@ class _ArticlesPageState extends State<ArticlesPage> {
         backgroundColor: FamRiseColorPalette.blackGreySwatch[50],
         body: Column(
           children: [
-            // Search bar with responsive sizing
             Padding(
               padding: EdgeInsets.all(padding * 0.75),
               child: SizedBox(
@@ -394,7 +390,6 @@ class _ArticlesPageState extends State<ArticlesPage> {
     double authorFontSize,
     double dateFontSize,
   ) {
-    // Determine grid layout based on screen size and orientation
     int crossAxisCount;
     double childAspectRatio;
 
@@ -406,14 +401,14 @@ class _ArticlesPageState extends State<ArticlesPage> {
       } else {
         crossAxisCount = 2;
       }
-      childAspectRatio = 4 / 4.5; // Wider tiles in landscape
+      childAspectRatio = 4 / 4.5;
     } else {
       if (screenWidth > 600) {
         crossAxisCount = 3;
       } else {
         crossAxisCount = 2;
       }
-      childAspectRatio = 4 / 5; // Taller tiles in portrait
+      childAspectRatio = 4 / 5;
     }
 
     return GridView.builder(
@@ -441,7 +436,6 @@ class _ArticlesPageState extends State<ArticlesPage> {
 
         final article = _articles[index];
 
-        // Calculate responsive border radius values
         final outerRadius = borderRadius;
         final innerRadius = borderRadius - 2;
 
@@ -474,7 +468,6 @@ class _ArticlesPageState extends State<ArticlesPage> {
               ),
               child: Column(
                 children: [
-                  // Image section with clipping to respect border radius
                   Expanded(
                     flex: 3,
                     child: Container(
@@ -541,7 +534,6 @@ class _ArticlesPageState extends State<ArticlesPage> {
                       ),
                     ),
                   ),
-                  // Content section
                   Expanded(
                     flex: 3,
                     child: Padding(

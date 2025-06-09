@@ -13,15 +13,12 @@ class EmpoweringDictionaryService {
       _usedEntryIds.clear();
     }
 
-    // Filter out used entries
     final availableEntries =
         allEntries.where((entry) => !_usedEntryIds.contains(entry.id)).toList();
 
-    // Select a random entry
     final randomIndex = _random.nextInt(availableEntries.length);
     final selectedEntry = availableEntries[randomIndex];
 
-    // Track this entry as used
     _usedEntryIds.add(selectedEntry.id);
 
     return selectedEntry;
