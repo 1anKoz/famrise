@@ -20,6 +20,15 @@ class _ActivityTilesPageState extends State<ActivityTilesPage> {
   List<ActivityTile> _activityTiles = [];
   bool _isLoading = true;
 
+  // Base sizes for responsive scaling
+  final double _baseTitleFontSize = 15.0;
+  final double _baseDescriptionFontSize = 12.0;
+  final double _baseIconSize = 40.0;
+  final double _baseBorderRadius = 16.0;
+  final double _baseBorderWidth = 1.5;
+  final double _basePadding = 12.0;
+  final double _baseSpacing = 12.0;
+
   @override
   void initState() {
     super.initState();
@@ -54,20 +63,64 @@ class _ActivityTilesPageState extends State<ActivityTilesPage> {
   }
 
   Widget _buildActivityGrid() {
+    // Calculate responsive values
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+    final isLandscape =
+        MediaQuery.of(context).orientation == Orientation.landscape;
+
+    final scaleFactor = 0.9 + (screenWidth / 2500);
+
+    // Calculate responsive sizes
+    final titleFontSize = _baseTitleFontSize * scaleFactor;
+    final descriptionFontSize = _baseDescriptionFontSize * scaleFactor;
+    final iconSize = _baseIconSize * scaleFactor;
+    final borderRadius = _baseBorderRadius * scaleFactor;
+    final borderWidth = _baseBorderWidth * (scaleFactor * 0.8);
+    final padding = _basePadding * scaleFactor;
+    final spacing = _baseSpacing * scaleFactor;
+
+    // Determine grid layout based on screen size and orientation
+    int crossAxisCount;
+    double childAspectRatio;
+
+    if (isLandscape) {
+      if (screenWidth > 1200) {
+        crossAxisCount = 4;
+      } else if (screenWidth > 800) {
+        crossAxisCount = 3;
+      } else {
+        crossAxisCount = 2;
+      }
+      childAspectRatio = 4 / 4.5; // Wider tiles in landscape
+    } else {
+      if (screenWidth > 600) {
+        crossAxisCount = 3;
+      } else {
+        crossAxisCount = 2;
+      }
+      childAspectRatio = 4 / 5; // Taller tiles in portrait
+    }
+
     return GridView.builder(
-      padding: const EdgeInsets.all(16.0),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        mainAxisSpacing: 12.0,
-        crossAxisSpacing: 12.0,
-        childAspectRatio: 4 / 5,
+      padding: EdgeInsets.all(padding),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: crossAxisCount,
+        mainAxisSpacing: spacing,
+        crossAxisSpacing: spacing,
+        childAspectRatio: childAspectRatio,
       ),
       itemCount: _activityTiles.length,
       itemBuilder: (context, index) {
         final activityTile = _activityTiles[index];
+
+        // Calculate responsive border radius values
+        final outerRadius = borderRadius;
+        final innerRadius = borderRadius - 2;
+
         return Material(
           color: Colors.transparent,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(outerRadius),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: () async {
@@ -89,26 +142,26 @@ class _ActivityTilesPageState extends State<ActivityTilesPage> {
                 color: Colors.white,
                 border: Border.all(
                   color: widget.mode.color[300]!,
-                  width: 1.5,
+                  width: borderWidth,
                 ),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(outerRadius),
               ),
               child: Column(
                 children: [
-                  // Image section with proper border handling
+                  // Image section with clipping to respect border radius
                   Expanded(
                     flex: 3,
                     child: Container(
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(14.5),
-                          topRight: Radius.circular(14.5),
+                          topLeft: Radius.circular(outerRadius - 1.5),
+                          topRight: Radius.circular(outerRadius - 1.5),
                         ),
                       ),
                       child: ClipRRect(
-                        borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(14),
-                          topRight: Radius.circular(14),
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(innerRadius),
+                          topRight: Radius.circular(innerRadius),
                         ),
                         child: Image.network(
                           activityTile.imageUrl,
@@ -122,7 +175,7 @@ class _ActivityTilesPageState extends State<ActivityTilesPage> {
                                 child: Icon(
                                   Icons.image_not_supported,
                                   color: widget.mode.color[300],
-                                  size: 40,
+                                  size: iconSize,
                                 ),
                               ),
                             );
@@ -151,7 +204,7 @@ class _ActivityTilesPageState extends State<ActivityTilesPage> {
                   Expanded(
                     flex: 3,
                     child: Padding(
-                      padding: const EdgeInsets.all(12.0),
+                      padding: EdgeInsets.all(padding),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -159,18 +212,18 @@ class _ActivityTilesPageState extends State<ActivityTilesPage> {
                             activityTile.name,
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
-                              fontSize: 15,
+                              fontSize: titleFontSize,
                               color: FamRiseColorPalette.blackGreySwatch[800],
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          const SizedBox(height: 6),
+                          SizedBox(height: spacing / 2),
                           Expanded(
                             child: Text(
                               activityTile.description,
                               style: TextStyle(
-                                fontSize: 12,
+                                fontSize: descriptionFontSize,
                                 color: FamRiseColorPalette.blackGreySwatch[600],
                               ),
                               maxLines: 3,
@@ -187,6 +240,57 @@ class _ActivityTilesPageState extends State<ActivityTilesPage> {
           ),
         );
       },
+    );
+  }
+
+  // Helper method for empty state (if needed)
+  Widget _buildEmptyView() {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final scaleFactor = 0.9 + (screenWidth / 2500);
+
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.sentiment_dissatisfied,
+            size: _baseIconSize * scaleFactor * 1.5,
+            color: widget.mode.color[300],
+          ),
+          SizedBox(height: 16 * scaleFactor),
+          Text(
+            'No activities available',
+            style: TextStyle(
+              fontSize: 18 * scaleFactor,
+              fontWeight: FontWeight.w500,
+              color: FamRiseColorPalette.blackGreySwatch[700],
+            ),
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: 16 * scaleFactor),
+          ElevatedButton(
+            onPressed: _loadActivityTiles,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: widget.mode.color[500],
+              foregroundColor: Colors.white,
+              padding: EdgeInsets.symmetric(
+                horizontal: 16 * scaleFactor,
+                vertical: 12 * scaleFactor,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8 * scaleFactor),
+              ),
+            ),
+            child: Text(
+              'Refresh',
+              style: TextStyle(
+                fontSize: 16 * scaleFactor,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

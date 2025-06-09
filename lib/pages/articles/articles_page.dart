@@ -4,7 +4,6 @@ import 'package:famrise/shared/core/entities/article.dart';
 import 'package:famrise/shared/core/services/article_service.dart';
 import 'package:flutter/material.dart';
 
-//TODO: Fix search functionality
 class ArticlesPage extends StatefulWidget {
   const ArticlesPage({super.key});
 
@@ -26,11 +25,21 @@ class _ArticlesPageState extends State<ArticlesPage> {
   bool _hasReachedEnd = false;
   String? _searchQuery;
 
+  // Base sizes for responsive scaling
+  final double _baseTitleFontSize = 15.0;
+  final double _baseAuthorFontSize = 13.0;
+  final double _baseDateFontSize = 12.0;
+  final double _baseIconSize = 60.0;
+  final double _baseBorderRadius = 16.0;
+  final double _baseBorderWidth = 1.5;
+  final double _basePadding = 16.0;
+  final double _baseSpacing = 12.0;
+  final double _baseSearchHeight = 48.0;
+
   @override
   void initState() {
     super.initState();
     _loadArticles();
-
     _scrollController.addListener(_scrollListener);
   }
 
@@ -124,45 +133,76 @@ class _ArticlesPageState extends State<ArticlesPage> {
 
   @override
   Widget build(BuildContext context) {
+    // Calculate responsive values
+    final screenWidth = MediaQuery.of(context).size.width;
+    final isLandscape =
+        MediaQuery.of(context).orientation == Orientation.landscape;
+
+    final scaleFactor = 0.9 + (screenWidth / 2500);
+
+    // Calculate responsive sizes
+    final titleFontSize = _baseTitleFontSize * scaleFactor;
+    final authorFontSize = _baseAuthorFontSize * scaleFactor;
+    final dateFontSize = _baseDateFontSize * scaleFactor;
+    final iconSize = _baseIconSize * scaleFactor;
+    final borderRadius = _baseBorderRadius * scaleFactor;
+    final borderWidth = _baseBorderWidth * (scaleFactor * 0.8);
+    final padding = _basePadding * scaleFactor;
+    final spacing = _baseSpacing * scaleFactor;
+    final searchHeight = _baseSearchHeight * scaleFactor;
+
     return GestureDetector(
-        onTap: () {
-          _searchFocusNode.unfocus();
-        },
-        child: Scaffold(
-          backgroundColor: FamRiseColorPalette.blackGreySwatch[50],
-          body: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(12.0),
+      onTap: () {
+        _searchFocusNode.unfocus();
+      },
+      child: Scaffold(
+        backgroundColor: FamRiseColorPalette.blackGreySwatch[50],
+        body: Column(
+          children: [
+            // Search bar with responsive sizing
+            Padding(
+              padding: EdgeInsets.all(padding * 0.75),
+              child: SizedBox(
+                height: searchHeight,
                 child: TextField(
                   controller: _searchController,
                   focusNode: _searchFocusNode,
                   cursorColor: FamRiseColorPalette.blackGreySwatch[700],
+                  style: TextStyle(fontSize: titleFontSize * 0.9),
                   decoration: InputDecoration(
                     hintText: 'Search articles...',
                     hintStyle: TextStyle(
-                        color: FamRiseColorPalette.blackGreySwatch[400]),
-                    prefixIcon: Icon(Icons.search,
-                        color: FamRiseColorPalette.blackGreySwatch[500]),
+                      color: FamRiseColorPalette.blackGreySwatch[400],
+                      fontSize: titleFontSize * 0.9,
+                    ),
+                    prefixIcon: Icon(
+                      Icons.search,
+                      color: FamRiseColorPalette.blackGreySwatch[500],
+                      size: titleFontSize * 1.2,
+                    ),
                     suffixIcon: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         if (_searchQuery != null && _searchQuery!.isNotEmpty)
                           IconButton(
-                            icon: Icon(Icons.clear,
-                                color:
-                                    FamRiseColorPalette.blackGreySwatch[500]),
+                            icon: Icon(
+                              Icons.clear,
+                              color: FamRiseColorPalette.blackGreySwatch[500],
+                              size: titleFontSize * 1.2,
+                            ),
                             onPressed: () {
                               _searchController.clear();
                               _handleSearch('');
                             },
                           ),
                         Padding(
-                          padding: const EdgeInsets.only(right: 8.0),
+                          padding: EdgeInsets.only(right: padding * 0.5),
                           child: IconButton(
-                            icon: Icon(Icons.arrow_forward,
-                                color:
-                                    FamRiseColorPalette.blackGreySwatch[500]),
+                            icon: Icon(
+                              Icons.arrow_forward,
+                              color: FamRiseColorPalette.blackGreySwatch[500],
+                              size: titleFontSize * 1.2,
+                            ),
                             onPressed: () {
                               _handleSearch(_searchController.text);
                               _searchFocusNode.unfocus();
@@ -171,17 +211,23 @@ class _ArticlesPageState extends State<ArticlesPage> {
                         ),
                       ],
                     ),
+                    contentPadding: EdgeInsets.symmetric(
+                      vertical: padding * 0.75,
+                      horizontal: padding * 0.5,
+                    ),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(30),
+                      borderRadius: BorderRadius.circular(30 * scaleFactor),
                       borderSide: BorderSide(
-                          color: FamRiseColorPalette.blackGreySwatch[300]!,
-                          width: 1.0),
+                        color: FamRiseColorPalette.blackGreySwatch[300]!,
+                        width: borderWidth * 0.66,
+                      ),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(30),
+                      borderRadius: BorderRadius.circular(30 * scaleFactor),
                       borderSide: BorderSide(
-                          color: FamRiseColorPalette.blackGreySwatch[500]!,
-                          width: 2.0),
+                        color: FamRiseColorPalette.blackGreySwatch[500]!,
+                        width: borderWidth * 1.33,
+                      ),
                     ),
                     filled: true,
                     fillColor: Colors.white,
@@ -193,96 +239,191 @@ class _ArticlesPageState extends State<ArticlesPage> {
                   textInputAction: TextInputAction.search,
                 ),
               ),
-              Expanded(
-                child: RefreshIndicator(
-                  color: FamRiseColorPalette.blackGreySwatch[700],
-                  backgroundColor: Colors.white,
-                  onRefresh: () => _loadArticles(refresh: true),
-                  child: _hasError && _articles.isEmpty
-                      ? _buildErrorView()
-                      : _articles.isEmpty && !_isLoading
-                          ? _buildEmptyView()
-                          : _buildArticlesGrid(),
+            ),
+            Expanded(
+              child: RefreshIndicator(
+                color: FamRiseColorPalette.blackGreySwatch[700],
+                backgroundColor: Colors.white,
+                onRefresh: () => _loadArticles(refresh: true),
+                child: _hasError && _articles.isEmpty
+                    ? _buildErrorView(iconSize, titleFontSize, scaleFactor)
+                    : _articles.isEmpty && !_isLoading
+                        ? _buildEmptyView(iconSize, titleFontSize, scaleFactor)
+                        : _buildArticlesGrid(
+                            isLandscape,
+                            screenWidth,
+                            padding,
+                            spacing,
+                            borderRadius,
+                            borderWidth,
+                            titleFontSize,
+                            authorFontSize,
+                            dateFontSize,
+                          ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildErrorView(double iconSize, double fontSize, double scaleFactor) {
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.all(_basePadding * scaleFactor),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.error_outline,
+              size: iconSize,
+              color: Colors.red,
+            ),
+            SizedBox(height: 16 * scaleFactor),
+            Text(
+              'Error loading articles',
+              style: TextStyle(
+                fontSize: fontSize * 1.2,
+                fontWeight: FontWeight.bold,
+                color: FamRiseColorPalette.blackGreySwatch[800],
+              ),
+            ),
+            SizedBox(height: 8 * scaleFactor),
+            Text(
+              _errorMessage ?? 'An unknown error occurred',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: fontSize,
+                color: FamRiseColorPalette.blackGreySwatch[600],
+              ),
+            ),
+            SizedBox(height: 16 * scaleFactor),
+            ElevatedButton(
+              onPressed: () => _loadArticles(refresh: true),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: FamRiseColorPalette.blackGreySwatch[700],
+                foregroundColor: Colors.white,
+                padding: EdgeInsets.symmetric(
+                  horizontal: 16 * scaleFactor,
+                  vertical: 12 * scaleFactor,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8 * scaleFactor),
+                ),
+              ),
+              child: Text(
+                'Try Again',
+                style: TextStyle(
+                  fontSize: fontSize,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEmptyView(double iconSize, double fontSize, double scaleFactor) {
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.all(_basePadding * scaleFactor),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.article_outlined,
+              size: iconSize,
+              color: FamRiseColorPalette.blackGreySwatch[400],
+            ),
+            SizedBox(height: 16 * scaleFactor),
+            Text(
+              _searchQuery != null
+                  ? 'No results found for "$_searchQuery"'
+                  : 'No articles available',
+              style: TextStyle(
+                fontSize: fontSize * 1.2,
+                fontWeight: FontWeight.bold,
+                color: FamRiseColorPalette.blackGreySwatch[800],
+              ),
+              textAlign: TextAlign.center,
+            ),
+            if (_searchQuery != null) ...[
+              SizedBox(height: 16 * scaleFactor),
+              ElevatedButton(
+                onPressed: () {
+                  _searchController.clear();
+                  _handleSearch('');
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: FamRiseColorPalette.blackGreySwatch[700],
+                  foregroundColor: Colors.white,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16 * scaleFactor,
+                    vertical: 12 * scaleFactor,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8 * scaleFactor),
+                  ),
+                ),
+                child: Text(
+                  'Clear Search',
+                  style: TextStyle(
+                    fontSize: fontSize,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ],
-          ),
-        ));
-  }
-
-  Widget _buildErrorView() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Icon(
-            Icons.error_outline,
-            size: 60,
-            color: Colors.red,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            'Error loading articles',
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            _errorMessage ?? 'An unknown error occurred',
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-          const SizedBox(height: 16),
-          ElevatedButton(
-            onPressed: () => _loadArticles(refresh: true),
-            child: const Text('Try Again'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildEmptyView() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Icon(
-            Icons.article_outlined,
-            size: 60,
-            color: Colors.grey,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            _searchQuery != null
-                ? 'No results found for "$_searchQuery"'
-                : 'No articles available',
-            style: Theme.of(context).textTheme.titleMedium,
-            textAlign: TextAlign.center,
-          ),
-          if (_searchQuery != null) ...[
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: () {
-                _searchController.clear();
-                _handleSearch('');
-              },
-              child: const Text('Clear Search'),
-            ),
           ],
-        ],
+        ),
       ),
     );
   }
 
-  Widget _buildArticlesGrid() {
+  Widget _buildArticlesGrid(
+    bool isLandscape,
+    double screenWidth,
+    double padding,
+    double spacing,
+    double borderRadius,
+    double borderWidth,
+    double titleFontSize,
+    double authorFontSize,
+    double dateFontSize,
+  ) {
+    // Determine grid layout based on screen size and orientation
+    int crossAxisCount;
+    double childAspectRatio;
+
+    if (isLandscape) {
+      if (screenWidth > 1200) {
+        crossAxisCount = 4;
+      } else if (screenWidth > 800) {
+        crossAxisCount = 3;
+      } else {
+        crossAxisCount = 2;
+      }
+      childAspectRatio = 4 / 4.5; // Wider tiles in landscape
+    } else {
+      if (screenWidth > 600) {
+        crossAxisCount = 3;
+      } else {
+        crossAxisCount = 2;
+      }
+      childAspectRatio = 4 / 5; // Taller tiles in portrait
+    }
+
     return GridView.builder(
       controller: _scrollController,
-      padding: const EdgeInsets.all(16.0),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        mainAxisSpacing: 12.0,
-        crossAxisSpacing: 12.0,
-        childAspectRatio: 4 / 5,
+      padding: EdgeInsets.all(padding),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: crossAxisCount,
+        mainAxisSpacing: spacing,
+        crossAxisSpacing: spacing,
+        childAspectRatio: childAspectRatio,
       ),
       itemCount:
           _articles.length + (_isLoading && _articles.isNotEmpty ? 1 : 0),
@@ -290,7 +431,7 @@ class _ArticlesPageState extends State<ArticlesPage> {
         if (index == _articles.length) {
           return Center(
             child: Padding(
-              padding: const EdgeInsets.all(8.0),
+              padding: EdgeInsets.all(spacing),
               child: CircularProgressIndicator(
                 color: FamRiseColorPalette.blackGreySwatch[700],
               ),
@@ -299,9 +440,14 @@ class _ArticlesPageState extends State<ArticlesPage> {
         }
 
         final article = _articles[index];
+
+        // Calculate responsive border radius values
+        final outerRadius = borderRadius;
+        final innerRadius = borderRadius - 2;
+
         return Material(
           color: Colors.transparent,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(outerRadius),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: () async {
@@ -322,25 +468,26 @@ class _ArticlesPageState extends State<ArticlesPage> {
                 color: Colors.white,
                 border: Border.all(
                   color: FamRiseColorPalette.blackGreySwatch[300]!,
-                  width: 1.5,
+                  width: borderWidth,
                 ),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(outerRadius),
               ),
               child: Column(
                 children: [
+                  // Image section with clipping to respect border radius
                   Expanded(
                     flex: 3,
                     child: Container(
                       decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(14.5),
-                          topRight: Radius.circular(14.5),
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(outerRadius - 1.5),
+                          topRight: Radius.circular(outerRadius - 1.5),
                         ),
                       ),
                       child: ClipRRect(
-                        borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(14),
-                          topRight: Radius.circular(14),
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(innerRadius),
+                          topRight: Radius.circular(innerRadius),
                         ),
                         child: article.thumbnailUrl != null
                             ? Image.network(
@@ -348,6 +495,42 @@ class _ArticlesPageState extends State<ArticlesPage> {
                                 fit: BoxFit.cover,
                                 width: double.infinity,
                                 height: double.infinity,
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Container(
+                                    color: FamRiseColorPalette
+                                        .blackGreySwatch[100],
+                                    child: Center(
+                                      child: Icon(
+                                        Icons.image_not_supported,
+                                        color: FamRiseColorPalette
+                                            .blackGreySwatch[300],
+                                        size: titleFontSize * 1.5,
+                                      ),
+                                    ),
+                                  );
+                                },
+                                loadingBuilder:
+                                    (context, child, loadingProgress) {
+                                  if (loadingProgress == null) return child;
+                                  return Container(
+                                    color:
+                                        FamRiseColorPalette.blackGreySwatch[50],
+                                    child: Center(
+                                      child: CircularProgressIndicator(
+                                        color: FamRiseColorPalette
+                                            .blackGreySwatch[300],
+                                        value: loadingProgress
+                                                    .expectedTotalBytes !=
+                                                null
+                                            ? loadingProgress
+                                                    .cumulativeBytesLoaded /
+                                                loadingProgress
+                                                    .expectedTotalBytes!
+                                            : null,
+                                      ),
+                                    ),
+                                  );
+                                },
                               )
                             : Image.asset(
                                 "assets/images/logo.png",
@@ -358,10 +541,11 @@ class _ArticlesPageState extends State<ArticlesPage> {
                       ),
                     ),
                   ),
+                  // Content section
                   Expanded(
                     flex: 3,
                     child: Padding(
-                      padding: const EdgeInsets.all(12.0),
+                      padding: EdgeInsets.all(padding * 0.5),
                       child: SizedBox(
                         width: double.infinity,
                         child: Column(
@@ -372,25 +556,25 @@ class _ArticlesPageState extends State<ArticlesPage> {
                               article.title,
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                fontSize: 15,
+                                fontSize: titleFontSize,
                                 color: FamRiseColorPalette.blackGreySwatch[800],
                               ),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
-                            const SizedBox(height: 6),
+                            SizedBox(height: spacing * 0.5),
                             Text(
                               article.authorName,
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: authorFontSize,
                                 color: FamRiseColorPalette.blackGreySwatch[600],
                               ),
                             ),
-                            const SizedBox(height: 2),
+                            SizedBox(height: spacing * 0.25),
                             Text(
                               "${article.published.year}-${article.published.month.toString().padLeft(2, '0')}-${article.published.day.toString().padLeft(2, '0')}",
                               style: TextStyle(
-                                fontSize: 12,
+                                fontSize: dateFontSize,
                                 color: FamRiseColorPalette.blackGreySwatch[400],
                               ),
                             ),

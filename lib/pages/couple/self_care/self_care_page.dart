@@ -24,8 +24,18 @@ class _SelfCarePageState extends State<SelfCarePage> {
   bool _isLoading = false;
   bool _isLoadingMore = false;
   int _currentPage = 0;
-  final int _pageSize = 6;
+  final int _pageSize = 12;
   bool _hasMoreData = true;
+
+  // Base sizes for responsive scaling
+  final double _baseTitleFontSize = 15.0;
+  final double _baseDescriptionFontSize = 12.0;
+  final double _baseIconSize = 40.0;
+  final double _baseEmptyIconSize = 60.0;
+  final double _baseBorderRadius = 16.0;
+  final double _baseBorderWidth = 1.5;
+  final double _basePadding = 12.0;
+  final double _baseSpacing = 12.0;
 
   @override
   void initState() {
@@ -103,15 +113,87 @@ class _SelfCarePageState extends State<SelfCarePage> {
     }
   }
 
-  Widget _buildSelfCareGrid() {
+  @override
+  Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final isLandscape =
+        MediaQuery.of(context).orientation == Orientation.landscape;
+
+    final scaleFactor = 0.9 + (screenWidth / 2500);
+
+    final titleFontSize = _baseTitleFontSize * scaleFactor;
+    final descriptionFontSize = _baseDescriptionFontSize * scaleFactor;
+    final iconSize = _baseIconSize * scaleFactor;
+    final emptyIconSize = _baseEmptyIconSize * scaleFactor;
+    final borderRadius = _baseBorderRadius * scaleFactor;
+    final borderWidth = _baseBorderWidth * (scaleFactor * 0.8);
+    final padding = _basePadding * scaleFactor;
+    final spacing = _baseSpacing * scaleFactor;
+
+    int crossAxisCount;
+    double childAspectRatio;
+
+    if (isLandscape) {
+      if (screenWidth > 1200) {
+        crossAxisCount = 4;
+      } else if (screenWidth > 800) {
+        crossAxisCount = 3;
+      } else {
+        crossAxisCount = 2;
+      }
+      childAspectRatio = 4 / 4.5;
+    } else {
+      if (screenWidth > 600) {
+        crossAxisCount = 3;
+      } else {
+        crossAxisCount = 2;
+      }
+      childAspectRatio = 4 / 5;
+    }
+
+    return Scaffold(
+      backgroundColor: FamRiseColorPalette.blackGreySwatch[50],
+      body: _isLoading
+          ? Center(
+              child: CircularProgressIndicator(
+                color: widget.mode.color[500],
+              ),
+            )
+          : _selfCareTiles.isEmpty
+              ? _buildEmptyView(emptyIconSize)
+              : _buildSelfCareGrid(
+                  crossAxisCount,
+                  childAspectRatio,
+                  padding,
+                  spacing,
+                  borderRadius,
+                  borderWidth,
+                  titleFontSize,
+                  descriptionFontSize,
+                  iconSize,
+                ),
+    );
+  }
+
+  Widget _buildSelfCareGrid(
+    int crossAxisCount,
+    double childAspectRatio,
+    double padding,
+    double spacing,
+    double borderRadius,
+    double borderWidth,
+    double titleFontSize,
+    double descriptionFontSize,
+    double iconSize,
+  ) {
     return GridView.builder(
       controller: _scrollController,
-      padding: const EdgeInsets.all(16.0),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        mainAxisSpacing: 12.0,
-        crossAxisSpacing: 12.0,
-        childAspectRatio: 4 / 5,
+      padding: EdgeInsets.all(padding),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: crossAxisCount,
+        mainAxisSpacing: spacing,
+        crossAxisSpacing: spacing,
+        childAspectRatio: childAspectRatio,
       ),
       itemCount: _selfCareTiles.length + (_hasMoreData ? 1 : 0),
       itemBuilder: (context, index) {
@@ -122,7 +204,7 @@ class _SelfCarePageState extends State<SelfCarePage> {
         final selfCareTile = _selfCareTiles[index];
         return Material(
           color: Colors.transparent,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(borderRadius),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: () async {
@@ -144,26 +226,25 @@ class _SelfCarePageState extends State<SelfCarePage> {
                 color: Colors.white,
                 border: Border.all(
                   color: widget.mode.color[300]!,
-                  width: 1.5,
+                  width: borderWidth,
                 ),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(borderRadius),
               ),
               child: Column(
                 children: [
-                  // Image section with clipping to respect border radius
                   Expanded(
                     flex: 3,
                     child: Container(
                       decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(14.5),
-                          topRight: Radius.circular(14.5),
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(borderRadius - 1.5),
+                          topRight: Radius.circular(borderRadius - 1.5),
                         ),
                       ),
                       child: ClipRRect(
-                        borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(14),
-                          topRight: Radius.circular(14),
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(borderRadius - 2),
+                          topRight: Radius.circular(borderRadius - 2),
                         ),
                         child: Image.network(
                           selfCareTile.imageUrl,
@@ -177,7 +258,7 @@ class _SelfCarePageState extends State<SelfCarePage> {
                                 child: Icon(
                                   Icons.image_not_supported,
                                   color: widget.mode.color[300],
-                                  size: 40,
+                                  size: iconSize,
                                 ),
                               ),
                             );
@@ -202,11 +283,10 @@ class _SelfCarePageState extends State<SelfCarePage> {
                       ),
                     ),
                   ),
-                  // Content section
                   Expanded(
                     flex: 3,
                     child: Padding(
-                      padding: const EdgeInsets.all(12.0),
+                      padding: EdgeInsets.all(padding),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -214,21 +294,21 @@ class _SelfCarePageState extends State<SelfCarePage> {
                             selfCareTile.title,
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
-                              fontSize: 15,
+                              fontSize: titleFontSize,
                               color: FamRiseColorPalette.blackGreySwatch[800],
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          const SizedBox(height: 6),
+                          SizedBox(height: spacing / 2),
                           Expanded(
                             child: Text(
                               selfCareTile.description,
                               style: TextStyle(
-                                fontSize: 12,
+                                fontSize: descriptionFontSize,
                                 color: FamRiseColorPalette.blackGreySwatch[600],
                               ),
-                              maxLines: 2,
+                              maxLines: 3,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -256,46 +336,50 @@ class _SelfCarePageState extends State<SelfCarePage> {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: FamRiseColorPalette.blackGreySwatch[50],
-      body: _isLoading
-          ? Center(
-              child: CircularProgressIndicator(
-                color: widget.mode.color[500],
-              ),
-            )
-          : _selfCareTiles.isEmpty
-              ? _buildEmptyView()
-              : _buildSelfCareGrid(),
-    );
-  }
+  Widget _buildEmptyView(double iconSize) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final scaleFactor = 0.9 + (screenWidth / 2500);
 
-  Widget _buildEmptyView() {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(
             Icons.sentiment_dissatisfied,
-            size: 60,
+            size: iconSize,
             color: widget.mode.color[300],
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: 16 * scaleFactor),
           Text(
             'No self-care items available',
-            style: Theme.of(context).textTheme.titleMedium,
+            style: TextStyle(
+              fontSize: 18 * scaleFactor,
+              fontWeight: FontWeight.w500,
+              color: FamRiseColorPalette.blackGreySwatch[700],
+            ),
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: 16 * scaleFactor),
           ElevatedButton(
             onPressed: _loadSelfCareTiles,
             style: ElevatedButton.styleFrom(
               backgroundColor: widget.mode.color[500],
               foregroundColor: Colors.white,
+              padding: EdgeInsets.symmetric(
+                horizontal: 16 * scaleFactor,
+                vertical: 12 * scaleFactor,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8 * scaleFactor),
+              ),
             ),
-            child: const Text('Refresh'),
+            child: Text(
+              'Refresh',
+              style: TextStyle(
+                fontSize: 16 * scaleFactor,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
           ),
         ],
       ),
