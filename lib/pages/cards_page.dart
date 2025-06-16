@@ -78,6 +78,9 @@ class _CardsPageState extends State<CardsPage> {
     return SecondaryLayout(
       title: widget.title,
       mode: widget.mode,
+      showExitConfirmation: true,
+      exitConfirmationMessage:
+          "Are you sure you want to exit?\nYour progress will be lost.",
       child: Container(
         color: FamRiseColorPalette.blackGreySwatch[50],
         child: isLandscape
