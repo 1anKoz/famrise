@@ -68,7 +68,7 @@ class GuidanceDetailsPage extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           DetailTagsSection(
-            tags: guidanceDetails.tags,
+            tags: guidanceTile.tags,
             mode: mode,
             isLastSection: true,
           ),

@@ -4,7 +4,6 @@ class GuidanceDetails {
   final List<String> examples;
   final List<String> benefits;
   final List<String> tips;
-  final List<String> tags;
   final String? readMoreUrl;
   final String guidanceTileId;
 
@@ -14,7 +13,6 @@ class GuidanceDetails {
       required this.examples,
       required this.benefits,
       required this.tips,
-      required this.tags,
       this.readMoreUrl,
       required this.guidanceTileId});
 }

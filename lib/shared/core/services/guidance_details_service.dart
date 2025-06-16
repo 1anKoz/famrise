@@ -16,7 +16,6 @@ class GuidanceDetailsService {
         examples: ['Example 1', 'Example 2'],
         benefits: ['Benefit 1', 'Benefit 2'],
         tips: ['Tip 1', 'Tip 2'],
-        tags: ['Tag1', 'Tag2'],
         guidanceTileId: '1',
       ),
       GuidanceDetails(
@@ -25,7 +24,6 @@ class GuidanceDetailsService {
         examples: ['Example A', 'Example B'],
         benefits: ['Benefit A', 'Benefit B'],
         tips: ['Tip A', 'Tip B'],
-        tags: ['TagA', 'TagB'],
         guidanceTileId: '2',
       ),
       GuidanceDetails(
@@ -34,7 +32,6 @@ class GuidanceDetailsService {
         examples: ['Example X', 'Example Y'],
         benefits: ['Benefit X', 'Benefit Y'],
         tips: ['Tip X', 'Tip Y'],
-        tags: ['TagX', 'TagY'],
         guidanceTileId: '3',
       ),
       GuidanceDetails(
@@ -43,7 +40,6 @@ class GuidanceDetailsService {
         examples: ['Example I', 'Example II'],
         benefits: ['Benefit I', 'Benefit II'],
         tips: ['Tip I', 'Tip II'],
-        tags: ['TagI', 'TagII'],
         guidanceTileId: '4',
       ),
       GuidanceDetails(
@@ -52,7 +48,6 @@ class GuidanceDetailsService {
         examples: ['Example One', 'Example Two'],
         benefits: ['Benefit One', 'Benefit Two'],
         tips: ['Tip One', 'Tip Two'],
-        tags: ['TagOne', 'TagTwo'],
         guidanceTileId: '5',
       ),
       GuidanceDetails(
@@ -71,7 +66,6 @@ class GuidanceDetailsService {
             'Use with the Icon class to show specific icons.',
             'Use with the Icon class to show specific icons.'
           ],
-          tags: ['TagAlpha', 'TagBeta', 'parenting', 'chores', 'misbehaviour'],
           readMoreUrl:
               'https://www.googleapis.com/blogger/v3/blogs/2326163593579302592/posts/5147619818938107408',
           guidanceTileId: '6'),
@@ -81,7 +75,6 @@ class GuidanceDetailsService {
         examples: ['Example Alpha', 'Example Beta'],
         benefits: ['Benefit Alpha', 'Benefit Beta'],
         tips: ['Tip Alpha', 'Tip Beta'],
-        tags: ['TagAlpha', 'TagBeta'],
         guidanceTileId: '7',
         readMoreUrl:
             'https://www.googleapis.com/blogger/v3/blogs/2326163593579302592/posts/5147619818938107408',
@@ -92,7 +85,6 @@ class GuidanceDetailsService {
         examples: ['Example Alpha', 'Example Beta'],
         benefits: ['Benefit Alpha', 'Benefit Beta'],
         tips: ['Tip Alpha', 'Tip Beta'],
-        tags: ['TagAlpha', 'TagBeta'],
         guidanceTileId: '8',
       ),
       GuidanceDetails(
@@ -101,7 +93,6 @@ class GuidanceDetailsService {
         examples: ['Example Alpha', 'Example Beta'],
         benefits: ['Benefit Alpha', 'Benefit Beta'],
         tips: ['Tip Alpha', 'Tip Beta'],
-        tags: ['TagAlpha', 'TagBeta'],
         guidanceTileId: '9',
       ),
     ];
