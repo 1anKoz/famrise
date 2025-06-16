@@ -83,26 +83,27 @@ class BeforeChildDetailsPage extends StatelessWidget {
           final article = await ArticleService().fetchArticleByUrl(
             beforeChild.readMoreUrl!,
           );
-
-          Navigator.pop(context);
-
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => ArticlePage(
-                article: article,
+          if (context.mounted) {
+            Navigator.pop(context);
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => ArticlePage(
+                  article: article,
+                ),
               ),
-            ),
-          );
+            );
+          }
         } catch (error) {
-          Navigator.pop(context);
-
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('Failed to load article: $error'),
-              backgroundColor: Colors.red,
-            ),
-          );
+          if (context.mounted) {
+            Navigator.pop(context);
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Failed to load article: $error'),
+                backgroundColor: Colors.red,
+              ),
+            );
+          }
         }
       },
     );

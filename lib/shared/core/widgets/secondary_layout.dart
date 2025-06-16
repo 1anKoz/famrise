@@ -37,7 +37,7 @@ class SecondaryLayout extends StatelessWidget {
 
         if (showExitConfirmation) {
           final shouldPop = await _showExitConfirmationDialog(context);
-          if (shouldPop == true) {
+          if (shouldPop == true && context.mounted) {
             Navigator.of(context).pop();
           }
         }

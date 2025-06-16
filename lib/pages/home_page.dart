@@ -12,7 +12,6 @@ import 'package:famrise/shared/core/widgets/category_menu.dart';
 import 'package:famrise/shared/core/widgets/not_implemented.dart';
 import 'package:flutter/material.dart';
 
-//TODO: Remove deprecations
 //TODO: Try to imlpement coming back to home page using Navigator.pop() instead of setState and with home icon click
 
 class HomePage extends StatefulWidget {

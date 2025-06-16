@@ -34,16 +34,18 @@ class CoupleDecksPage extends StatelessWidget {
             themeColor: mode.color[500]!,
             onTap: () async {
               await Future.delayed(const Duration(milliseconds: 150));
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => CardsPage(
-                    title: deck.name,
-                    deckId: deck.id,
-                    mode: mode,
+              if (context.mounted) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => CardsPage(
+                      title: deck.name,
+                      deckId: deck.id,
+                      mode: mode,
+                    ),
                   ),
-                ),
-              );
+                );
+              }
             },
           );
         },

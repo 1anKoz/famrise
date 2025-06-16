@@ -207,15 +207,17 @@ class _SelfCarePageState extends State<SelfCarePage> {
           child: InkWell(
             onTap: () async {
               await Future.delayed(const Duration(milliseconds: 150));
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => SelfCareDetailsPage(
-                    selfCareTile: selfCareTile,
-                    mode: widget.mode,
+              if (context.mounted) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => SelfCareDetailsPage(
+                      selfCareTile: selfCareTile,
+                      mode: widget.mode,
+                    ),
                   ),
-                ),
-              );
+                );
+              }
             },
             splashColor: widget.mode.color[300]!.withValues(alpha: 0.3),
             highlightColor: widget.mode.color[200]!.withValues(alpha: 0.1),

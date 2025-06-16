@@ -45,7 +45,6 @@ class ListItemCard extends StatelessWidget {
     final isLandscape = ResponsiveUtils.isLandscape(context);
 
     final widthScaleFactor = ResponsiveUtils.getScaleFactor(context);
-    ;
     final heightScaleFactor = 0.9 + (screenHeight / 1500);
 
     final calculatedHeight = isLandscape
@@ -121,7 +120,7 @@ class ListItemCard extends StatelessWidget {
                           child: Container(),
                         ),
                       )
-                    : Container(
+                    : SizedBox(
                         width: baseImageWidth * widthScaleFactor * 0.9,
                         child: Ink.image(
                           image: NetworkImage(imageUrl),

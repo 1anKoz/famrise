@@ -54,14 +54,16 @@ class GuidancePage extends StatelessWidget {
       child: InkWell(
         onTap: () async {
           await Future.delayed(const Duration(milliseconds: 150));
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) => GuidanceTilesPage(
-                      guidanceAge: age,
-                      mode: mode,
-                    )),
-          );
+          if (context.mounted) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => GuidanceTilesPage(
+                        guidanceAge: age,
+                        mode: mode,
+                      )),
+            );
+          }
         },
         splashColor: mode.color[500]!.withValues(alpha: 0.3),
         highlightColor: mode.color[500]!.withValues(alpha: 0.1),

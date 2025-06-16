@@ -118,15 +118,17 @@ class _ActivityTilesPageState extends State<ActivityTilesPage> {
           child: InkWell(
             onTap: () async {
               await Future.delayed(const Duration(milliseconds: 150));
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => ActivityDetailsPage(
-                    activityTile: activityTile,
-                    mode: widget.mode,
+              if (context.mounted) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ActivityDetailsPage(
+                      activityTile: activityTile,
+                      mode: widget.mode,
+                    ),
                   ),
-                ),
-              );
+                );
+              }
             },
             splashColor: widget.mode.color[300]!.withValues(alpha: 0.3),
             highlightColor: widget.mode.color[200]!.withValues(alpha: 0.1),

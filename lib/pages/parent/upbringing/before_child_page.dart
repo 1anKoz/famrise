@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 class BeforeChildPage extends StatelessWidget {
   final Mode mode = Mode.parent;
 
-  BeforeChildPage({super.key});
+  const BeforeChildPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -55,12 +55,14 @@ class BeforeChildPage extends StatelessWidget {
       child: InkWell(
         onTap: () async {
           await Future.delayed(const Duration(milliseconds: 150));
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) =>
-                    BeforeChildDetailsPage(step: step, mode: mode)),
-          );
+          if (context.mounted) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) =>
+                      BeforeChildDetailsPage(step: step, mode: mode)),
+            );
+          }
         },
         splashColor: mode.color[500]!.withValues(alpha: 0.3),
         highlightColor: mode.color[500]!.withValues(alpha: 0.1),

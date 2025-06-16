@@ -50,13 +50,15 @@ class FamilyConversationsPage extends StatelessWidget {
             child: InkWell(
               onTap: () async {
                 await Future.delayed(const Duration(milliseconds: 150));
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) =>
-                        FamilyDecksPage(category: categories[index]),
-                  ),
-                );
+                if (context.mounted) {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          FamilyDecksPage(category: categories[index]),
+                    ),
+                  );
+                }
               },
               splashColor: mode.color[500]!.withValues(alpha: 0.3),
               highlightColor: mode.color[500]!.withValues(alpha: 0.1),
