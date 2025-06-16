@@ -3,6 +3,7 @@ import 'package:famrise/shared/core/entities/article.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:intl/intl.dart';
+import 'package:share_plus/share_plus.dart';
 
 class ArticlePage extends StatelessWidget {
   final Article article;
@@ -154,12 +155,7 @@ class ArticlePage extends StatelessWidget {
                         IconButton(
                           icon: const Icon(Icons.share),
                           onPressed: () {
-                            // TODO: Implement sharing functionality
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Sharing coming soon!'),
-                              ),
-                            );
+                            _shareArticle(context);
                           },
                         ),
                       ],
@@ -250,5 +246,18 @@ class ArticlePage extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  void _shareArticle(BuildContext context) {
+    try {
+      final String title = article.title;
+      final String url = article.url;
+      final String shareText = 'Check out this article: $title\n$url';
+
+      SharePlus.instance.share(ShareParams(text: shareText));
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Sharing not available: ${e.toString()}')));
+    }
   }
 }
