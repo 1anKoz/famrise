@@ -7,6 +7,7 @@ import 'package:famrise/pages/parent/upbringing/upbringing_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/models/menu_item.dart';
+import 'package:famrise/shared/core/utils/responsive_utils.dart';
 import 'package:famrise/shared/core/widgets/category_menu.dart';
 import 'package:famrise/shared/core/widgets/not_implemented.dart';
 import 'package:flutter/material.dart';
@@ -32,18 +33,15 @@ class _HomePageState extends State<HomePage>
   final double _baseDashboardTextFontSize = 18.0;
 
   double _calculateButtonLabelFontSize(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    return _baseButtonLabelFontSize * (0.9 + (screenWidth / 2500));
+    return _baseButtonLabelFontSize * ResponsiveUtils.getScaleFactor(context);
   }
 
   double _calculateTabLabelFontSize(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    return _baseTabLabelFontSize * (0.9 + (screenWidth / 2500));
+    return _baseTabLabelFontSize * ResponsiveUtils.getScaleFactor(context);
   }
 
   double _calculateDashboardTextFontSize(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    return _baseDashboardTextFontSize * (0.9 + (screenWidth / 2500));
+    return _baseDashboardTextFontSize * ResponsiveUtils.getScaleFactor(context);
   }
 
   @override
@@ -240,8 +238,7 @@ class MainMenuWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isLandscape =
-        MediaQuery.of(context).orientation == Orientation.landscape;
+    final isLandscape = ResponsiveUtils.isLandscape(context);
 
     return Container(
       color: FamRiseColorPalette.blackGreySwatch[50],
@@ -252,7 +249,7 @@ class MainMenuWidget extends StatelessWidget {
               child: Column(
                 children: [
                   SizedBox(
-                    height: (MediaQuery.of(context).size.height -
+                    height: (ResponsiveUtils.getScreenHeight(context) -
                             kToolbarHeight -
                             200) /
                         3,
@@ -263,7 +260,7 @@ class MainMenuWidget extends StatelessWidget {
                     ),
                   ),
                   SizedBox(
-                    height: (MediaQuery.of(context).size.height -
+                    height: (ResponsiveUtils.getScreenHeight(context) -
                             kToolbarHeight -
                             200) /
                         3,
@@ -274,7 +271,7 @@ class MainMenuWidget extends StatelessWidget {
                     ),
                   ),
                   SizedBox(
-                    height: (MediaQuery.of(context).size.height -
+                    height: (ResponsiveUtils.getScreenHeight(context) -
                             kToolbarHeight -
                             200) /
                         3,

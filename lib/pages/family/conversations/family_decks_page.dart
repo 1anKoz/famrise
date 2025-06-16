@@ -3,6 +3,7 @@ import 'package:famrise/shared/core/entities/deck.dart';
 import 'package:famrise/shared/core/enums/family_conversation_category.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/services/family_deck_service.dart';
+import 'package:famrise/shared/core/utils/responsive_utils.dart';
 import 'package:famrise/shared/core/widgets/list_item_card.dart';
 import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:flutter/material.dart';
@@ -18,13 +19,9 @@ class FamilyDecksPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isLandscape =
-        MediaQuery.of(context).orientation == Orientation.landscape;
-
-    final scaleFactor = 0.9 + (screenWidth / 2500);
+    final isLandscape = ResponsiveUtils.isLandscape(context);
+    final scaleFactor = ResponsiveUtils.getScaleFactor(context);
     final spacing = 16.0 * scaleFactor;
-
     return SecondaryLayout(
       title: FamilyConversationCategoryValues.names[category] ?? '',
       mode: mode,

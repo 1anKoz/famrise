@@ -1,6 +1,7 @@
 import 'package:famrise/pages/family/leisure/activity_tiles_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
+import 'package:famrise/shared/core/utils/responsive_utils.dart';
 import 'package:famrise/shared/core/widgets/not_implemented.dart';
 import 'package:famrise/shared/core/widgets/secondary_menu_selection_card.dart';
 import 'package:flutter/material.dart';
@@ -12,15 +13,10 @@ class LeisurePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final screenHeight = MediaQuery.of(context).size.height;
-    final isLandscape =
-        MediaQuery.of(context).orientation == Orientation.landscape;
+    final isLandscape = ResponsiveUtils.isLandscape(context);
+    final screenHeight = ResponsiveUtils.getScreenHeight(context);
+    final scaleFactor = ResponsiveUtils.getScaleFactor(context);
 
-    // Calculate a scaling factor based on screen size
-    final scaleFactor = 0.9 + (screenWidth / 2500);
-
-    // Create the list of cards data to display
     final cards = [
       {
         'title': 'Activities',

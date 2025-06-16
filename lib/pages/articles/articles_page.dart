@@ -2,6 +2,7 @@ import 'package:famrise/pages/articles/article_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/entities/article.dart';
 import 'package:famrise/shared/core/services/article_service.dart';
+import 'package:famrise/shared/core/utils/responsive_utils.dart';
 import 'package:flutter/material.dart';
 
 class ArticlesPage extends StatefulWidget {
@@ -132,11 +133,11 @@ class _ArticlesPageState extends State<ArticlesPage> {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isLandscape =
-        MediaQuery.of(context).orientation == Orientation.landscape;
+    final isLandscape = ResponsiveUtils.isLandscape(context);
 
-    final scaleFactor = 0.9 + (screenWidth / 2500);
+    final screenWidth = ResponsiveUtils.getScreenWidth(context);
+
+    final scaleFactor = ResponsiveUtils.getScaleFactor(context);
 
     final titleFontSize = _baseTitleFontSize * scaleFactor;
     final authorFontSize = _baseAuthorFontSize * scaleFactor;

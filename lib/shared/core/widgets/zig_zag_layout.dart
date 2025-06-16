@@ -1,4 +1,5 @@
 import 'package:famrise/shared/core/enums/mode.dart';
+import 'package:famrise/shared/core/utils/responsive_utils.dart';
 import 'package:flutter/material.dart';
 
 class ZigZagLayout extends StatelessWidget {
@@ -55,7 +56,7 @@ class ZigZagLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
+    final screenWidth = ResponsiveUtils.getScreenWidth(context);
 
     return ListView.builder(
       padding: const EdgeInsets.only(top: 20.0, bottom: 40.0),

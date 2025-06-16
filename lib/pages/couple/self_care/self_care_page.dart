@@ -3,6 +3,7 @@ import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/entities/self_care_tile.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/services/self_care_tile_service.dart';
+import 'package:famrise/shared/core/utils/responsive_utils.dart';
 import 'package:flutter/material.dart';
 
 class SelfCarePage extends StatefulWidget {
@@ -114,11 +115,9 @@ class _SelfCarePageState extends State<SelfCarePage> {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isLandscape =
-        MediaQuery.of(context).orientation == Orientation.landscape;
-
-    final scaleFactor = 0.9 + (screenWidth / 2500);
+    final isLandscape = ResponsiveUtils.isLandscape(context);
+    final screenWidth = ResponsiveUtils.getScreenWidth(context);
+    final scaleFactor = ResponsiveUtils.getScaleFactor(context);
 
     final titleFontSize = _baseTitleFontSize * scaleFactor;
     final descriptionFontSize = _baseDescriptionFontSize * scaleFactor;
@@ -336,8 +335,7 @@ class _SelfCarePageState extends State<SelfCarePage> {
   }
 
   Widget _buildEmptyView(double iconSize) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final scaleFactor = 0.9 + (screenWidth / 2500);
+    final scaleFactor = ResponsiveUtils.getScaleFactor(context);
 
     return Center(
       child: Column(

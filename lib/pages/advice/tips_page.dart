@@ -3,6 +3,7 @@ import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/entities/tip.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/services/tip_service.dart';
+import 'package:famrise/shared/core/utils/responsive_utils.dart';
 import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:flutter/material.dart';
 
@@ -67,13 +68,12 @@ class _TipsPageState extends State<TipsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final isLandscape =
-        MediaQuery.of(context).orientation == Orientation.landscape;
+    final isLandscape = ResponsiveUtils.isLandscape(context);
 
-    final screenWidth = MediaQuery.of(context).size.width;
-    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = ResponsiveUtils.getScreenWidth(context);
+    final screenHeight = ResponsiveUtils.getScreenHeight(context);
 
-    final scaleFactor = 0.9 + (screenWidth / 2500);
+    final scaleFactor = ResponsiveUtils.getScaleFactor(context);
 
     final cardWidth = isLandscape ? screenWidth * 0.45 : screenWidth * 0.85;
 

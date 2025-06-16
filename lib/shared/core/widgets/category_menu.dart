@@ -1,4 +1,5 @@
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
+import 'package:famrise/shared/core/utils/responsive_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:famrise/shared/core/models/menu_item.dart';
 
@@ -56,25 +57,23 @@ class CategoryMenu extends StatelessWidget {
   }
 
   double _calculateCardHeight(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
+    final screenHeight = ResponsiveUtils.getScreenHeight(context);
     return _baseCardHeight * (0.8 + (screenHeight / 1500));
   }
 
   double _calculateCardWidth(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
+    final screenWidth = ResponsiveUtils.getScreenWidth(context);
     return _baseCardWidth * (0.8 + (screenWidth / 1500));
   }
 
   double _calculateHeaderFontSize(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    return _baseHeaderFontSize * (0.9 + (screenWidth / 2500));
+    return _baseHeaderFontSize * ResponsiveUtils.getScaleFactor(context);
   }
 
   double _calculateCardTitleFontSize(BuildContext context, bool isPrimary) {
-    final screenWidth = MediaQuery.of(context).size.width;
     final baseSize =
         isPrimary ? _baseCardTitleFontSize : _baseCardTitleFontSize - 2;
-    return baseSize * (0.9 + (screenWidth / 2500));
+    return baseSize * ResponsiveUtils.getScaleFactor(context);
   }
 
   Widget _buildHeader(BuildContext context) {

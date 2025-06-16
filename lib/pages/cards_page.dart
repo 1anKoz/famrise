@@ -1,6 +1,7 @@
 import 'package:card_swiper/card_swiper.dart';
 import 'package:famrise/pages/cards_summary_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
+import 'package:famrise/shared/core/utils/responsive_utils.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/services/card_service.dart';
 import 'package:famrise/shared/core/widgets/secondary_layout.dart';
@@ -50,26 +51,17 @@ class _CardsPageState extends State<CardsPage> {
   @override
   Widget build(BuildContext context) {
     final totalCards = cards.length + 1;
-    final isLandscape =
-        MediaQuery.of(context).orientation == Orientation.landscape;
+    final isLandscape = ResponsiveUtils.isLandscape(context);
 
-    // Get screen dimensions
-    final screenWidth = MediaQuery.of(context).size.width;
-    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = ResponsiveUtils.getScreenWidth(context);
+    final screenHeight = ResponsiveUtils.getScreenHeight(context);
 
-    // Calculate responsive scale factors
-    final scaleFactor = 0.9 + (screenWidth / 2500);
+    final scaleFactor = ResponsiveUtils.getScaleFactor(context);
 
-    // Calculate card dimensions based on screen size and orientation
-    final cardWidth = isLandscape
-        ? screenWidth * 0.45 // Less width in landscape
-        : screenWidth * 0.85; // Most of the width in portrait
+    final cardWidth = isLandscape ? screenWidth * 0.45 : screenWidth * 0.85;
 
-    final cardHeight = isLandscape
-        ? screenHeight * 0.75 // Most of the height in landscape
-        : screenHeight * 0.75; // Less height in portrait for buttons
+    final cardHeight = isLandscape ? screenHeight * 0.75 : screenHeight * 0.75;
 
-    // Calculate responsive font sizes
     final questionFontSize = _baseQuestionFontSize * scaleFactor;
     final counterFontSize = _baseCounterFontSize * scaleFactor;
     final footerFontSize = _baseFooterFontSize * scaleFactor;
@@ -119,9 +111,8 @@ class _CardsPageState extends State<CardsPage> {
         Expanded(
           child: Swiper(
             controller: _swiperController,
-            axisDirection:
-                AxisDirection.right, // Fix: Set correct swipe direction
-            loop: false, // Fix: Disable looping
+            axisDirection: AxisDirection.right,
+            loop: false,
             itemBuilder: (BuildContext context, int index) {
               if (index < cards.length) {
                 return _buildCard(cards[index], questionFontSize,
@@ -136,7 +127,7 @@ class _CardsPageState extends State<CardsPage> {
             layout: SwiperLayout.STACK,
             index: _currentIndex,
             viewportFraction: 0.9,
-            scale: 0.9, // Scale down background cards
+            scale: 0.9,
             onIndexChanged: (int index) {
               setState(() {
                 _currentIndex = index;

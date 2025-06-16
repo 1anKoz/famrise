@@ -1,5 +1,6 @@
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
+import 'package:famrise/shared/core/utils/responsive_utils.dart';
 import 'package:flutter/material.dart';
 
 class SecondaryLayout extends StatelessWidget {
@@ -24,8 +25,8 @@ class SecondaryLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final titleFontSize = baseTitleFontSize * (0.9 + (screenWidth / 2500));
+    final titleFontSize =
+        baseTitleFontSize * ResponsiveUtils.getScaleFactor(context);
 
     return PopScope(
       canPop: !showExitConfirmation,
@@ -80,20 +81,12 @@ class SecondaryLayout extends StatelessWidget {
   }
 
   Future<bool?> _showExitConfirmationDialog(BuildContext context) {
-    // Calculate responsive values
-    final screenWidth = MediaQuery.of(context).size.width;
-    final scaleFactor = 0.9 + (screenWidth / 2500);
-
-    // Responsive font sizes
+    final scaleFactor = ResponsiveUtils.getScaleFactor(context);
     final titleFontSize = 18.0 * scaleFactor;
     final contentFontSize = 16.0 * scaleFactor;
     final buttonFontSize = 15.0 * scaleFactor;
-
-    // Responsive padding
     final dialogPadding = 16.0 * scaleFactor;
     final buttonPadding = 12.0 * scaleFactor;
-
-    // Responsive border radius
     final borderRadius = 16.0 * scaleFactor;
 
     return showDialog<bool>(

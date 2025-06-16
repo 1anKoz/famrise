@@ -2,6 +2,7 @@ import 'package:famrise/pages/family/conversations/family_decks_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/family_conversation_category.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
+import 'package:famrise/shared/core/utils/responsive_utils.dart';
 import 'package:flutter/material.dart';
 
 class FamilyConversationsPage extends StatelessWidget {
@@ -16,11 +17,8 @@ class FamilyConversationsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isLandscape =
-        MediaQuery.of(context).orientation == Orientation.landscape;
-
-    final screenWidth = MediaQuery.of(context).size.width;
-    final scaleFactor = 0.9 + (screenWidth / 2500);
+    final isLandscape = ResponsiveUtils.isLandscape(context);
+    final scaleFactor = ResponsiveUtils.getScaleFactor(context);
 
     final titleFontSize = _baseTitleFontSize * scaleFactor;
 

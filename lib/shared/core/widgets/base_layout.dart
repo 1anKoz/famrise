@@ -4,6 +4,7 @@ import 'package:famrise/pages/advice/advice_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/models/custom_notification.dart';
+import 'package:famrise/shared/core/utils/responsive_utils.dart';
 import 'package:flutter/material.dart';
 
 import '../../../pages/more_page.dart';
@@ -31,23 +32,20 @@ class BaseLayoutState extends State<BaseLayout> {
   final double _baseEmptyNotificationFontSize = 14.0;
 
   double _calculateTitleFontSize(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    return _baseTitleFontSize * (0.9 + (screenWidth / 2500));
+    return _baseTitleFontSize * ResponsiveUtils.getScaleFactor(context);
   }
 
   double _calculateMessageFontSize(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    return _baseMessageFontSize * (0.9 + (screenWidth / 2500));
+    return _baseMessageFontSize * ResponsiveUtils.getScaleFactor(context);
   }
 
   double _calculateNavLabelFontSize(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    return _baseNavLabelFontSize * (0.9 + (screenWidth / 2500));
+    return _baseNavLabelFontSize * ResponsiveUtils.getScaleFactor(context);
   }
 
   double _calculateEmptyNotificationFontSize(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    return _baseEmptyNotificationFontSize * (0.9 + (screenWidth / 2500));
+    return _baseEmptyNotificationFontSize *
+        ResponsiveUtils.getScaleFactor(context);
   }
 
   List<CustomNotification> mockNotifications = [
@@ -119,7 +117,7 @@ class BaseLayoutState extends State<BaseLayout> {
           Positioned(
             top: kToolbarHeight + MediaQuery.of(context).padding.top,
             right: 0,
-            width: MediaQuery.of(context).size.width * 0.7,
+            width: ResponsiveUtils.getScreenWidth(context) * 0.7,
             child: Material(
               shadowColor: Colors.transparent,
               borderRadius: const BorderRadius.only(
@@ -129,7 +127,7 @@ class BaseLayoutState extends State<BaseLayout> {
               elevation: 4.0,
               child: ConstrainedBox(
                 constraints: BoxConstraints(
-                  maxHeight: MediaQuery.of(context).size.height * 0.5,
+                  maxHeight: ResponsiveUtils.getScreenHeight(context) * 0.5,
                 ),
                 child: SingleChildScrollView(
                   physics: BouncingScrollPhysics(),

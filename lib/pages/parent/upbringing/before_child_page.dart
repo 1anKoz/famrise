@@ -2,6 +2,7 @@ import 'package:famrise/pages/parent/upbringing/before_child_details_page.dart';
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/enums/before_child_step.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
+import 'package:famrise/shared/core/utils/responsive_utils.dart';
 import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:famrise/shared/core/widgets/zig_zag_layout.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +14,7 @@ class BeforeChildPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
+    final screenWidth = ResponsiveUtils.getScreenWidth(context);
     final steps = BeforeChildStep.values;
 
     final itemTiles = steps

@@ -1,4 +1,5 @@
 import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
+import 'package:famrise/shared/core/utils/responsive_utils.dart';
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
@@ -39,12 +40,12 @@ class ListItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final screenHeight = MediaQuery.of(context).size.height;
-    final isLandscape =
-        MediaQuery.of(context).orientation == Orientation.landscape;
+    final screenWidth = ResponsiveUtils.getScreenWidth(context);
+    final screenHeight = ResponsiveUtils.getScreenHeight(context);
+    final isLandscape = ResponsiveUtils.isLandscape(context);
 
-    final widthScaleFactor = 0.9 + (screenWidth / 2500);
+    final widthScaleFactor = ResponsiveUtils.getScaleFactor(context);
+    ;
     final heightScaleFactor = 0.9 + (screenHeight / 1500);
 
     final calculatedHeight = isLandscape

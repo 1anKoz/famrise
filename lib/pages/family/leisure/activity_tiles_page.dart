@@ -3,6 +3,7 @@ import 'package:famrise/shared/core/constants/famrise_color_palette.dart';
 import 'package:famrise/shared/core/entities/activity_tile.dart';
 import 'package:famrise/shared/core/enums/mode.dart';
 import 'package:famrise/shared/core/services/activity_tile_service.dart';
+import 'package:famrise/shared/core/utils/responsive_utils.dart';
 import 'package:famrise/shared/core/widgets/secondary_layout.dart';
 import 'package:flutter/material.dart';
 
@@ -62,11 +63,9 @@ class _ActivityTilesPageState extends State<ActivityTilesPage> {
   }
 
   Widget _buildActivityGrid() {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isLandscape =
-        MediaQuery.of(context).orientation == Orientation.landscape;
-
-    final scaleFactor = 0.9 + (screenWidth / 2500);
+    final isLandscape = ResponsiveUtils.isLandscape(context);
+    final screenWidth = ResponsiveUtils.getScreenWidth(context);
+    final scaleFactor = ResponsiveUtils.getScaleFactor(context);
 
     final titleFontSize = _baseTitleFontSize * scaleFactor;
     final descriptionFontSize = _baseDescriptionFontSize * scaleFactor;
